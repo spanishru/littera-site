@@ -82,7 +82,9 @@
 <div class="sb-row s-form-type-2__form-content sb-m-clear-top">
 <h3 class="sb-col_12 sb-font-h3 sb-font-title sb-m-14-bottom">Задайте свой вопрос здесь</h3>
 <div class="sb-col_12 s-form-type-2__field">
-  <label for="form-attachments">Прикрепить документы или фотографии (до 5 файлов)</label>
+  <label for="form-attachments">
+    Прикрепить документы или фотографии (до 5 файлов)
+  </label>
   <input
     id="form-attachments"
     name="attachments[]"
@@ -90,6 +92,8 @@
     multiple
     accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
   >
+</div>
+
 <div class="sb-col_12 s-form-type-2__field">
   <div class="sb-input s-form-type-2__input" data-validated="true">
     <div class="sb-input__wrapper s-form-type-2__input-wrapper">
@@ -157,7 +161,6 @@
   });
 })();
 </script>
-</script>
 
 <script id="littera-form-status">
 (function () {
@@ -184,6 +187,17 @@
   }
 })();
 </script>
+<script>
+(function () {
+  var form = document.querySelector('form[name="littera-contact"]');
+  if (!form) return;
 
+  form.addEventListener('submit', function () {
+    console.log('Littera: отправка формы запущена');
+    console.log('Адрес:', form.action);
+    console.log('Метод:', form.method);
+  }, true);
+})();
+</script>
 <script defer src="assets/js/littera-i18n.js"></script>
 </body></html>
