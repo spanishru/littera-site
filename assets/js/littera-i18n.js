@@ -34,7 +34,7 @@
       'contacts.title': 'Контакты', 'contacts.text': 'Работаем для вас с 09:00 до 23:00 каждый день, но отвечаем и в нерабочее время. Пишите!',
       'requisites.title': 'Реквизиты', 'requisites.companyName': 'Бюро переводов Литтера', 'requisites.hideBtn': 'Скрыть реквизиты ×',
       'requisites.inn': 'ИНН', 'requisites.ogrn': 'ОГРН', 'requisites.bank': 'Банк', 'requisites.account': 'Расчетный счет',
-      'pay.title': 'Оплата услуг картой', 'pay.email': 'Email', 'pay.phone': 'Телефон', 'pay.sum': 'Сумма к оплате (руб.)', 'pay.submit': 'Перейти к оплате',
+      'pay.title': 'Оплата услуг картой', 'pay.email': 'Email', 'pay.phone': 'Телефон', 'pay.sum': 'Сумма к оплате (руб.)', 'pay.submit': 'Оплатить', // Добавлено pay.phone, pay.submit
       'service.passport.title': 'Перевод разворота паспорта с фото на основные европейские языки',
       'service.passport.desc': 'Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.',
       'service.page.title': 'Одна отчетная страница перевода (1800 знаков с пробелами) на основные европейские языки',
@@ -63,7 +63,7 @@
       'contacts.title': 'Contacts', 'contacts.text': 'We work for you from 09:00 to 23:00 every day, but we also answer outside working hours. Write to us!',
       'requisites.title': 'Company details', 'requisites.companyName': 'Littera Translation Bureau', 'requisites.hideBtn': 'Hide details ×',
       'requisites.inn': 'INN', 'requisites.ogrn': 'OGRN', 'requisites.bank': 'Bank', 'requisites.account': 'Settlement account',
-      'pay.title': 'Card payment for services', 'pay.email': 'Email', 'pay.phone': 'Phone', 'pay.sum': 'Amount to pay (RUB)', 'pay.submit': 'Proceed to payment',
+      'pay.title': 'Card payment for services', 'pay.email': 'Email', 'pay.phone': 'Phone', 'pay.sum': 'Amount to pay (RUB)', 'pay.submit': 'Pay', // Добавлено pay.phone, pay.submit
       'service.passport.title': 'Translation of passport spread with photo into major European languages',
       'service.passport.desc': 'Notarization of translation in Irkutsk 1000 RUB, in Moscow 1300 RUB. Certification inscription and translation bureau seal in the target language are free.',
       'service.page.title': 'One translation page (1800 characters with spaces) into major European languages',
