@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Нотариальное заверение перевода — Бюро переводов «Литтера»</title>
+<meta name="description" content="Нотариальное заверение перевода документов">
+<link rel="canonical" href="https://bplittera.ru/notarialnoe-zaverenie/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Нотариальное заверение перевода — Бюро переводов «Литтера»">
+<meta property="og:description" content="Нотариальное заверение перевода документов">
+<meta property="og:url" content="https://bplittera.ru/notarialnoe-zaverenie/">
+<style>
+body{margin:0;background:#f7f8fa;color:#20242a;font:17px/1.65 Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:32px 22px 60px}
+.card{background:white;padding:clamp(22px,5vw,48px);border-radius:16px;box-shadow:0 4px 24px #17203312}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.15;margin:0 0 20px}
+h2{font-size:23px;margin-top:30px}
+a{color:#1557a0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+.btn{display:inline-block;padding:12px 18px;border-radius:8px;background:#1557a0;color:#fff;text-decoration:none}
+.muted{color:#626b75;font-size:14px}
+.back{display:inline-block;margin-bottom:24px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="/">← На главную</a>
+  <article class="card">
+    <h1>Нотариальное заверение перевода</h1>
+    <p>На сайте бюро «Литтера» указана возможность нотариального заверения перевода. Необходимость и форма заверения зависят от требований организации, принимающей документ, и от страны его использования.</p>
+    
+    <h2>Как оформить заказ</h2>
+    <p>До заказа сообщите, куда будет подаваться документ и какие требования к заверению вам предъявили. Не во всех случаях требуется именно нотариальное заверение: уточните требования заранее, чтобы выбрать подходящий вариант.</p>
+    
+    <h2>Стоимость</h2>
+    <p>На сайте указаны тарифы нотариального заверения перевода: 1000 ₽ в Иркутске и 1300 ₽ в Москве. Удостоверительная надпись и печать бюро перевода на языке перевода указаны как бесплатные. Перед оплатой подтвердите актуальность тарифа и возможность оформления для вашего документа.</p>
+    
+    <h2>Уточнить требования и стоимость</h2>
+    <p>Напишите нам, приложите изображение документа и укажите язык перевода. До начала работы согласуйте окончательную стоимость, срок и формат выдачи.</p>
+    
+    <div class="actions">
+      <a class="btn" href="https://max.ru/u/f9LHodD0cOK2jtJ7Z84fDNEfv90saKnwfuygN4xUXvLGX0BVg1utsqWq-74?clckid=c0783a1a">Написать в MAX</a>
+      <a class="btn" href="mailto:perevod_littera@bk.ru">Написать на почту</a>
+    </div>
+    
+    <p class="muted">Информация и цены приведены по данным главной страницы сайта на момент подготовки. Уточняйте актуальные условия перед заказом.</p>
+  </article>
+  
+  <section class="card" style="margin-top:20px">
+    <h2>Услуги бюро переводов</h2>
+    <p>
+      <a href="/perevod-dokumentov/">Перевод документов</a> · 
+      <a href="/perevod-pasporta/">Перевод паспорта</a> · 
+      <a href="/perevod-svidetelstv/">Перевод свидетельств</a> · 
+      <a href="/notarialnoe-zaverenie/">Нотариальное заверение</a> · 
+      <a href="/rasshifrovka-audio/">Расшифровка аудио- и видеоматериалов</a>
+    </p>
+    <p>Условия, состав услуги и ориентиры по стоимости — на отдельных страницах.</p>
+    <p>
+      <a href="/#company-card">Реквизиты</a> · 
+      <a href="/#reviews">Живые отзывы о нас на различных площадках</a>
+    </p>
+  </section>
+</main>
+
+<!-- АВТОПЕРЕВОД ДЛЯ ПОДСТРАНИЦ -->
+<script>
+(function() {
+  var urlParams = new URLSearchParams(window.location.search);
+  var currentLang = urlParams.get('lang') || localStorage.getItem('littera_lang') || 'ru';
+  
+  if (currentLang && currentLang !== 'ru' && currentLang !== 'en') {
+    document.addEventListener('DOMContentLoaded', function() {
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      var nodes = [];
+      var n;
+      while ((n = walker.nextNode())) {
+        if (n.parentElement && /^(SCRIPT|STYLE|NOSCRIPT|IFRAME)$/.test(n.parentElement.tagName)) continue;
+        var text = n.nodeValue.trim();
+        if (text.length > 2) nodes.push({ node: n, text: text });
+      }
+      nodes.forEach(function(item) {
+        var protectedText = item.text.replace(/Литтера/g, 'XBRANDX').replace(/₽/g, 'RUB');
+        fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=ru&tl=' + currentLang + '&dt=t&q=' + encodeURIComponent(protectedText))
+          .then(r => r.json())
+          .then(d => {
+            if (d && d[0] && d[0][0] && d[0][0][0]) {
+              item.node.nodeValue = d[0][0][0].replace(/XBRANDX/g, 'Littera').replace(/RUB/g, '₽');
+            }
+          }).catch(e => {});
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
