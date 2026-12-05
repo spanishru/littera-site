@@ -77,7 +77,6 @@
 <link href="assets/styles/styles-helpers.css" rel="stylesheet">
 <meta content="nE7rkgtkzSu5bmnnO4n6IyK7dog576tIlM-Etqx--VQ" name="google-site-verification">
 <link href="https://bplittera.ru/" rel="canonical">
-
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -90,7 +89,6 @@
         k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
     })(window, document, 'script',
        'https://mc.yandex.ru/metrika/tag.js?id=114333746', 'ym');
-
     ym(114333746, 'init', {
         ssr: true,
         webvisor: true,
@@ -103,14 +101,10 @@
     });
 </script>
 <noscript>
-<div>
-<img alt="" src="https://mc.yandex.ru/watch/114333746" style="position:absolute; left:-9999px;"/>
-</div>
+<div><img alt="" src="https://mc.yandex.ru/watch/114333746" style="position:absolute; left:-9999px;"/></div>
 </noscript>
 <!-- /Yandex.Metrika counter -->
-
 <style id="littera-compact-services">
-/* Более компактный список услуг: изменения ограничены только этим разделом. */
 #product-list { padding-top: 44px !important; padding-bottom: 44px !important; }
 #product-list .sb-row.sb-m-5-bottom { margin-bottom: 18px !important; }
 #product-list .s-product-list-type-1__item { padding-top: 20px !important; padding-bottom: 20px !important; }
@@ -133,7 +127,6 @@
 }
 </style>
 <style id="littera-section-spacing-fix">
-/* Компактнее расстояние между блоками «Преимущества» и «Список услуг» */
 #advantages.sb-padding-bottom_l { padding-bottom: 30px !important; }
 #product-list.sb-padding-top_l { padding-top: 30px !important; }
 #advantages .s-advantages-type-9__list { margin-bottom: 0 !important; }
@@ -141,6 +134,14 @@
 @media (max-width: 639px) {
   #advantages.sb-padding-bottom_l { padding-bottom: 22px !important; }
   #product-list.sb-padding-top_l { padding-top: 22px !important; }
+}
+</style>
+<style id="littera-lang-selector-css">
+.littera-lang { display:inline-flex; align-items:center; gap:8px; margin-right:16px; }
+.littera-lang select { padding:8px 12px; border:1px solid rgba(17,17,17,.16); border-radius:8px; font:inherit; background:#fff; cursor:pointer; }
+@media (max-width: 959px) {
+  .littera-lang { margin-right:0; margin-bottom:12px; width:100%; }
+  .littera-lang select { width:100%; }
 }
 </style>
 </head>
@@ -158,7 +159,7 @@
       <div class="sb-col_lg-8 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-m-clear-top">
         <div class="sb-m-clear-bottom">
           <h1 class="sb-font-h1 sb-font-title sb-m-9-bottom" data-sb-animation='["pulse","none","viewportEnter",1,1,false]'>
-            <div data-i18n="hero.title">Бюро переводов Литтера<br>Переводы с/на любые языки мира</div>
+            <div data-i18n="hero.title">Бюро переводов Литтера. Переводы с/на любые языки мира</div>
           </h1>
           <div class="sb-text-opacity sb-font-p2">
             <b data-i18n="hero.subtitle">Более 23 лет предлагаем услуги качественных переводов с/на языки всех народов мира с возможностью нотариального заверения</b>
@@ -192,6 +193,34 @@
       <a class="sb-logotype-wrapper sb-logotype-wrapper_adaptive_size-xl_square" href="/" target="_self">
         <img alt="Бюро переводов Литтера" class="lazy sb-logotype-wrapper__image" src="assets/img/9519cc02-0c9f-421a-9c71-c1e3c606edcf-5414711.jpeg">
       </a>
+
+      <!-- ===== Переключатель языка ===== -->
+      <div class="littera-lang">
+        <label for="litteraLangSelect" class="sb-hidden">Язык сайта</label>
+        <select id="litteraLangSelect" aria-label="Язык сайта">
+          <option value="ru">Русский</option>
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="it">Italiano</option>
+          <option value="pt">Português</option>
+          <option value="nl">Nederlands</option>
+          <option value="pl">Polski</option>
+          <option value="cs">Čeština</option>
+          <option value="ro">Română</option>
+          <option value="hu">Magyar</option>
+          <option value="bg">Български</option>
+          <option value="el">Ελληνικά</option>
+          <option value="tr">Türkçe</option>
+          <option value="zh">中文</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="ar">العربية</option>
+          <option value="hr">Hrvatski</option>
+        </select>
+      </div>
+
       <div class="s-header-type-1__menu-wrapper js-menu">
         <nav class="s-header-type-1__menu">
           <div class="sb-background" style="background: #FFFFFF;"></div>
@@ -281,8 +310,8 @@
       <div class="s-product-list-type-1__item">
         <div class="s-product-list-type-1__item-content">
           <div class="s-product-list-type-1__info">
-            <h5 class="sb-pre-wrap sb-skeleton__title sb-align-left sb-font-h5 sb-font-title sb-m-21-bottom" data-goods-field="title">Перевод разворота паспорта с фото на основные европейские языки</h5>
-            <div class="sb-text-opacity sb-pre-wrap sb-skeleton__text sb-font-p2" data-goods-field="description">Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.</div>
+            <h5 class="sb-pre-wrap sb-skeleton__title sb-align-left sb-font-h5 sb-font-title sb-m-21-bottom" data-goods-field="title" data-i18n="service.passport.title">Перевод разворота паспорта с фото на основные европейские языки</h5>
+            <div class="sb-text-opacity sb-pre-wrap sb-skeleton__text sb-font-p2" data-goods-field="description" data-i18n="service.passport.desc">Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.</div>
           </div>
           <h4 class="s-product-list-type-1__price sb-skeleton__price sb-font-h4 sb-font-title" data-goods-field="priceFull">700&nbsp;₽</h4>
         </div>
@@ -290,8 +319,8 @@
       <div class="s-product-list-type-1__item">
         <div class="s-product-list-type-1__item-content">
           <div class="s-product-list-type-1__info">
-            <h4 class="sb-pre-wrap sb-skeleton__title sb-font-h4 sb-font-title sb-m-18-bottom" data-goods-field="title">Одна отчетная страница перевода (1800 знаков с пробелами) на основные европейские языки</h4>
-            <div class="sb-text-opacity sb-pre-wrap sb-skeleton__text sb-font-p2" data-goods-field="description">Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.</div>
+            <h4 class="sb-pre-wrap sb-skeleton__title sb-font-h4 sb-font-title sb-m-18-bottom" data-goods-field="title" data-i18n="service.page.title">Одна отчетная страница перевода (1800 знаков с пробелами) на основные европейские языки</h4>
+            <div class="sb-text-opacity sb-pre-wrap sb-skeleton__text sb-font-p2" data-goods-field="description" data-i18n="service.page.desc">Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.</div>
           </div>
           <h4 class="s-product-list-type-1__price sb-skeleton__price sb-font-h4 sb-font-title" data-goods-field="priceFull">700&nbsp;₽</h4>
         </div>
@@ -299,8 +328,8 @@
       <div class="s-product-list-type-1__item">
         <div class="s-product-list-type-1__item-content">
           <div class="s-product-list-type-1__info">
-            <h4 class="sb-pre-wrap sb-skeleton__title sb-font-h4 sb-font-title sb-m-18-bottom" data-goods-field="title">Перевод стандартных документов (свидетельство о рождении, заключении брака, разводе, смерти, перемене имени) на основные европейские языки</h4>
-            <div class="sb-text-opacity sb-pre-wrap sb-skeleton__text sb-font-p2" data-goods-field="description">Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.</div>
+            <h4 class="sb-pre-wrap sb-skeleton__title sb-font-h4 sb-font-title sb-m-18-bottom" data-goods-field="title" data-i18n="service.standard.title">Перевод стандартных документов (свидетельство о рождении, заключении брака, разводе, смерти, перемене имени) на основные европейские языки</h4>
+            <div class="sb-text-opacity sb-pre-wrap sb-skeleton__text sb-font-p2" data-goods-field="description" data-i18n="service.standard.desc">Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.</div>
           </div>
           <h4 class="s-product-list-type-1__price sb-skeleton__price sb-font-h4 sb-font-title" data-goods-field="priceFull">700&nbsp;₽</h4>
         </div>
@@ -315,11 +344,11 @@
     <h2 class="sb-font-h3 sb-font-title" data-i18n="services.detail.title">Подробнее об услугах бюро переводов</h2>
     <p data-i18n="services.detail.text">Условия, состав услуги и ориентиры по стоимости — на отдельных страницах.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
-      <a href="/perevod-dokumentov/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none">Перевод документов →</a>
-      <a href="/perevod-pasporta/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none">Перевод паспорта →</a>
-      <a href="/perevod-svidetelstv/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none">Перевод свидетельств →</a>
-      <a href="/notarialnoe-zaverenie/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none">Нотариальное заверение →</a>
-      <a href="/rasshifrovka-audio/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none">Расшифровка аудио- и видеоматериалов →</a>
+      <a href="/perevod-dokumentov/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.docs">Перевод документов →</a>
+      <a href="/perevod-pasporta/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.passport">Перевод паспорта →</a>
+      <a href="/perevod-svidetelstv/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.certificates">Перевод свидетельств →</a>
+      <a href="/notarialnoe-zaverenie/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.notary">Нотариальное заверение →</a>
+      <a href="/rasshifrovka-audio/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.transcription">Расшифровка аудио- и видеоматериалов →</a>
     </div>
     <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:16px">
       <a href="#company-card" data-i18n="nav.requisites">Реквизиты</a>
@@ -328,7 +357,7 @@
   </div>
 </section>
 
-<!-- ================= COOKIES (footer-pinned) ================= -->
+<!-- ================= COOKIES ================= -->
 <section class="s-footer-pinned-type-1 s-footer-pinned-type-1_published" data-banner-id="footer-pinned-1146476" data-type="footer-pinned" id="footer-pinned">
   <div class="s-footer-pinned-type-1__wrapper sb-text-white">
     <div class="sb-background" style="background: #111;"></div>
@@ -339,7 +368,7 @@
         </svg>
       </div>
       <div class="s-footer-pinned-type-1__content">
-        <div class="s-footer-pinned-type-1__text sb-font-p3" data-i18n="cookies.text">Мы используем cookies для улучшения работы сайта. Подробнее — в Политике. <br>Продолжая пользоваться сайтом, вы даёте согласие на использование файлов cookies.</div>
+        <div class="s-footer-pinned-type-1__text sb-font-p3" data-i18n="cookies.text">Мы используем cookies для улучшения работы сайта. Подробнее — в Политике. Продолжая пользоваться сайтом, вы даёте согласие на использование файлов cookies.</div>
         <a class="sb-button-primary sb-button-primary_white s-footer-pinned-type-1__button sb-button-scheme-dark" href="#call-to-action-6" style="background-color: #FFFFFF;" data-i18n="cookies.more">Подробнее</a>
       </div>
     </div>
@@ -363,7 +392,6 @@
     <div class="sb-background-overlay" style="opacity: 0.3"></div>
   </div>
   <div class="sb-container s-form-type-2__container">
-    <!-- ВАЖНО: action -> InfinityFree, enctype multipart, один honeypot + hidden lang -->
     <form accept-charset="UTF-8"
           action="https://bplittera.rf.gd/send.php"
           class="s-form-type-2__main sb-text-dark"
@@ -373,20 +401,15 @@
 
       <div class="sb-background" style="background: #fff;"></div>
 
-      <!-- honeypot: ровно одно поле -->
+      <!-- honeypot -->
       <input type="text" name="website" value="" tabindex="-1" autocomplete="off"
              style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" aria-hidden="true">
-      <!-- текущий язык -->
       <input type="hidden" name="lang" value="ru" data-i18n-lang>
 
       <div class="sb-row s-form-type-2__form-content sb-m-clear-top">
         <h3 class="sb-col_12 sb-font-h3 sb-font-title sb-m-14-bottom" data-i18n="form.title">Задайте свой вопрос здесь</h3>
 
-        <div class="sb-col_12 s-form-type-2__field">
-          <label for="form-attachments" data-i18n="form.attach">Прикрепить документы или фотографии (до 5 файлов)</label>
-          <input id="form-attachments" name="attachments[]" type="file" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
-        </div>
-
+        <!-- Имя -->
         <div class="sb-col_12 s-form-type-2__field">
           <div class="sb-input s-form-type-2__input" data-validated="true">
             <div class="sb-input__wrapper s-form-type-2__input-wrapper">
@@ -397,6 +420,7 @@
           </div>
         </div>
 
+        <!-- Телефон -->
         <div class="sb-col_12 s-form-type-2__field">
           <div class="sb-input s-form-type-2__input" data-validated="true">
             <div class="sb-input__wrapper s-form-type-2__input-wrapper">
@@ -407,14 +431,42 @@
           </div>
         </div>
 
-        <!-- уведомления о статусе (заполняются JS) -->
+        <!-- Email -->
+        <div class="sb-col_12 s-form-type-2__field">
+          <div class="sb-input s-form-type-2__input" data-validated="true">
+            <div class="sb-input__wrapper s-form-type-2__input-wrapper">
+              <input autocomplete="email" class="sb-input__field" id="form-email" maxlength="150" name="email" type="email">
+              <label class="sb-input__placeholder" for="form-email" data-i18n="form.email">Email</label>
+            </div>
+            <div aria-live="assertive" class="sb-input__error"></div>
+          </div>
+        </div>
+
+        <!-- Сообщение -->
+        <div class="sb-col_12 s-form-type-2__field">
+          <label for="form-message" data-i18n="form.message">Сообщение</label>
+          <textarea id="form-message" name="message" rows="4" maxlength="2000"
+                    style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;font:inherit;resize:vertical;"
+                    data-i18n-placeholder="form.messagePlaceholder"
+                    placeholder="Опишите, какой документ нужно перевести, на какой язык, нужен ли нотариус"></textarea>
+        </div>
+
+        <!-- Вложения -->
+        <div class="sb-col_12 s-form-type-2__field">
+          <label for="form-attachments" data-i18n="form.attach">Прикрепить документы или фотографии (до 5 файлов)</label>
+          <input id="form-attachments" name="attachments[]" type="file" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+        </div>
+
+        <!-- Статус -->
         <div class="sb-col_12" style="margin-top:12px;">
           <div data-status-success style="display:none;color:#0a7f3f;font-weight:600;"></div>
           <div id="contact-error-message" style="display:none;color:#b00020;font-weight:600;"></div>
         </div>
 
         <div class="sb-col_12 s-form-type-2__submit">
-          <button type="submit" class="sb-button-secondary s-form-type-2__button" style="display:block;visibility:visible;opacity:1;cursor:pointer;padding:14px 30px;" data-i18n="form.submit">Отправить</button>
+          <button type="submit" class="sb-button-secondary s-form-type-2__button"
+                  style="display:block;visibility:visible;opacity:1;cursor:pointer;padding:14px 30px;"
+                  data-i18n="form.submit">Отправить</button>
         </div>
       </div>
     </form>
@@ -429,7 +481,7 @@
       <div class="sb-row sb-m-6-bottom sb-m-clear-bottom">
         <h2 class="sb-col_lg-10 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-font-h2 sb-font-title sb-m-12-bottom" data-i18n="contacts.title">Контакты</h2>
         <div class="sb-col_lg-10 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-text-opacity sb-font-p1">
-          <div data-i18n="contacts.hours">Работаем для вас с <b>09:00</b> до <b>23:00</b> каждый день, <b>но отвечаем и в нерабочее время. Пишите!</b> (вверху справа на вкладке Контакты, либо внизу страницы, вы можете выбрать нужный мессенджер и написать нам через него прямо с сайта)</div>
+          <div data-i18n="contacts.hours">Работаем для вас с 09:00 до 23:00 каждый день, но отвечаем и в нерабочее время. Пишите! (вверху справа на вкладке Контакты, либо внизу страницы, вы можете выбрать нужный мессенджер и написать нам через него прямо с сайта)</div>
         </div>
       </div>
       <div class="sb-row">
@@ -512,7 +564,7 @@
   </div>
 </section>
 
-<!-- ================= COMPANY CARD (hidden by default) ================= -->
+<!-- ================= COMPANY CARD ================= -->
 <section class="s-company-card-type-2 sb-block sb-block_fullscreen sb-text-white sb-padding-top_l sb-padding-bottom_l" data-type="company-card" id="company-card">
   <div class="sb-background-image sb-background s-company-card-type-2__background" style="background-image: url(assets/img/d5bf70b5-38d2-4991-b568-b1c371fa20b1-320464.jpeg);">
     <div class="sb-background-overlay" style="opacity: 0.3"></div>
@@ -526,37 +578,37 @@
             <img alt="Бюро переводов литтера" class="sb-image-crop sb-image-crop_loaded lazy" src="https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/block-templates/3061e3e9-d458-498c-8042-174a5ed5b527/3061e3e9-d458-498c-8042-174a5ed5b527-624751.png">
           </div>
           <div class="s-company-card-type-2__info s-company-card-type-2__info_align-left">
-            <h4 class="s-company-card-type-2__title sb-align-left sb-font-h4 sb-font-title">Бюро переводов Литтера</h4>
+            <h4 class="s-company-card-type-2__title sb-align-left sb-font-h4 sb-font-title" data-i18n="requisites.title">Бюро переводов Литтера</h4>
           </div>
         </div>
       </div>
       <div class="sb-col_lg-10 sb-col_md-10 sb-col_sm-12 sb-col_xs-12">
         <div class="s-company-card-type-2__details sb-element-white">
-          <div class="s-company-card-type-2__row s-company-card-type-2__row-wrapper"><div class="s-company-card-type-2__label sb-text-opacity sb-align-left sb-font-p4">Юридический адрес организации</div><div class="s-company-card-type-2__data sb-align-left sb-font-p4">664013, РОССИЯ, ИРКУТСКАЯ ОБЛ, Г ИРКУТСК, УЛИЦА МИЧУРИНА, 7/2</div></div>
-          <div class="s-company-card-type-2__row s-company-card-type-2__row-wrapper"><div class="s-company-card-type-2__label sb-text-opacity sb-align-left sb-font-p4">ИНН</div><div class="s-company-card-type-2__data sb-align-left sb-font-p4">381108453254</div></div>
-          <div class="s-company-card-type-2__row s-company-card-type-2__row-wrapper"><div class="s-company-card-type-2__label sb-text-opacity sb-align-left sb-font-p4">ОГРН</div><div class="s-company-card-type-2__data sb-align-left sb-font-p4">320385000014820</div></div>
-          <div class="s-company-card-type-2__row s-company-card-type-2__row-wrapper"><div class="s-company-card-type-2__label sb-text-opacity sb-align-left sb-font-p4">КПП</div><div class="s-company-card-type-2__data sb-align-left sb-font-p4">-</div></div>
-          <div class="s-company-card-type-2__row s-company-card-type-2__row-wrapper"><div class="s-company-card-type-2__label sb-text-opacity sb-align-left sb-font-p4">Расчетный счет</div><div class="s-company-card-type-2__data sb-align-left sb-font-p4">40802810018350060234</div></div>
-          <div class="s-company-card-type-2__row s-company-card-type-2__row-wrapper"><div class="s-company-card-type-2__label sb-text-opacity sb-align-left sb-font-p4">Банк</div><div class="s-company-card-type-2__data sb-align-left sb-font-p4">БАЙКАЛЬСКИЙ БАНК ПАО СБЕРБАНК</div></div>
-          <div class="s-company-card-type-2__row s-company-card-type-2__row-wrapper"><div class="s-company-card-type-2__label sb-text-opacity sb-align-left sb-font-p4">Юридический адрес банка</div><div class="s-company-card-type-2__data sb-align-left sb-font-p4">Россия, Москва, 117312, ул. Вавилова, д.19</div></div>
-          <div class="s-company-card-type-2__row s-company-card-type-2__row-wrapper"><div class="s-company-card-type-2__label sb-text-opacity sb-align-left sb-font-p4">Корр.счет банка</div><div class="s-company-card-type-2__data sb-align-left sb-font-p4">30101810900000000607</div></div>
-          <div class="s-company-card-type-2__row s-company-card-type-2__row-wrapper"><div class="s-company-card-type-2__label sb-text-opacity sb-align-left sb-font-p4">ИНН банка</div><div class="s-company-card-type-2__data sb-align-left sb-font-p4">7707083893</div></div>
-          <div class="s-company-card-type-2__row s-company-card-type-2__row-wrapper"><div class="s-company-card-type-2__label sb-text-opacity sb-align-left sb-font-p4">БИК банка</div><div class="s-company-card-type-2__data sb-align-left sb-font-p4">042520607</div></div>
+          <div class="s-company-card-type-2__row s-company-card-type-2__row-wrapper"><div class="s-company-card-type-2__label sb-text-opacity sb-align-left sb-font-p4" data-i18n="requisites.legalAddress">Юридический адрес организации</div><div class="s-company-card-type-2__data sb-align-left sb-font-p4">664013, РОССИЯ, ИРКУТСКАЯ ОБЛ, Г ИРКУТСК, УЛИЦА МИЧУРИНА, 7/2</div></div>
+          <div class="s-company-card-type-2__row s-company-card-type-2__row-wrapper"><div class="s-company-card-type-2__label sb-text-opacity sb-align-left sb-font-p4" data-i18n="requisites.inn">ИНН</div><div class="s-company-card-type-2__data sb-align-left sb-font-p4">381108453254</div></div>
+          <div class="s-company-card-type-2__row s-company-card-type-2__row-wrapper"><div class="s-company-card-type-2__label sb-text-opacity sb-align-left sb-font-p4" data-i18n="requisites.ogrn">ОГРН</div><div class="s-company-card-type-2__data sb-align-left sb-font-p4">320385000014820</div></div>
+          <div class="s-company-card-type-2__row s-company-card-type-2__row-wrapper"><div class="s-company-card-type-2__label sb-text-opacity sb-align-left sb-font-p4" data-i18n="requisites.kpp">КПП</div><div class="s-company-card-type-2__data sb-align-left sb-font-p4">-</div></div>
+          <div class="s-company-card-type-2__row s-company-card-type-2__row-wrapper"><div class="s-company-card-type-2__label sb-text-opacity sb-align-left sb-font-p4" data-i18n="requisites.account">Расчетный счет</div><div class="s-company-card-type-2__data sb-align-left sb-font-p4">40802810018350060234</div></div>
+          <div class="s-company-card-type-2__row s-company-card-type-2__row-wrapper"><div class="s-company-card-type-2__label sb-text-opacity sb-align-left sb-font-p4" data-i18n="requisites.bank">Банк</div><div class="s-company-card-type-2__data sb-align-left sb-font-p4">БАЙКАЛЬСКИЙ БАНК ПАО СБЕРБАНК</div></div>
+          <div class="s-company-card-type-2__row s-company-card-type-2__row-wrapper"><div class="s-company-card-type-2__label sb-text-opacity sb-align-left sb-font-p4" data-i18n="requisites.bankAddress">Юридический адрес банка</div><div class="s-company-card-type-2__data sb-align-left sb-font-p4">Россия, Москва, 117312, ул. Вавилова, д.19</div></div>
+          <div class="s-company-card-type-2__row s-company-card-type-2__row-wrapper"><div class="s-company-card-type-2__label sb-text-opacity sb-align-left sb-font-p4" data-i18n="requisites.corrAccount">Корр.счет банка</div><div class="s-company-card-type-2__data sb-align-left sb-font-p4">30101810900000000607</div></div>
+          <div class="s-company-card-type-2__row s-company-card-type-2__row-wrapper"><div class="s-company-card-type-2__label sb-text-opacity sb-align-left sb-font-p4" data-i18n="requisites.bankInn">ИНН банка</div><div class="s-company-card-type-2__data sb-align-left sb-font-p4">7707083893</div></div>
+          <div class="s-company-card-type-2__row s-company-card-type-2__row-wrapper"><div class="s-company-card-type-2__label sb-text-opacity sb-align-left sb-font-p4" data-i18n="requisites.bik">БИК банка</div><div class="s-company-card-type-2__data sb-align-left sb-font-p4">042520607</div></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= YOOKASSA (script-2) ================= -->
+<!-- ================= YOOKASSA ================= -->
 <section data-type="script" id="script-2">
   <div class="sb-container sb-container_no-position">
     <br>
     <form accept-charset="utf-8" action="https://yookassa.ru/integration/simplepay/payment" class="yoomoney-payment-form" method="post" target="_blank">
       <div class="ym-products ym-display-none">
-        <div class="ym-block-title ym-products-title">Товары</div>
+        <div class="ym-block-title ym-products-title" data-i18n="pay.products">Товары</div>
         <div class="ym-product">
-          <div class="ym-product-line"><span class="ym-product-description"><span class="ym-product-count">1×</span>Перевод с/на иностранный язык</span><span class="ym-product-price" data-count="1" data-id="36" data-price="0.0">0,00&nbsp;₽</span></div>
+          <div class="ym-product-line"><span class="ym-product-description"><span class="ym-product-count">1×</span><span data-i18n="pay.productName">Перевод с/на иностранный язык</span></span><span class="ym-product-price" data-count="1" data-id="36" data-price="0.0">0,00&nbsp;₽</span></div>
           <input disabled name="text" type="hidden" value="Перевод с/на иностранный язык">
           <input disabled name="price" type="hidden" value="0.0">
           <input disabled name="quantity" type="hidden" value="1">
@@ -567,7 +619,7 @@
       </div>
       <input name="ym_merchant_receipt" type="hidden" value="">
       <div class="ym-customer-info">
-        <div class="ym-block-title">О покупателе</div>
+        <div class="ym-block-title" data-i18n="pay.buyer">О покупателе</div>
         <input class="ym-input" name="cps_email" placeholder="Email" type="text" value="">
         <input class="ym-input" name="cps_phone" placeholder="Телефон" type="text" value="">
       </div>
@@ -575,7 +627,7 @@
       <input name="sumEqualPrice" type="hidden" value="true">
       <div class="ym-payment-btn-block ym-before-line ym-align-space-between">
         <div class="ym-input-icon-rub"><input class="ym-input ym-sum-input ym-required-input" name="sum" placeholder="0.00" step="any" type="number"></div>
-        <button class="ym-btn-pay ym-result-price" data-text="Заплатить"><span class="ym-text-crop">Заплатить</span><span class="ym-price-output"></span></button>
+        <button class="ym-btn-pay ym-result-price" data-text="Заплатить"><span class="ym-text-crop" data-i18n="pay.pay">Заплатить</span><span class="ym-price-output"></span></button>
         <img alt="ЮKassa" class="ym-logo" height="27" src="https://yookassa.ru/integration/simplepay/img/iokassa-gray.svg?v=1.23.0" width="114">
       </div>
       <input name="shopId" type="hidden" value="1537158">
@@ -624,10 +676,10 @@
         </div>
         <div class="s-text-type-5__content sb-m-clear-bottom">
           <h4 class="sb-font-h4 sb-font-title sb-m-18-bottom" data-i18n="privacy.title">Политика конфиденциальности Бюро переводов Литтера</h4>
-          <div class="sb-font-p3">
-            Я даю согласие Бюро переводов Литтера (далее — Компания) на обработку всех моих персональных данных, указанных мной при оформлении заказа, любыми способами, в том числе третьими лицами, в том числе воспроизведение, электронное копирование, обезличивание, блокирование, уничтожение, а также вышеуказанную обработку иных моих персональных данных, полученных в результате их обработки, в любых целях, прямо или косвенно связанных с предложением иных продуктов Компании, и направления мне информации о новых продуктах и услугах Компании и/или его контрагентов.<br><br>
-            Указанное согласие дано на срок 5 лет, а&nbsp;в&nbsp;случае его отзыва обработка моих персональных данных должна быть прекращена Компанией и/или третьими лицами и данные уничтожены при условии расторжения Договора, но в любом случае не позднее 1 (одного) года с даты прекращения действия Договора.<br><br>
-            Я даю согласие на получение мной рекламы, рассылки, в том числе по сети подвижной радиотелефонной связи, от&nbsp;Компании, его контрагентов и&nbsp;аффилированных лиц.
+          <div class="sb-font-p3" data-i18n="privacy.text">
+            Я даю согласие Бюро переводов Литтера (далее — Компания) на обработку всех моих персональных данных, указанных мной при оформлении заказа, любыми способами, в том числе третьими лицами, в том числе воспроизведение, электронное копирование, обезличивание, блокирование, уничтожение, а также вышеуказанную обработку иных моих персональных данных, полученных в результате их обработки, в любых целях, прямо или косвенно связанных с предложением иных продуктов Компании, и направления мне информации о новых продуктах и услугах Компании и/или его контрагентов.
+            Указанное согласие дано на срок 5 лет, а в случае его отзыва обработка моих персональных данных должна быть прекращена Компанией и/или третьими лицами и данные уничтожены при условии расторжения Договора, но в любом случае не позднее 1 (одного) года с даты прекращения действия Договора.
+            Я даю согласие на получение мной рекламы, рассылки, в том числе по сети подвижной радиотелефонной связи, от Компании, его контрагентов и аффилированных лиц.
           </div>
         </div>
       </div>
@@ -662,7 +714,7 @@
 })();
 </script>
 
-<!-- ================= COMPANY CARD: скрытие по умолчанию ================= -->
+<!-- ================= COMPANY CARD HIDE ================= -->
 <style>
 #company-card[hidden] { display: none !important; }
 #company-card .requisites-hide-button { display: block; margin: 0 0 20px auto; padding: 10px 16px; border: 1px solid rgba(255,255,255,.75); border-radius: 4px; background: rgba(0,0,0,.18); color: #fff; font: inherit; cursor: pointer; }
@@ -686,7 +738,7 @@
 })();
 </script>
 
-<!-- ================= FORM STATUS (contact=success|error) ================= -->
+<!-- ================= FORM STATUS ================= -->
 <script id="littera-form-status">
 (function () {
   var params = new URLSearchParams(window.location.search);
@@ -717,32 +769,37 @@
 })();
 </script>
 
-<!-- ================= FORM SUBMIT LOG (diagnostic) ================= -->
+<!-- ================= SELECT LANGUAGE (UI) ================= -->
 <script>
 (function () {
-  var form = document.querySelector('form[name="littera-contact"]');
-  if (!form) return;
-  form.addEventListener('submit', function () {
-    console.log('Littera: отправка формы запущена');
-    console.log('Адрес:', form.action);
-    console.log('Метод:', form.method);
-  }, true);
+  var sel = document.getElementById('litteraLangSelect');
+  if (!sel) return;
+  function sync() {
+    if (window.LitteraI18n) {
+      var cur = window.LitteraI18n.getLang();
+      if (cur && sel.value !== cur) sel.value = cur;
+    }
+  }
+  document.addEventListener('DOMContentLoaded', sync);
+  sel.addEventListener('change', function (e) {
+    if (window.LitteraI18n) window.LitteraI18n.setLang(e.target.value);
+  });
+  document.addEventListener('littera:langchange', function (e) {
+    if (e && e.detail && e.detail.lang && sel.value !== e.detail.lang) sel.value = e.detail.lang;
+    var inp = document.querySelector('input[name="lang"]');
+    if (inp && e && e.detail && e.detail.lang) inp.value = e.detail.lang;
+  });
 })();
 </script>
 
-<!-- ================= SYNC hidden lang + подключение i18n ================= -->
+<!-- ================= SYNC hidden lang (initial) ================= -->
 <script>
-document.addEventListener('littera:langchange', function (e) {
-  var inp = document.querySelector('input[name="lang"]');
-  if (inp) inp.value = e.detail.lang;
-});
-// Первичная синхронизация (на случай если язык уже выбран до события)
 document.addEventListener('DOMContentLoaded', function () {
   var inp = document.querySelector('input[name="lang"]');
   if (inp && window.LitteraI18n) inp.value = window.LitteraI18n.getLang();
 });
 </script>
-<script defer src="assets/js/littera-i18n.js"></script>
 
+<script defer src="assets/js/littera-i18n.js"></script>
 </body>
 </html>
