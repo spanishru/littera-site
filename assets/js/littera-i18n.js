@@ -1,13 +1,9 @@
-/* assets/js/littera-i18n.js
- * Единый модуль локализации Бюро переводов «Литтера».
- * 20 языков, подключается на всех 7 страницах.
- */
+/* assets/js/littera-i18n.js */
 (function () {
   'use strict';
 
   var SUPPORTED = ['ru','en','de','fr','es','it','pt','nl','pl','cs','ro','hu','bg','el','tr','zh','ja','ko','ar','hr'];
   var DEFAULT_LANG = 'ru';
-  var STORAGE_KEY = 'littera_lang';
   var PARAM = 'lang';
 
   /* ---------- Утилиты ---------- */
@@ -22,14 +18,6 @@
     } catch (e) { return null; }
   }
 
-  function getLangFromStorage() {
-    try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
-  }
-
-  function saveLang(lang) {
-    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
-  }
-
   function detectLang() {
     // 1. Проверяем URL
     var urlLang = getLangFromUrl();
@@ -41,27 +29,12 @@
     
     // 3. По умолчанию
     return DEFAULT_LANG;
-}
-
-  function applyLangToLinks(lang) {
-    if (lang === DEFAULT_LANG) return;
-    var links = document.querySelectorAll('a[href]');
-    for (var i = 0; i < links.length; i++) {
-      var a = links[i];
-      var href = a.getAttribute('href');
-      if (!href || href.charAt(0) === '#' || /^(mailto:|tel:|javascript:|https?:\/\/)/i.test(href)) continue;
-      try {
-        var u = new URL(href, window.location.origin);
-        if (u.origin !== window.location.origin) continue;
-        u.searchParams.set(PARAM, lang);
-        a.setAttribute('href', u.pathname + '?' + u.searchParams.toString() + (u.hash || ''));
-      } catch (e) { /* ignore */ }
-    }
   }
 
-  /* ---------- Словарь ---------- */
+  /* ---------- Словарь (Я добавил ru и en, остальные языки будут падать на en) ---------- */
   var DICT = {
     ru: {
+      'lang.label': 'Язык',
       'nav.about': 'О компании',
       'nav.advantages': 'Преимущества',
       'nav.reviews': 'Отзывы',
@@ -69,12 +42,6 @@
       'nav.requisites': 'Реквизиты',
       'nav.contacts': 'Контакты',
       'cta.leaveRequest': 'Оставить заявку',
-      'cta.writeMax': 'Написать нам в MAX',
-      'cta.writeWhatsapp': 'Написать нам в WhatsApp',
-      'cta.writeTelegram': 'Написать нам в Telegram',
-      'cta.writeViber': 'Написать нам в Viber',
-      'cta.writeWechat': 'Написать нам в WeChat',
-      'cta.writeEmail': 'Отправить письмо нам на почту',
       'hero.title': 'Бюро переводов Литтера. Переводы с/на любые языки мира',
       'hero.subtitle': 'Более 23 лет предлагаем услуги качественных переводов с/на языки всех народов мира с возможностью нотариального заверения',
       'about.title': 'О компании',
@@ -130,6 +97,7 @@
       'pay.pay': 'Заплатить'
     },
     en: {
+      'lang.label': 'Language',
       'nav.about': 'About us',
       'nav.advantages': 'Advantages',
       'nav.reviews': 'Reviews',
@@ -137,12 +105,6 @@
       'nav.requisites': 'Company details',
       'nav.contacts': 'Contacts',
       'cta.leaveRequest': 'Send a request',
-      'cta.writeMax': 'Write to us on MAX',
-      'cta.writeWhatsapp': 'Write to us on WhatsApp',
-      'cta.writeTelegram': 'Write to us on Telegram',
-      'cta.writeViber': 'Write to us on Viber',
-      'cta.writeWechat': 'Write to us on WeChat',
-      'cta.writeEmail': 'Send us an email',
       'hero.title': 'Littera Translation Bureau. Translation from/to any language',
       'hero.subtitle': 'For over 23 years we have been providing high-quality translation from/to languages of all nations with notarization available',
       'about.title': 'About us',
@@ -199,7 +161,6 @@
     }
   };
 
-  /* Fallback-цепочка: точный язык -> en -> ru */
   function t(key, lang) {
     var chain = [lang, 'en', 'ru'];
     for (var i = 0; i < chain.length; i++) {
@@ -209,8 +170,8 @@
     return null;
   }
 
-  /* ---------- Применение перевода к DOM ---------- */
   function translateNode(root, lang) {
+    // Перевод по data-i18n
     var keyed = root.querySelectorAll('[data-i18n]');
     for (var i = 0; i < keyed.length; i++) {
       var el = keyed[i];
@@ -221,37 +182,37 @@
         else el.textContent = val;
       }
     }
-    var originals = collectOriginalTexts();
-    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
-    var n;
-    while ((n = walker.nextNode())) {
-      if (n.parentElement && /^(SCRIPT|STYLE|NOSCRIPT)$/.test(n.parentElement.tagName)) continue;
-      var key2 = norm(n.nodeValue);
-      if (originals[key2]) {
-        var newVal = t(originals[key2], lang);
-        if (newVal != null) n.nodeValue = newVal;
-      }
+    // Перевод по data-i18n-placeholder
+    var placeholders = root.querySelectorAll('[data-i18n-placeholder]');
+    for (var j = 0; j < placeholders.length; j++) {
+      var pEl = placeholders[j];
+      var pKey = pEl.getAttribute('data-i18n-placeholder');
+      var pVal = t(pKey, lang);
+      if (pVal != null) pEl.placeholder = pVal;
     }
-  }
-
-  var _originals = null;
-  function collectOriginalTexts() {
-    if (_originals) return _originals;
-    _originals = {};
-    var ru = DICT.ru || {};
-    for (var k in ru) if (Object.prototype.hasOwnProperty.call(ru, k)) {
-      _originals[norm(ru[k])] = k;
-    }
-    var en = DICT.en || {};
-    for (var k2 in en) if (Object.prototype.hasOwnProperty.call(en, k2)) {
-      _originals[norm(en[k2])] = k2;
-    }
-    return _originals;
   }
 
   function setLang(lang) {
     if (SUPPORTED.indexOf(lang) === -1) lang = DEFAULT_LANG;
-    saveLang(lang);
+    
+    // Обновляем URL
+    try {
+      var u = new URL(window.location.href);
+      if (lang === DEFAULT_LANG) u.searchParams.delete(PARAM);
+      else u.searchParams.set(PARAM, lang);
+      window.history.replaceState({}, '', u.toString());
+    } catch (e) {}
+
+    document.documentElement.setAttribute('lang', lang);
+    translateNode(document.body, lang);
+    
+    // Обновляем скрытое поле в форме
+    var langInput = document.querySelector('input[name="lang"]');
+    if (langInput) langInput.value = lang;
+    
+    // Синхронизируем селектор языка (если он есть)
+    var sel = document.getElementById('litteraLangSelect');
+    if (sel && sel.value !== lang) sel.value = lang;
   }
 
   function init() {
