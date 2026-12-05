@@ -28,7 +28,7 @@
 <style>
 /* Фикс кнопки Отправить */
 .s-form-type-2__button { display: inline-flex !important; align-items: center; justify-content: center; width: auto !important; margin: 0 auto !important; }
-/* ЖЕСТКИЙ ФИКС ДЛЯ КНОПКИ ЯЗЫКА */
+/* Фикс кнопки языка (в правом верхнем углу) */
 .littera-lang-wrapper { position: relative; display: inline-block; margin-left: 20px; vertical-align: middle; }
 .littera-lang-btn { 
   background: #fff; border: 1px solid rgba(17,17,17,0.16); border-radius: 8px; padding: 8px 16px; cursor: pointer; 
@@ -38,11 +38,17 @@
 .littera-lang-btn:hover { background: #f5f5f5; }
 .littera-lang-dropdown { 
   display: none; position: absolute; top: 100%; right: 0; background: #fff; border: 1px solid #ddd; border-radius: 8px; 
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 1000; min-width: 160px; max-height: 300px; overflow-y: auto; 
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 1000; min-width: 160px; max-height: 300px; overflow-y: auto; text-align: left;
 }
 .littera-lang-wrapper:hover .littera-lang-dropdown { display: block; }
 .littera-lang-dropdown a { display: block; padding: 10px 16px; color: #333; text-decoration: none; font-size: 14px; white-space: nowrap; }
 .littera-lang-dropdown a:hover { background: #f0f0f0; }
+/* Убираем точки перед заголовками преимуществ */
+.s-advantages-type-9__number { display: none !important; }
+/* Фикс полей формы, чтобы подписи были видны */
+.s-form-type-2__input-wrapper { position: relative; }
+.sb-input__placeholder { display: block !important; position: absolute; top: -20px; left: 0; font-size: 12px; color: #666; }
+.sb-input__field { padding-top: 5px; }
 </style>
 </head>
 
@@ -72,6 +78,7 @@
       </div>
     </div>
   </div>
+  <div class="step-scroll" data-step-scroll=""><div class="step-scroll-round"><div class="step-scroll-arrow"></div></div></div>
 </section>
 
 <!-- ================= HEADER ================= -->
@@ -84,7 +91,20 @@
         <img alt="Бюро переводов Литтера" class="lazy sb-logotype-wrapper__image" src="assets/img/9519cc02-0c9f-421a-9c71-c1e3c606edcf-5414711.jpeg">
       </a>
 
-      <!-- ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА -->
+      <div class="s-header-type-1__menu-wrapper js-menu">
+        <nav class="s-header-type-1__menu">
+          <div class="sb-background" style="background: #FFFFFF;"></div>
+          <ul class="s-header-type-1__link-wrapper">
+            <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="#about" data-i18n="nav.about">О компании</a></li>
+            <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="#advantages" data-i18n="nav.advantages">Преимущества</a></li>
+            <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="#reviews" data-i18n="nav.reviews">Отзывы</a></li>
+            <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="#company-card" data-i18n="nav.requisites">Реквизиты</a></li>
+            <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="#header" data-i18n="nav.contacts">Контакты</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА (Справа) -->
       <div class="littera-lang-wrapper">
         <button class="littera-lang-btn" type="button">
           <span>🌐</span> <span data-i18n="lang.label">Язык</span>
@@ -113,19 +133,7 @@
         </div>
       </div>
 
-      <div class="s-header-type-1__menu-wrapper js-menu">
-        <nav class="s-header-type-1__menu">
-          <div class="sb-background" style="background: #FFFFFF;"></div>
-          <ul class="s-header-type-1__link-wrapper">
-            <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="#about" data-i18n="nav.about">О компании</a></li>
-            <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="#advantages" data-i18n="nav.advantages">Преимущества</a></li>
-            <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="#reviews" data-i18n="nav.reviews">Отзывы</a></li>
-            <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="#company-card" data-i18n="nav.requisites">Реквизиты</a></li>
-            <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="#header" data-i18n="nav.contacts">Контакты</a></li>
-          </ul>
-          <a class="s-header-type-1__button sb-button-secondary sb-button-type_bordered" href="#form" style="border-color: rgba(17,17,17,0.16);" data-i18n="cta.leaveRequest">Оставить заявку</a>
-        </nav>
-      </div>
+      <a class="s-header-type-1__button sb-button-secondary sb-button-type_bordered" href="#form" style="border-color: rgba(17,17,17,0.16); margin-left: 15px;" data-i18n="cta.leaveRequest">Оставить заявку</a>
     </div>
   </div>
 </section>
@@ -157,17 +165,14 @@
     </div>
     <div class="s-advantages-type-9__list sb-row sb-m-clear-bottom">
       <div class="s-advantages-type-9__item sb-col_lg-4 sb-col_md-4 sb-col_sm-6 sb-col_xs-12 sb-m-5-bottom sb-m-clear-bottom">
-        <div class="s-advantages-type-9__number sb-text-additional sb-m-22-bottom sb-font-d1">01.</div>
         <h4 class="sb-font-h4 sb-font-title sb-m-18-bottom" data-i18n="adv.1.title">Оперативно</h4>
         <div class="sb-text-opacity sb-font-p2" data-i18n="adv.1.text">Переводы в течение нескольких часов</div>
       </div>
       <div class="s-advantages-type-9__item sb-col_lg-4 sb-col_md-4 sb-col_sm-6 sb-col_xs-12 sb-m-5-bottom sb-m-clear-bottom">
-        <div class="s-advantages-type-9__number sb-text-additional sb-m-22-bottom sb-font-d1">02.</div>
         <h4 class="sb-font-h4 sb-font-title sb-m-18-bottom" data-i18n="adv.2.title">Ответим даже во сне</h4>
         <div class="sb-text-opacity sb-font-p2" data-i18n="adv.2.text">Вы можете связаться с нами в любое время</div>
       </div>
       <div class="s-advantages-type-9__item sb-col_lg-4 sb-col_md-4 sb-col_sm-6 sb-col_xs-12 sb-m-5-bottom sb-m-clear-bottom">
-        <div class="s-advantages-type-9__number sb-text-additional sb-m-22-bottom sb-font-d1">03.</div>
         <h4 class="sb-font-h4 sb-font-title sb-m-18-bottom" data-i18n="adv.3.title">Просто</h4>
         <div class="sb-text-opacity sb-font-p2" data-i18n="adv.3.text">Отправьте нам фото документа на почту или в любой из мессенджеров, этого достаточно для перевода</div>
       </div>
@@ -214,6 +219,17 @@
   </div>
 </section>
 
+<!-- ================= REVIEWS ================= -->
+<section id="smartwidgets-reviews" data-type="script" aria-label="Отзывы клиентов в SmartWidgets">
+  <span id="reviews"></span>
+  <div class="sb-container sb-container_no-position">
+    <div class="littera-revys-wrap">
+      <script src="https://res.smartwidgets.ru/app.js" async></script>
+      <div class="sw-app" data-app="e4c924fb42697e2d0bd2d4d8a0d93964" data-sw-type="review_all"></div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= FORM ================= -->
 <section class="s-form-type-2 sb-block sb-block_fullscreen sb-text-white" data-type="form" id="form">
   <div class="sb-background-image sb-background" style="background-image: url(https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/patterns/2e0feee7-0cbb-492f-9624-6140cab9c283/2e0feee7-0cbb-492f-9624-6140cab9c283-320214.jpg);">
@@ -228,21 +244,22 @@
       <div class="sb-row s-form-type-2__form-content">
         <h3 class="sb-col_12 sb-font-h3 sb-font-title sb-m-14-bottom" data-i18n="form.title">Задайте свой вопрос здесь</h3>
 
-        <div class="sb-col_12 s-form-type-2__field">
-           <input autocomplete="name" class="sb-input__field" name="name" type="text" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px;" data-i18n-placeholder="form.name" placeholder="Имя">
+        <!-- Поля формы с видимыми подписями (placeholder) -->
+        <div class="sb-col_12 s-form-type-2__field" style="margin-bottom: 15px;">
+           <input class="sb-input__field" name="name" type="text" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px;" data-i18n-placeholder="form.name" placeholder="Имя">
         </div>
-        <div class="sb-col_12 s-form-type-2__field">
-           <input autocomplete="tel" class="sb-input__field" name="phone" required type="tel" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px;" data-i18n-placeholder="form.phone" placeholder="Телефон">
+        <div class="sb-col_12 s-form-type-2__field" style="margin-bottom: 15px;">
+           <input class="sb-input__field" name="phone" required type="tel" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px;" data-i18n-placeholder="form.phone" placeholder="Телефон">
         </div>
-        <div class="sb-col_12 s-form-type-2__field">
-           <input autocomplete="email" class="sb-input__field" name="email" type="email" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px;" data-i18n-placeholder="form.email" placeholder="Email">
+        <div class="sb-col_12 s-form-type-2__field" style="margin-bottom: 15px;">
+           <input class="sb-input__field" name="email" type="email" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px;" data-i18n-placeholder="form.email" placeholder="Email">
         </div>
-        <div class="sb-col_12 s-form-type-2__field">
-           <textarea name="message" rows="4" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px;" data-i18n-placeholder="form.message" placeholder="Сообщение"></textarea>
+        <div class="sb-col_12 s-form-type-2__field" style="margin-bottom: 15px;">
+           <textarea name="message" rows="4" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px;" data-i18n-placeholder="form.message" placeholder="Сообщение"></textarea>
         </div>
 
-        <div class="sb-col_12 s-form-type-2__field">
-          <input id="form-attachments" name="attachments[]" type="file" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" style="margin-bottom:10px;">
+        <div class="sb-col_12 s-form-type-2__field" style="margin-bottom: 15px;">
+          <input id="form-attachments" name="attachments[]" type="file" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
         </div>
 
         <div class="sb-col_12 s-form-type-2__submit" style="text-align: center;">
@@ -264,18 +281,24 @@
   </div>
 </section>
 
-<!-- ================= COMPANY CARD ================= -->
+<!-- ================= COMPANY CARD (Реквизиты) ================= -->
 <section class="s-company-card-type-2 sb-block sb-text-white sb-padding-top_l sb-padding-bottom_l" data-type="company-card" id="company-card" style="background:#111;">
   <div class="sb-container">
     <h2 class="sb-font-h2" data-i18n="requisites.title">Реквизиты</h2>
-    <p style="margin-top:20px;">ИНН: 381108453254<br>ОГРН: 320385000014820<br>Банк: БАЙКАЛЬСКИЙ БАНК ПАО СБЕРБАНК<br>Расчетный счет: 40802810018350060234</p>
+    <p style="margin-top:20px;">
+      <span data-i18n="requisites.companyName">Бюро переводов Литтера</span><br>
+      <span data-i18n="requisites.inn">ИНН</span>: 381108453254<br>
+      <span data-i18n="requisites.ogrn">ОГРН</span>: 320385000014820<br>
+      <span data-i18n="requisites.bank">Банк</span>: БАЙКАЛЬСКИЙ БАНК ПАО СБЕРБАНК<br>
+      <span data-i18n="requisites.account">Расчетный счет</span>: 40802810018350060234
+    </p>
   </div>
 </section>
 
 <!-- ================= FOOTER ================= -->
 <section class="s-footer-customer-type-3 sb-text-dark sb-padding-top_l" data-type="footer-customer" id="footer-customer">
   <div class="sb-container" style="text-align:center; padding-bottom:40px;">
-    <p>Бюро переводов Литтера</p>
+    <p data-i18n="requisites.companyName">Бюро переводов Литтера</p>
     <p style="margin-top:10px;">
       <a href="#about" style="margin:0 10px;" data-i18n="nav.about">О компании</a>
       <a href="#form" style="margin:0 10px;" data-i18n="nav.contacts">Контакты</a>
