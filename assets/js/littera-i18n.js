@@ -1,7 +1,6 @@
 /* assets/js/littera-i18n.js
  * Единый модуль локализации Бюро переводов «Литтера».
  * 20 языков, подключается на всех 7 страницах.
- * Стратегия: сначала data-i18n ключи, затем fallback по нормализованному тексту.
  */
 (function () {
   'use strict';
@@ -36,8 +35,7 @@
     if (urlLang) return urlLang;
     var stored = getLangFromStorage();
     if (stored && SUPPORTED.indexOf(stored) !== -1) return stored;
-    var nav = (navigator.language || '').slice(0, 2).toLowerCase();
-    return SUPPORTED.indexOf(nav) !== -1 ? nav : DEFAULT_LANG;
+    return DEFAULT_LANG;
   }
 
   function applyLangToLinks(lang) {
@@ -56,11 +54,7 @@
     }
   }
 
-  /* ---------- Словарь ----------
-   * В реальном проекте вынесите в отдельные файлы lang/ru.json и т.д.
-   * Здесь — минимальный скелет: ключи + тексты RU/EN, остальные языки
-   * добавляются по аналогии. Fallback: en -> ru.
-   */
+  /* ---------- Словарь ---------- */
   var DICT = {
     ru: {
       'nav.about': 'О компании',
@@ -95,6 +89,9 @@
       'form.attach': 'Прикрепить документы или фотографии (до 5 файлов)',
       'form.name': 'Имя',
       'form.phone': 'Телефон',
+      'form.email': 'Email',
+      'form.message': 'Сообщение',
+      'form.messagePlaceholder': 'Опишите, какой документ нужно перевести, на какой язык, нужен ли нотариус',
       'form.submit': 'Отправить',
       'form.success': 'Заявка успешно отправлена! Мы свяжемся с вами.',
       'form.error': 'Не удалось отправить заявку. Проверьте данные и попробуйте ещё раз.',
@@ -104,7 +101,28 @@
       'privacy.button': 'Политика конфиденциальности',
       'pay.button': 'Оплатить услуги картой прямо на сайте',
       'cookies.text': 'Мы используем cookies для улучшения работы сайта. Подробнее — в Политике. Продолжая пользоваться сайтом, вы даёте согласие на использование файлов cookies.',
-      'cookies.more': 'Подробнее'
+      'cookies.more': 'Подробнее',
+      'service.passport.title': 'Перевод разворота паспорта с фото на основные европейские языки',
+      'service.passport.desc': 'Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.',
+      'service.page.title': 'Одна отчетная страница перевода (1800 знаков с пробелами) на основные европейские языки',
+      'service.page.desc': 'Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.',
+      'service.standard.title': 'Перевод стандартных документов (свидетельство о рождении, заключении брака, разводе, смерти, перемене имени) на основные европейские языки',
+      'service.standard.desc': 'Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.',
+      'requisites.title': 'Бюро переводов Литтера',
+      'requisites.legalAddress': 'Юридический адрес организации',
+      'requisites.inn': 'ИНН',
+      'requisites.ogrn': 'ОГРН',
+      'requisites.kpp': 'КПП',
+      'requisites.account': 'Расчетный счет',
+      'requisites.bank': 'Банк',
+      'requisites.bankAddress': 'Юридический адрес банка',
+      'requisites.corrAccount': 'Корр.счет банка',
+      'requisites.bankInn': 'ИНН банка',
+      'requisites.bik': 'БИК банка',
+      'pay.products': 'Товары',
+      'pay.productName': 'Перевод с/на иностранный язык',
+      'pay.buyer': 'О покупателе',
+      'pay.pay': 'Заплатить'
     },
     en: {
       'nav.about': 'About us',
@@ -139,6 +157,9 @@
       'form.attach': 'Attach documents or photos (up to 5 files)',
       'form.name': 'Name',
       'form.phone': 'Phone',
+      'form.email': 'Email',
+      'form.message': 'Message',
+      'form.messagePlaceholder': 'Describe which document needs translation, into which language, and whether a notary is required',
       'form.submit': 'Send',
       'form.success': 'Your request has been sent successfully! We will contact you.',
       'form.error': 'Failed to send the request. Please check the data and try again.',
@@ -148,12 +169,29 @@
       'privacy.button': 'Privacy Policy',
       'pay.button': 'Pay for services by card on the website',
       'cookies.text': 'We use cookies to improve the website. Learn more in the Policy. By continuing to use the site, you consent to the use of cookies.',
-      'cookies.more': 'Learn more'
+      'cookies.more': 'Learn more',
+      'service.passport.title': 'Translation of passport spread with photo into major European languages',
+      'service.passport.desc': 'Notarization of translation in Irkutsk 1000 RUB, in Moscow 1300 RUB. Certification inscription and translation bureau seal in the target language are free.',
+      'service.page.title': 'One translation page (1800 characters with spaces) into major European languages',
+      'service.page.desc': 'Notarization of translation in Irkutsk 1000 RUB, in Moscow 1300 RUB. Certification inscription and translation bureau seal in the target language are free.',
+      'service.standard.title': 'Translation of standard documents (birth certificate, marriage, divorce, death, name change) into major European languages',
+      'service.standard.desc': 'Notarization of translation in Irkutsk 1000 RUB, in Moscow 1300 RUB. Certification inscription and translation bureau seal in the target language are free.',
+      'requisites.title': 'Littera Translation Bureau',
+      'requisites.legalAddress': 'Legal address',
+      'requisites.inn': 'INN',
+      'requisites.ogrn': 'OGRN',
+      'requisites.kpp': 'KPP',
+      'requisites.account': 'Settlement account',
+      'requisites.bank': 'Bank',
+      'requisites.bankAddress': 'Bank legal address',
+      'requisites.corrAccount': 'Bank correspondent account',
+      'requisites.bankInn': 'Bank INN',
+      'requisites.bik': 'BIK',
+      'pay.products': 'Products',
+      'pay.productName': 'Translation from/to a foreign language',
+      'pay.buyer': 'About the buyer',
+      'pay.pay': 'Pay'
     }
-    /* ... de, fr, es, it, pt, nl, pl, cs, ro, hu, bg, el, tr, zh, ja, ko, ar, hr
-       добавляются по той же схеме. Для 10 проблемных языков (pt, nl, ro,
-       hu, el, sv, da, no, fi, hr) словарь должен быть заполнен ПОЛНОСТЬЮ,
-       иначе останется английский fallback. */
   };
 
   /* Fallback-цепочка: точный язык -> en -> ru */
@@ -168,7 +206,6 @@
 
   /* ---------- Применение перевода к DOM ---------- */
   function translateNode(root, lang) {
-    // 1) По data-i18n
     var keyed = root.querySelectorAll('[data-i18n]');
     for (var i = 0; i < keyed.length; i++) {
       var el = keyed[i];
@@ -179,10 +216,8 @@
         else el.textContent = val;
       }
     }
-    // 2) По нормализованному тексту (поиск по русскому/английскому оригиналу)
     var originals = collectOriginalTexts();
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
-    var nodes = [];
     var n;
     while ((n = walker.nextNode())) {
       if (n.parentElement && /^(SCRIPT|STYLE|NOSCRIPT)$/.test(n.parentElement.tagName)) continue;
@@ -194,8 +229,6 @@
     }
   }
 
-  /* Кэш «оригинальный текст -> ключ». Собирается один раз при загрузке
-     на русской версии (или на любой, если ru-словарь полный). */
   var _originals = null;
   function collectOriginalTexts() {
     if (_originals) return _originals;
@@ -211,7 +244,6 @@
     return _originals;
   }
 
-  /* ---------- Публичный API ---------- */
   function setLang(lang) {
     if (SUPPORTED.indexOf(lang) === -1) lang = DEFAULT_LANG;
     saveLang(lang);
