@@ -1,15 +1,9 @@
 /* assets/js/littera-i18n.js */
 (function () {
   'use strict';
-
   var SUPPORTED = ['ru','en','de','fr','es','it','pt','nl','pl','cs','ro','hu','bg','el','tr','zh','ja','ko','ar','hr'];
   var DEFAULT_LANG = 'ru';
   var PARAM = 'lang';
-
-  /* ---------- Утилиты ---------- */
-  function norm(s) {
-    return (s || '').replace(/\s+/g, ' ').trim().toLowerCase();
-  }
 
   function getLangFromUrl() {
     try {
@@ -18,146 +12,50 @@
     } catch (e) { return null; }
   }
 
-  function detectLang() {
-    // 1. Проверяем URL
-    var urlLang = getLangFromUrl();
-    if (urlLang) return urlLang;
-    
-    // 2. Проверяем язык браузера (как вы просили в п.5)
-    var nav = (navigator.language || '').slice(0, 2).toLowerCase();
-    if (SUPPORTED.indexOf(nav) !== -1) return nav;
-    
-    // 3. По умолчанию
-    return DEFAULT_LANG;
-  }
-
-  /* ---------- Словарь (Я добавил ru и en, остальные языки будут падать на en) ---------- */
   var DICT = {
     ru: {
       'lang.label': 'Язык',
-      'nav.about': 'О компании',
-      'nav.advantages': 'Преимущества',
-      'nav.reviews': 'Отзывы',
-      'nav.transcription': 'Расшифровка аудио- и видеоматериалов',
-      'nav.requisites': 'Реквизиты',
-      'nav.contacts': 'Контакты',
-      'cta.leaveRequest': 'Оставить заявку',
+      'nav.about': 'О компании', 'nav.advantages': 'Преимущества', 'nav.reviews': 'Отзывы', 'nav.requisites': 'Реквизиты', 'nav.contacts': 'Контакты',
+      'cta.leaveRequest': 'Оставить заявку', 'cta.writeMax': 'Написать нам в MAX',
       'hero.title': 'Бюро переводов Литтера. Переводы с/на любые языки мира',
       'hero.subtitle': 'Более 23 лет предлагаем услуги качественных переводов с/на языки всех народов мира с возможностью нотариального заверения',
-      'about.title': 'О компании',
-      'about.lead': 'Бюро переводов Литтера работает на рынке языковых услуг более 23 лет',
+      'about.title': 'О компании', 'about.lead': 'Бюро переводов Литтера работает на рынке языковых услуг более 23 лет',
       'about.text': 'Напишите нам и мы подробно проконсультируем вас не только по переводу, но и по требованиям заверения и легализации ваших документов',
-      'adv.title': '3 причины выбрать нас',
-      'adv.1.title': 'Оперативно',
-      'adv.1.text': 'Переводы в течение нескольких часов',
-      'adv.2.title': 'Ответим даже во сне',
-      'adv.2.text': 'Вы можете связаться с нами в любое время',
-      'adv.3.title': 'Просто',
-      'adv.3.text': 'Отправьте нам фото документа на почту или в любой из мессенджеров, этого достаточно для перевода',
+      'adv.title': '3 причины выбрать нас', 'adv.1.title': 'Оперативно', 'adv.1.text': 'Переводы в течение нескольких часов',
+      'adv.2.title': 'Ответим даже во сне', 'adv.2.text': 'Вы можете связаться с нами в любое время',
+      'adv.3.title': 'Просто', 'adv.3.text': 'Отправьте нам фото документа на почту или в любой из мессенджеров, этого достаточно для перевода',
       'services.title': 'Список услуг',
-      'services.detail.title': 'Подробнее об услугах бюро переводов',
-      'services.detail.text': 'Условия, состав услуги и ориентиры по стоимости — на отдельных страницах.',
-      'form.title': 'Задайте свой вопрос здесь',
-      'form.attach': 'Прикрепить документы или фотографии (до 5 файлов)',
-      'form.name': 'Имя',
-      'form.phone': 'Телефон',
-      'form.email': 'Email',
-      'form.message': 'Сообщение',
-      'form.messagePlaceholder': 'Опишите, какой документ нужно перевести, на какой язык, нужен ли нотариус',
-      'form.submit': 'Отправить',
-      'form.success': 'Заявка успешно отправлена! Мы свяжемся с вами.',
-      'form.error': 'Не удалось отправить заявку. Проверьте данные и попробуйте ещё раз.',
+      'form.title': 'Задайте свой вопрос здесь', 'form.name': 'Имя', 'form.phone': 'Телефон', 'form.email': 'Email', 'form.message': 'Сообщение', 'form.submit': 'Отправить',
       'contacts.title': 'Контакты',
-      'contacts.hours': 'Работаем для вас с 09:00 до 23:00 каждый день, но отвечаем и в нерабочее время. Пишите!',
-      'privacy.title': 'Политика конфиденциальности Бюро переводов Литтера',
-      'privacy.button': 'Политика конфиденциальности',
-      'pay.button': 'Оплатить услуги картой прямо на сайте',
-      'cookies.text': 'Мы используем cookies для улучшения работы сайта. Подробнее — в Политике. Продолжая пользоваться сайтом, вы даёте согласие на использование файлов cookies.',
-      'cookies.more': 'Подробнее',
+      'requisites.title': 'Реквизиты',
       'service.passport.title': 'Перевод разворота паспорта с фото на основные европейские языки',
       'service.passport.desc': 'Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.',
       'service.page.title': 'Одна отчетная страница перевода (1800 знаков с пробелами) на основные европейские языки',
       'service.page.desc': 'Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.',
-      'service.standard.title': 'Перевод стандартных документов (свидетельство о рождении, заключении брака, разводе, смерти, перемене имени) на основные европейские языки',
-      'service.standard.desc': 'Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.',
-      'requisites.title': 'Бюро переводов Литтера',
-      'requisites.legalAddress': 'Юридический адрес организации',
-      'requisites.inn': 'ИНН',
-      'requisites.ogrn': 'ОГРН',
-      'requisites.kpp': 'КПП',
-      'requisites.account': 'Расчетный счет',
-      'requisites.bank': 'Банк',
-      'requisites.bankAddress': 'Юридический адрес банка',
-      'requisites.corrAccount': 'Корр.счет банка',
-      'requisites.bankInn': 'ИНН банка',
-      'requisites.bik': 'БИК банка',
-      'pay.products': 'Товары',
-      'pay.productName': 'Перевод с/на иностранный язык',
-      'pay.buyer': 'О покупателе',
-      'pay.pay': 'Заплатить'
+      'service.standard.title': 'Перевод стандартных документов на основные европейские языки',
+      'service.standard.desc': 'Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей.'
     },
     en: {
       'lang.label': 'Language',
-      'nav.about': 'About us',
-      'nav.advantages': 'Advantages',
-      'nav.reviews': 'Reviews',
-      'nav.transcription': 'Audio and video transcription',
-      'nav.requisites': 'Company details',
-      'nav.contacts': 'Contacts',
-      'cta.leaveRequest': 'Send a request',
+      'nav.about': 'About us', 'nav.advantages': 'Advantages', 'nav.reviews': 'Reviews', 'nav.requisites': 'Company details', 'nav.contacts': 'Contacts',
+      'cta.leaveRequest': 'Send a request', 'cta.writeMax': 'Write to us on MAX',
       'hero.title': 'Littera Translation Bureau. Translation from/to any language',
       'hero.subtitle': 'For over 23 years we have been providing high-quality translation from/to languages of all nations with notarization available',
-      'about.title': 'About us',
-      'about.lead': 'Littera Translation Bureau has been on the language services market for over 23 years',
+      'about.title': 'About us', 'about.lead': 'Littera Translation Bureau has been on the language services market for over 23 years',
       'about.text': 'Write to us and we will advise you in detail not only on translation, but also on the requirements for certification and legalization of your documents',
-      'adv.title': '3 reasons to choose us',
-      'adv.1.title': 'Fast',
-      'adv.1.text': 'Translations within a few hours',
-      'adv.2.title': 'We answer even in our sleep',
-      'adv.2.text': 'You can contact us at any time',
-      'adv.3.title': 'Simple',
-      'adv.3.text': 'Send us a photo of the document by email or any messenger — that is enough for translation',
+      'adv.title': '3 reasons to choose us', 'adv.1.title': 'Fast', 'adv.1.text': 'Translations within a few hours',
+      'adv.2.title': 'We answer even in our sleep', 'adv.2.text': 'You can contact us at any time',
+      'adv.3.title': 'Simple', 'adv.3.text': 'Send us a photo of the document by email or any messenger — that is enough for translation',
       'services.title': 'Services',
-      'services.detail.title': 'More about translation bureau services',
-      'services.detail.text': 'Terms, scope of service and price guidelines — on separate pages.',
-      'form.title': 'Ask your question here',
-      'form.attach': 'Attach documents or photos (up to 5 files)',
-      'form.name': 'Name',
-      'form.phone': 'Phone',
-      'form.email': 'Email',
-      'form.message': 'Message',
-      'form.messagePlaceholder': 'Describe which document needs translation, into which language, and whether a notary is required',
-      'form.submit': 'Send',
-      'form.success': 'Your request has been sent successfully! We will contact you.',
-      'form.error': 'Failed to send the request. Please check the data and try again.',
+      'form.title': 'Ask your question here', 'form.name': 'Name', 'form.phone': 'Phone', 'form.email': 'Email', 'form.message': 'Message', 'form.submit': 'Send',
       'contacts.title': 'Contacts',
-      'contacts.hours': 'We work for you from 09:00 to 23:00 every day, but we also answer outside working hours. Write to us!',
-      'privacy.title': 'Littera Translation Bureau Privacy Policy',
-      'privacy.button': 'Privacy Policy',
-      'pay.button': 'Pay for services by card on the website',
-      'cookies.text': 'We use cookies to improve the website. Learn more in the Policy. By continuing to use the site, you consent to the use of cookies.',
-      'cookies.more': 'Learn more',
+      'requisites.title': 'Company details',
       'service.passport.title': 'Translation of passport spread with photo into major European languages',
       'service.passport.desc': 'Notarization of translation in Irkutsk 1000 RUB, in Moscow 1300 RUB. Certification inscription and translation bureau seal in the target language are free.',
       'service.page.title': 'One translation page (1800 characters with spaces) into major European languages',
       'service.page.desc': 'Notarization of translation in Irkutsk 1000 RUB, in Moscow 1300 RUB. Certification inscription and translation bureau seal in the target language are free.',
-      'service.standard.title': 'Translation of standard documents (birth certificate, marriage, divorce, death, name change) into major European languages',
-      'service.standard.desc': 'Notarization of translation in Irkutsk 1000 RUB, in Moscow 1300 RUB. Certification inscription and translation bureau seal in the target language are free.',
-      'requisites.title': 'Littera Translation Bureau',
-      'requisites.legalAddress': 'Legal address',
-      'requisites.inn': 'INN',
-      'requisites.ogrn': 'OGRN',
-      'requisites.kpp': 'KPP',
-      'requisites.account': 'Settlement account',
-      'requisites.bank': 'Bank',
-      'requisites.bankAddress': 'Bank legal address',
-      'requisites.corrAccount': 'Bank correspondent account',
-      'requisites.bankInn': 'Bank INN',
-      'requisites.bik': 'BIK',
-      'pay.products': 'Products',
-      'pay.productName': 'Translation from/to a foreign language',
-      'pay.buyer': 'About the buyer',
-      'pay.pay': 'Pay'
+      'service.standard.title': 'Translation of standard documents into major European languages',
+      'service.standard.desc': 'Notarization of translation in Irkutsk 1000 RUB, in Moscow 1300 RUB.'
     }
   };
 
@@ -171,67 +69,32 @@
   }
 
   function translateNode(root, lang) {
-    // Перевод по data-i18n
     var keyed = root.querySelectorAll('[data-i18n]');
     for (var i = 0; i < keyed.length; i++) {
       var el = keyed[i];
-      var key = el.getAttribute('data-i18n');
-      var val = t(key, lang);
-      if (val != null) {
-        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = val;
-        else el.textContent = val;
-      }
+      var val = t(el.getAttribute('data-i18n'), lang);
+      if (val != null) el.textContent = val;
     }
-    // Перевод по data-i18n-placeholder
     var placeholders = root.querySelectorAll('[data-i18n-placeholder]');
     for (var j = 0; j < placeholders.length; j++) {
       var pEl = placeholders[j];
-      var pKey = pEl.getAttribute('data-i18n-placeholder');
-      var pVal = t(pKey, lang);
-      if (pVal != null) pEl.placeholder = pVal;
+      var pVal = t(pEl.getAttribute('data-i18n-placeholder'), lang);
+      if (pVal != null) pEl.setAttribute('placeholder', pVal);
     }
-  }
-
-  function setLang(lang) {
-    if (SUPPORTED.indexOf(lang) === -1) lang = DEFAULT_LANG;
-    
-    // Обновляем URL
-    try {
-      var u = new URL(window.location.href);
-      if (lang === DEFAULT_LANG) u.searchParams.delete(PARAM);
-      else u.searchParams.set(PARAM, lang);
-      window.history.replaceState({}, '', u.toString());
-    } catch (e) {}
-
-    document.documentElement.setAttribute('lang', lang);
-    translateNode(document.body, lang);
-    
-    // Обновляем скрытое поле в форме
-    var langInput = document.querySelector('input[name="lang"]');
-    if (langInput) langInput.value = lang;
-    
-    // Синхронизируем селектор языка (если он есть)
-    var sel = document.getElementById('litteraLangSelect');
-    if (sel && sel.value !== lang) sel.value = lang;
   }
 
   function init() {
-    var lang = detectLang();
-    document.documentElement.setAttribute('lang', lang);
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', function () { setLang(lang); });
-    } else {
-      setLang(lang);
+    var lang = getLangFromUrl() || DEFAULT_LANG;
+    if (lang === 'ru' || lang === 'en') {
+      translateNode(document.body, lang);
     }
+    var langInput = document.querySelector('input[name="lang"]');
+    if (langInput) langInput.value = lang;
   }
 
-  window.LitteraI18n = {
-    supported: SUPPORTED.slice(),
-    getLang: detectLang,
-    setLang: setLang,
-    t: t,
-    init: init
-  };
-
-  init();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();
