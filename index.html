@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Бюро переводов «Литтера» — переводы документов, апостиль</title>
 <meta content="Бюро переводов «Литтера»: письменный и устный перевод документов с иностранных языков, нотариальное заверение, апостиль и легализация документов." name="description">
-<meta content="бюро переводов Литтера, бюро переводов, перевод документов, письменный перевод, устный перевод, нотариальный перевод, нотариальное заверение перевода, апостиль, легализация документов" name="keywords">
+<meta content="бюро переводов Литтера, бюро переводов, перевод документов, письменный перевод, устный перевод, нотариальный перевод, нотариальное заверение перевода, апостиль, легализация документов, перевод паспорта, перевод свидетельства о рождении, перевод диплома, перевод справок, перевод с иностранных языков, перевод на иностранные языки" name="keywords">
 <meta content="width=device-width, initial-scale=1" name="viewport">
 <meta content="index,follow,max-image-preview:large" name="robots">
 <link href="assets/styles/styles-element.css" rel="stylesheet">
@@ -52,12 +52,47 @@
 .file-input-btn { display: block; padding: 12px; background: #f4f4f4; border: 1px dashed #ccc; border-radius: 6px; text-align: center; cursor: pointer; color: #333; }
 .file-input-text { display: block; font-size: 12px; color: #666; margin-top: 5px; }
 
-/* Подписи формы */
-.sb-input__field, .sb-textarea__field { padding-top: 18px !important; padding-bottom: 4px !important; height: 50px !important; }
-.sb-input__placeholder, .sb-textarea__placeholder { top: 6px !important; font-size: 11px !important; color: #888 !important; }
-
 /* Реквизиты скрыты по умолчанию */
 #requisites-content { display: none; }
+
+/* === ПЛАВАЮЩИЕ ПОДПИСИ ФОРМЫ === */
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+.input-group input, .input-group textarea {
+  width: 100%;
+  padding: 22px 12px 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: inherit;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input-group input:focus, .input-group textarea:focus {
+  border-color: #904B90;
+}
+.input-group label {
+  position: absolute;
+  top: 16px;
+  left: 12px;
+  font-size: 15px;
+  color: #888;
+  pointer-events: none;
+  transition: 0.2s ease all;
+}
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label,
+.input-group textarea:focus ~ label,
+.input-group textarea:not(:placeholder-shown) ~ label {
+  top: 4px;
+  font-size: 11px;
+  color: #904B90;
+  font-weight: 600;
+}
+.input-group input::placeholder, .input-group textarea::placeholder { color: transparent; }
 </style>
 </head>
 
@@ -219,7 +254,7 @@
         <div class="s-product-list-type-1__item-content">
           <div class="s-product-list-type-1__info">
             <h5 class="sb-pre-wrap sb-skeleton__title sb-align-left sb-font-h5 sb-font-title sb-m-21-bottom" data-goods-field="title" data-i18n="service.passport.title">Перевод разворота паспорта с фото на основные европейские языки</h5>
-            <div class="sb-text-opacity sb-pre-wrap sb-skeleton__text sb-font-p2" data-goods-field="description" data-i18n="service.passport.desc">Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.</div>
+            <div class="sb-text-opacity sb-pre-wrap sb-skeleton__text sb-font-p2" data-goods-field="description" data-i18n="service.passport.desc">Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей.</div>
           </div>
           <h4 class="s-product-list-type-1__price sb-skeleton__price sb-font-h4 sb-font-title" data-goods-field="priceFull" data-i18n="price.700">700&nbsp;₽</h4>
         </div>
@@ -228,7 +263,7 @@
         <div class="s-product-list-type-1__item-content">
           <div class="s-product-list-type-1__info">
             <h4 class="sb-pre-wrap sb-skeleton__title sb-font-h4 sb-font-title sb-m-18-bottom" data-goods-field="title" data-i18n="service.page.title">Одна отчетная страница перевода (1800 знаков с пробелами) на основные европейские языки</h4>
-            <div class="sb-text-opacity sb-pre-wrap sb-skeleton__text sb-font-p2" data-goods-field="description" data-i18n="service.page.desc">Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.</div>
+            <div class="sb-text-opacity sb-pre-wrap sb-skeleton__text sb-font-p2" data-goods-field="description" data-i18n="service.page.desc">Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей.</div>
           </div>
           <h4 class="s-product-list-type-1__price sb-skeleton__price sb-font-h4 sb-font-title" data-goods-field="priceFull" data-i18n="price.700">700&nbsp;₽</h4>
         </div>
@@ -236,8 +271,8 @@
       <div class="s-product-list-type-1__item">
         <div class="s-product-list-type-1__item-content">
           <div class="s-product-list-type-1__info">
-            <h4 class="sb-pre-wrap sb-skeleton__title sb-font-h4 sb-font-title sb-m-18-bottom" data-goods-field="title" data-i18n="service.standard.title">Перевод стандартных документов (свидетельство о рождении, заключении брака, разводе, смерти, перемене имени) на основные европейские языки</h4>
-            <div class="sb-text-opacity sb-pre-wrap sb-skeleton__text sb-font-p2" data-goods-field="description" data-i18n="service.standard.desc">Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.</div>
+            <h4 class="sb-pre-wrap sb-skeleton__title sb-font-h4 sb-font-title sb-m-18-bottom" data-goods-field="title" data-i18n="service.standard.title">Перевод стандартных документов на основные европейские языки</h4>
+            <div class="sb-text-opacity sb-pre-wrap sb-skeleton__text sb-font-p2" data-goods-field="description" data-i18n="service.standard.desc">Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей.</div>
           </div>
           <h4 class="s-product-list-type-1__price sb-skeleton__price sb-font-h4 sb-font-title" data-goods-field="priceFull" data-i18n="price.700">700&nbsp;₽</h4>
         </div>
@@ -304,17 +339,30 @@
       <div class="sb-row s-form-type-2__form-content sb-m-clear-top">
         <h3 class="sb-col_12 sb-font-h3 sb-font-title sb-m-14-bottom" data-i18n="form.title">Задайте свой вопрос здесь</h3>
         
+        <!-- Плавающие подписи -->
         <div class="sb-col_12 s-form-type-2__field">
-           <input autocomplete="name" class="sb-input__field" name="name" type="text" style="width:100%; padding:18px 12px 4px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px;" data-i18n-placeholder="form.name" placeholder="Имя">
+          <div class="input-group">
+            <input type="text" name="name" placeholder=" " data-i18n-placeholder="form.name">
+            <label data-i18n="form.name">Имя</label>
+          </div>
         </div>
         <div class="sb-col_12 s-form-type-2__field">
-           <input autocomplete="tel" class="sb-input__field" name="phone" required type="tel" style="width:100%; padding:18px 12px 4px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px;" data-i18n-placeholder="form.phone" placeholder="Телефон">
+          <div class="input-group">
+            <input type="tel" name="phone" required placeholder=" " data-i18n-placeholder="form.phone">
+            <label data-i18n="form.phone">Телефон</label>
+          </div>
         </div>
         <div class="sb-col_12 s-form-type-2__field">
-           <input autocomplete="email" class="sb-input__field" name="email" type="email" style="width:100%; padding:18px 12px 4px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px;" data-i18n-placeholder="form.email" placeholder="Email">
+          <div class="input-group">
+            <input type="email" name="email" placeholder=" " data-i18n-placeholder="form.email">
+            <label data-i18n="form.email">Email</label>
+          </div>
         </div>
         <div class="sb-col_12 s-form-type-2__field">
-           <textarea name="message" rows="4" style="width:100%; padding:18px 12px 4px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px;" data-i18n-placeholder="form.message" placeholder="Сообщение"></textarea>
+          <div class="input-group">
+            <textarea name="message" rows="4" placeholder=" " data-i18n-placeholder="form.message"></textarea>
+            <label data-i18n="form.message">Сообщение</label>
+          </div>
         </div>
 
         <div class="sb-col_12 s-form-type-2__field">
@@ -338,7 +386,7 @@
   </div>
 </section>
 
-<!-- CONTACTS (Возвращены все иконки и ссылки) -->
+<!-- CONTACTS -->
 <section class="s-contacts-extensible-type-2 sb-text-dark sb-padding-top_l sb-padding-bottom_l" data-type="contacts-extensible" id="contacts-extensible">
   <div class="sb-background" style="background: #FFFFFF;"></div>
   <div class="sb-m-clear-top">
@@ -385,7 +433,7 @@
   </div>
 </section>
 
-<!-- COMPANY CARD (Оригинальные реквизиты, скрыты по умолчанию) -->
+<!-- COMPANY CARD (Оригинальные реквизиты) -->
 <section class="s-company-card-type-2 sb-block sb-text-white sb-padding-top_l sb-padding-bottom_l" data-type="company-card" id="company-card" style="background:#111;">
   <div class="sb-container">
     <button aria-label="Скрыть реквизиты" class="requisites-hide-button" type="button" data-i18n="requisites.hideBtn" style="display: block; margin: 0 0 20px auto; padding: 10px 16px; border: 1px solid rgba(255,255,255,.75); border-radius: 4px; background: rgba(0,0,0,.18); color: #fff; cursor: pointer;">Скрыть реквизиты ×</button>
@@ -521,7 +569,6 @@ document.addEventListener('DOMContentLoaded', function () {
   var hideBtn = document.querySelector('.requisites-hide-button');
   var reqContent = document.getElementById('requisites-content');
   if (hideBtn && reqContent) {
-    // По умолчанию скрыто
     reqContent.style.display = 'none';
     hideBtn.innerHTML = 'Показать реквизиты +';
 
@@ -551,9 +598,27 @@ document.addEventListener('DOMContentLoaded', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
+
+  // 5. Проверка статуса отправки формы
+  var urlParams = new URLSearchParams(window.location.search);
+  var status = urlParams.get('contact');
+  if (status === 'success') {
+    var successMsg = document.querySelector('[data-status-success]');
+    if (successMsg) successMsg.style.display = 'block';
+    // Убираем параметр из URL
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+    }
+  } else if (status === 'error') {
+    var errorMsg = document.getElementById('contact-error-message');
+    if (errorMsg) errorMsg.style.display = 'block';
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+    }
+  }
 });
 
-// 5. АВТОПЕРЕВОД (замена ₽ на RUB, защита бренда)
+// 6. АВТОПЕРЕВОД (замена ₽ на RUB, защита бренда)
 (function() {
   var urlParams = new URLSearchParams(window.location.search);
   var currentLang = urlParams.get('lang') || localStorage.getItem('littera_lang') || 'ru';
