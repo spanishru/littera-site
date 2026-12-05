@@ -24,11 +24,12 @@
 <link href="assets/styles/footer-customer-type-3.css" rel="stylesheet">
 <link href="assets/styles/bevel-type-1.css" rel="stylesheet">
 <link href="assets/styles/popups.css" rel="stylesheet">
+<link href="assets/styles/step-scroll.css" rel="stylesheet">
 
 <style>
 /* Фикс кнопки Отправить */
 .s-form-type-2__button { display: inline-flex !important; align-items: center; justify-content: center; width: auto !important; margin: 0 auto !important; }
-/* Фикс кнопки языка (в правом верхнем углу) */
+/* Фикс кнопки языка */
 .littera-lang-wrapper { position: relative; display: inline-block; margin-left: 20px; vertical-align: middle; }
 .littera-lang-btn { 
   background: #fff; border: 1px solid rgba(17,17,17,0.16); border-radius: 8px; padding: 8px 16px; cursor: pointer; 
@@ -45,17 +46,16 @@
 .littera-lang-dropdown a:hover { background: #f0f0f0; }
 /* Убираем точки перед заголовками преимуществ */
 .s-advantages-type-9__number { display: none !important; }
-/* Фикс полей формы, чтобы подписи были видны */
-.s-form-type-2__input-wrapper { position: relative; }
-.sb-input__placeholder { display: block !important; position: absolute; top: -20px; left: 0; font-size: 12px; color: #666; }
-.sb-input__field { padding-top: 5px; }
+/* Убираем белую рамку вокруг Hero */
+.s-main-type-3__container { padding: 0 !important; }
+.s-main-type-3 { margin: 0 !important; border: none !important; }
 </style>
 </head>
 
 <body class="sb-body inter-bold__title inter sb-content-size_m sb-buttons-border_round">
 <div class="site-wrapper" tabindex="0">
 
-<!-- ================= HERO ================= -->
+<!-- HERO -->
 <section class="s-main-type-3 sb-block sb-block_fullscreen s-main-type-3_with-scroll-icon sb-text-white sb-align-center" data-type="main" id="main">
   <div class="sb-background-image sb-background" style="background-image: url(https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/patterns/d527a55b-0150-48f8-a69c-3abd9f033950/d527a55b-0150-48f8-a69c-3abd9f033950-320201.jpg);">
     <div class="sb-background-overlay" style="opacity: 0.3"></div>
@@ -81,7 +81,7 @@
   <div class="step-scroll" data-step-scroll=""><div class="step-scroll-round"><div class="step-scroll-arrow"></div></div></div>
 </section>
 
-<!-- ================= HEADER ================= -->
+<!-- HEADER -->
 <section class="s-header-type-1 sb-text-dark" data-type="header" id="header">
   <div class="sb-background" style="background: #FFFFFF;"></div>
   <div class="sb-container">
@@ -104,7 +104,7 @@
         </nav>
       </div>
 
-      <!-- ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА (Справа) -->
+      <!-- ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА -->
       <div class="littera-lang-wrapper">
         <button class="littera-lang-btn" type="button">
           <span>🌐</span> <span data-i18n="lang.label">Язык</span>
@@ -138,7 +138,7 @@
   </div>
 </section>
 
-<!-- ================= ABOUT ================= -->
+<!-- ABOUT -->
 <section class="s-about-type-2 sb-text-dark sb-padding-top_l sb-padding-bottom_l" data-type="about" id="about">
   <div class="sb-background" style="background: #FFFFFF;"></div>
   <div class="sb-container">
@@ -154,7 +154,7 @@
   </div>
 </section>
 
-<!-- ================= ADVANTAGES ================= -->
+<!-- ADVANTAGES -->
 <section class="s-advantages-type-9 sb-text-dark sb-padding-top_l sb-padding-bottom_l" data-type="advantages" id="advantages">
   <div class="sb-background" style="background: #FFFFFF;"></div>
   <div class="sb-container sb-m-clear-bottom">
@@ -180,7 +180,7 @@
   </div>
 </section>
 
-<!-- ================= PRODUCT LIST ================= -->
+<!-- PRODUCT LIST -->
 <section class="s-product-list-type-1 s-product-list-type-1_bordered sb-text-dark sb-padding-top_l sb-padding-bottom_l" data-type="product-list" id="product-list">
   <div class="sb-background" style="background: #fff;"></div>
   <div class="sb-container sb-m-clear-bottom">
@@ -219,7 +219,26 @@
   </div>
 </section>
 
-<!-- ================= REVIEWS ================= -->
+<!-- SERVICE PAGES -->
+<section class="sb-block sb-padding-top_l sb-padding-bottom_l" id="service-pages" style="background:#f7f8fa">
+  <div class="sb-container">
+    <h2 class="sb-font-h3 sb-font-title" data-i18n="services.detail.title">Подробнее об услугах бюро переводов</h2>
+    <p data-i18n="services.detail.text">Условия, состав услуги и ориентиры по стоимости — на отдельных страницах.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+      <a href="/perevod-dokumentov/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.docs">Перевод документов →</a>
+      <a href="/perevod-pasporta/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.passport">Перевод паспорта →</a>
+      <a href="/perevod-svidetelstv/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.certificates">Перевод свидетельств →</a>
+      <a href="/notarialnoe-zaverenie/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.notary">Нотариальное заверение →</a>
+      <a href="/rasshifrovka-audio/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.transcription">Расшифровка аудио- и видеоматериалов →</a>
+    </div>
+    <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:16px">
+      <a href="#company-card" data-i18n="nav.requisites">Реквизиты</a>
+      <a href="#reviews" data-i18n="nav.reviews">Живые отзывы о нас на различных площадках</a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
 <section id="smartwidgets-reviews" data-type="script" aria-label="Отзывы клиентов в SmartWidgets">
   <span id="reviews"></span>
   <div class="sb-container sb-container_no-position">
@@ -230,7 +249,7 @@
   </div>
 </section>
 
-<!-- ================= FORM ================= -->
+<!-- FORM -->
 <section class="s-form-type-2 sb-block sb-block_fullscreen sb-text-white" data-type="form" id="form">
   <div class="sb-background-image sb-background" style="background-image: url(https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/patterns/2e0feee7-0cbb-492f-9624-6140cab9c283/2e0feee7-0cbb-492f-9624-6140cab9c283-320214.jpg);">
     <div class="sb-background-overlay" style="opacity: 0.3"></div>
@@ -244,7 +263,6 @@
       <div class="sb-row s-form-type-2__form-content">
         <h3 class="sb-col_12 sb-font-h3 sb-font-title sb-m-14-bottom" data-i18n="form.title">Задайте свой вопрос здесь</h3>
 
-        <!-- Поля формы с видимыми подписями (placeholder) -->
         <div class="sb-col_12 s-form-type-2__field" style="margin-bottom: 15px;">
            <input class="sb-input__field" name="name" type="text" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px;" data-i18n-placeholder="form.name" placeholder="Имя">
         </div>
@@ -270,18 +288,54 @@
   </div>
 </section>
 
-<!-- ================= CONTACTS ================= -->
+<!-- CONTACTS -->
 <section class="s-contacts-extensible-type-2 sb-text-dark sb-padding-top_l sb-padding-bottom_l" data-type="contacts-extensible" id="contacts-extensible">
-  <div class="sb-container">
-    <h2 class="sb-font-h2 sb-font-title sb-m-12-bottom" data-i18n="contacts.title">Контакты</h2>
-    <div class="sb-row">
-      <div class="sb-col_lg-6"><h4 class="sb-font-h4">+79246033487</h4></div>
-      <div class="sb-col_lg-6"><h4 class="sb-font-h4">perevod_littera@bk.ru</h4></div>
+  <div class="sb-background" style="background: #FFFFFF;"></div>
+  <div class="sb-m-clear-top">
+    <div class="sb-container sb-m-clear-bottom">
+      <div class="sb-row sb-m-6-bottom sb-m-clear-bottom">
+        <h2 class="sb-col_lg-10 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-font-h2 sb-font-title sb-m-12-bottom" data-i18n="contacts.title">Контакты</h2>
+        <div class="sb-col_lg-10 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-text-opacity sb-font-p1">
+          <div data-i18n="contacts.hours">Работаем для вас с <b>09:00</b> до <b>23:00</b> каждый день, <b>но отвечаем и в нерабочее время. Пишите!</b> (вверху справа на вкладке Контакты, либо внизу страницы, вы можете выбрать нужный мессенджер и написать нам через него прямо с сайта)</div>
+        </div>
+      </div>
+      <div class="sb-row">
+        <div class="sb-col_lg-6 sb-col_md-6 sb-col_sm-12 sb-col_xs-12 s-contacts-extensible-type-2__item-wrapper sb-m-7-top sb-m-7-bottom">
+          <div class="s-contacts-extensible-type-2__item">
+            <div class="s-contacts-extensible-type-2__icon"><img alt="Телефон" class="sb-image-crop sb-image-crop_loaded lazy" src="https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/block-templates/24eefa92-33c0-4a7a-8ebe-cb61fecb2a3b/24eefa92-33c0-4a7a-8ebe-cb61fecb2a3b-623405.png"></div>
+            <div class="s-contacts-extensible-type-2__info sb-m-clear-bottom"><h4 class="sb-font-h4 sb-font-title sb-m-18-bottom">+79246033487</h4></div>
+          </div>
+        </div>
+        <div class="sb-col_lg-6 sb-col_md-6 sb-col_sm-12 sb-col_xs-12 s-contacts-extensible-type-2__item-wrapper sb-m-7-top sb-m-7-bottom">
+          <div class="s-contacts-extensible-type-2__item">
+            <div class="s-contacts-extensible-type-2__icon"><img alt="Мессенджеры" class="sb-image-crop sb-image-crop_loaded lazy" src="assets/img/e8a98752-75a6-4d91-8788-5e524907cdeb-5414697.jpeg"></div>
+            <div class="s-contacts-extensible-type-2__info sb-m-clear-bottom"><h4 class="sb-font-h4 sb-font-title sb-m-18-bottom">WhatsApp, Viber, Telegram, Max</h4></div>
+          </div>
+        </div>
+        <div class="sb-col_lg-6 sb-col_md-6 sb-col_sm-12 sb-col_xs-12 s-contacts-extensible-type-2__item-wrapper sb-m-7-top sb-m-7-bottom">
+          <div class="s-contacts-extensible-type-2__item">
+            <div class="s-contacts-extensible-type-2__icon"><img alt="Телефон" class="sb-image-crop sb-image-crop_loaded lazy" src="assets/img/c2ff0c78-f2fc-4339-8197-38f3f28b89a7-5414696.png"></div>
+            <div class="s-contacts-extensible-type-2__info sb-m-clear-bottom"><h4 class="sb-font-h4 sb-font-title sb-m-18-bottom">+79025785602</h4></div>
+          </div>
+        </div>
+        <div class="sb-col_lg-6 sb-col_md-6 sb-col_sm-12 sb-col_xs-12 s-contacts-extensible-type-2__item-wrapper sb-m-7-top sb-m-7-bottom">
+          <div class="s-contacts-extensible-type-2__item">
+            <div class="s-contacts-extensible-type-2__icon"><img alt="Мессенджеры" class="sb-image-crop sb-image-crop_loaded lazy" src="assets/img/9ffcc84a-8b07-485b-9b50-8e223e07f5fe-5414698.jpeg"></div>
+            <div class="s-contacts-extensible-type-2__info sb-m-clear-bottom"><h4 class="sb-font-h4 sb-font-title sb-m-18-bottom">WhatsApp, Viber, Telegram, Max</h4></div>
+          </div>
+        </div>
+        <div class="sb-col_lg-6 sb-col_md-6 sb-col_sm-12 sb-col_xs-12 s-contacts-extensible-type-2__item-wrapper sb-m-7-top sb-m-7-bottom">
+          <div class="s-contacts-extensible-type-2__item">
+            <div class="s-contacts-extensible-type-2__icon"><img alt="E-mail" class="sb-image-crop sb-image-crop_loaded lazy" src="https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/patterns/162e91fe-0f9b-4b35-b4ce-e1c97ea37119/162e91fe-0f9b-4b35-b4ce-e1c97ea37119-623406.png"></div>
+            <div class="s-contacts-extensible-type-2__info sb-m-clear-bottom"><h4 class="sb-font-h4 sb-font-title sb-m-18-bottom">perevod_littera@bk.ru</h4></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ================= COMPANY CARD (Реквизиты) ================= -->
+<!-- COMPANY CARD (Реквизиты) -->
 <section class="s-company-card-type-2 sb-block sb-text-white sb-padding-top_l sb-padding-bottom_l" data-type="company-card" id="company-card" style="background:#111;">
   <div class="sb-container">
     <h2 class="sb-font-h2" data-i18n="requisites.title">Реквизиты</h2>
@@ -295,7 +349,7 @@
   </div>
 </section>
 
-<!-- ================= FOOTER ================= -->
+<!-- FOOTER -->
 <section class="s-footer-customer-type-3 sb-text-dark sb-padding-top_l" data-type="footer-customer" id="footer-customer">
   <div class="sb-container" style="text-align:center; padding-bottom:40px;">
     <p data-i18n="requisites.companyName">Бюро переводов Литтера</p>
@@ -308,7 +362,7 @@
 
 </div>
 
-<!-- ================= СКРИПТЫ ================= -->
+<!-- СКРИПТЫ -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var langLinks = document.querySelectorAll('.littera-lang-dropdown a[data-lang]');
