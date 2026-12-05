@@ -152,10 +152,20 @@
 .littera-lang-wrapper:hover .littera-lang-dropdown { display: block; }
 .littera-lang-dropdown a { display: block; padding: 10px 16px; color: #333; text-decoration: none; font-size: 14px; white-space: nowrap; }
 .littera-lang-dropdown a:hover { background: #f0f0f0; }
+
+/* Кнопка Наверх */
+#scrollToTopBtn { display: none; position: fixed; bottom: 30px; right: 30px; z-index: 9999; width: 50px; height: 50px; background-color: #904B90; color: white; border: none; border-radius: 50%; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3); font-size: 24px; line-height: 50px; text-align: center; transition: opacity 0.3s, background-color 0.3s; }
+#scrollToTopBtn:hover { background-color: #6d356d; }
+
+/* Стили для файла */
 .file-input-wrapper { position: relative; overflow: hidden; display: inline-block; width: 100%; }
 .file-input-wrapper input[type=file] { position: absolute; left: 0; top: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
 .file-input-btn { display: block; padding: 12px; background: #f4f4f4; border: 1px dashed #ccc; border-radius: 6px; text-align: center; cursor: pointer; color: #333; }
 .file-input-text { display: block; font-size: 12px; color: #666; margin-top: 5px; }
+
+/* Подписи формы */
+.sb-input__field, .sb-textarea__field { padding-top: 18px !important; padding-bottom: 4px !important; height: 50px !important; }
+.sb-input__placeholder, .sb-textarea__placeholder { top: 6px !important; font-size: 11px !important; color: #888 !important; }
 </style>
 
 </head><body class="sb-body inter-bold__title inter sb-content-size_m sb-buttons-border_round">
@@ -297,7 +307,7 @@
       </div>
       <div class="s-advantages-type-9__item sb-col_lg-4 sb-col_md-4 sb-col_sm-6 sb-col_xs-12 sb-m-5-bottom sb-m-clear-bottom">
         <h4 class="sb-font-h4 sb-font-title sb-m-18-bottom" data-i18n="adv.3.title">Просто</h4>
-        <div class="sb-text-opacity sb-font-p2" data-i18n="adv.3.text">Отправьте нам фото документа на почту или в любой из мессенджеров, этого достаточно для перевода</div>
+        <div class="sb-text-opacity sb-font-p2" data-i18n="adv.3.text">Отправьте нам фото документа на почту или в любой из мессенджеров</div>
       </div>
     </div>
   </div>
@@ -314,28 +324,28 @@
       <div class="s-product-list-type-1__item">
         <div class="s-product-list-type-1__item-content">
           <div class="s-product-list-type-1__info">
-            <h5 class="sb-pre-wrap sb-skeleton__title sb-align-left sb-font-h5 sb-font-title sb-m-21-bottom" data-goods-field="title" data-i18n="service.passport.title">Перевод разворота паспорта с фото на основные европейские языки</h5>
-            <div class="sb-text-opacity sb-pre-wrap sb-skeleton__text sb-font-p2" data-goods-field="description" data-i18n="service.passport.desc">Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.</div>
+            <h5 class="sb-pre-wrap sb-skeleton__title sb-align-left sb-font-h5 sb-font-title sb-m-21-bottom" data-i18n="service.passport.title">Перевод разворота паспорта с фото на основные европейские языки</h5>
+            <div class="sb-text-opacity sb-pre-wrap sb-skeleton__text sb-font-p2" data-i18n="service.passport.desc">Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей.</div>
           </div>
-          <h4 class="s-product-list-type-1__price sb-skeleton__price sb-font-h4 sb-font-title" data-goods-field="priceFull">700&nbsp;₽</h4>
+          <h4 class="s-product-list-type-1__price sb-skeleton__price sb-font-h4 sb-font-title" data-i18n="price.700">700&nbsp;₽</h4>
         </div>
       </div>
       <div class="s-product-list-type-1__item">
         <div class="s-product-list-type-1__item-content">
           <div class="s-product-list-type-1__info">
-            <h4 class="sb-pre-wrap sb-skeleton__title sb-font-h4 sb-font-title sb-m-18-bottom" data-goods-field="title" data-i18n="service.page.title">Одна отчетная страница перевода (1800 знаков с пробелами) на основные европейские языки</h4>
-            <div class="sb-text-opacity sb-pre-wrap sb-skeleton__text sb-font-p2" data-goods-field="description" data-i18n="service.page.desc">Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.</div>
+            <h4 class="sb-pre-wrap sb-skeleton__title sb-font-h4 sb-font-title sb-m-18-bottom" data-i18n="service.page.title">Одна отчетная страница перевода (1800 знаков с пробелами) на основные европейские языки</h4>
+            <div class="sb-text-opacity sb-pre-wrap sb-skeleton__text sb-font-p2" data-i18n="service.page.desc">Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей.</div>
           </div>
-          <h4 class="s-product-list-type-1__price sb-skeleton__price sb-font-h4 sb-font-title" data-goods-field="priceFull">700&nbsp;₽</h4>
+          <h4 class="s-product-list-type-1__price sb-skeleton__price sb-font-h4 sb-font-title" data-i18n="price.700">700&nbsp;₽</h4>
         </div>
       </div>
       <div class="s-product-list-type-1__item">
         <div class="s-product-list-type-1__item-content">
           <div class="s-product-list-type-1__info">
-            <h4 class="sb-pre-wrap sb-skeleton__title sb-font-h4 sb-font-title sb-m-18-bottom" data-goods-field="title" data-i18n="service.standard.title">Перевод стандартных документов (свидетельство о рождении, заключении брака, разводе, смерти, перемене имени) на основные европейские языки</h4>
-            <div class="sb-text-opacity sb-pre-wrap sb-skeleton__text sb-font-p2" data-goods-field="description" data-i18n="service.standard.desc">Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.</div>
+            <h4 class="sb-pre-wrap sb-skeleton__title sb-font-h4 sb-font-title sb-m-18-bottom" data-i18n="service.standard.title">Перевод стандартных документов на основные европейские языки</h4>
+            <div class="sb-text-opacity sb-pre-wrap sb-skeleton__text sb-font-p2" data-i18n="service.standard.desc">Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей.</div>
           </div>
-          <h4 class="s-product-list-type-1__price sb-skeleton__price sb-font-h4 sb-font-title" data-goods-field="priceFull">700&nbsp;₽</h4>
+          <h4 class="s-product-list-type-1__price sb-skeleton__price sb-font-h4 sb-font-title" data-i18n="price.700">700&nbsp;₽</h4>
         </div>
       </div>
     </div>
@@ -346,35 +356,12 @@
 <section class="sb-block sb-padding-top_l sb-padding-bottom_l" id="service-pages" style="background:#f7f8fa">
   <div class="sb-container">
     <h2 class="sb-font-h3 sb-font-title" data-i18n="services.detail.title">Подробнее об услугах бюро переводов</h2>
-    <p data-i18n="services.detail.text">Условия, состав услуги и ориентиры по стоимости — на отдельных страницах.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px;">
       <a href="/perevod-dokumentov/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.docs">Перевод документов →</a>
       <a href="/perevod-pasporta/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.passport">Перевод паспорта →</a>
       <a href="/perevod-svidetelstv/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.certificates">Перевод свидетельств →</a>
       <a href="/notarialnoe-zaverenie/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.notary">Нотариальное заверение →</a>
-      <a href="/rasshifrovka-audio/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.transcription">Расшифровка аудио- и видеоматериалов →</a>
-    </div>
-    <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:16px">
-      <a href="#company-card" data-i18n="nav.requisites">Реквизиты</a>
-      <a href="#reviews" data-i18n="nav.reviews">Живые отзывы о нас на различных площадках</a>
-    </div>
-  </div>
-</section>
-
-<!-- COOKIES -->
-<section class="s-footer-pinned-type-1 s-footer-pinned-type-1_published" data-banner-id="footer-pinned-1146476" data-type="footer-pinned" id="footer-pinned">
-  <div class="s-footer-pinned-type-1__wrapper sb-text-white">
-    <div class="sb-background" style="background: #111;"></div>
-    <div class="sb-container s-footer-pinned-type-1__container">
-      <div aria-label="Закрыть нижнюю панель" class="s-footer-pinned-type-1__close js-footer-close">
-        <svg aria-hidden="true" class="s-footer-pinned-type-1__close-svg" fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
-          <path clip-rule="evenodd" d="M16.2426 7.75729C15.9079 7.42255 15.3652 7.42255 15.0305 7.75729L12 10.7877L8.96954 7.75729C8.63481 7.42255 8.09209 7.42255 7.75736 7.75729C7.42262 8.09202 7.42262 8.63474 7.75736 8.96947L10.7878 11.9999L7.75736 15.0304C7.42262 15.3651 7.42262 15.9078 7.75736 16.2426C8.09209 16.5773 8.63481 16.5773 8.96954 16.2426L12 13.2121L15.0305 16.2426C15.3652 16.5773 15.9079 16.5773 16.2426 16.2426C16.5774 15.9078 16.5774 15.3651 16.2426 15.0304L13.2122 11.9999L16.2426 8.96947C16.5774 8.63474 16.5774 8.09202 16.2426 7.75729Z" fill="currentColor" fill-rule="evenodd"></path>
-        </svg>
-      </div>
-      <div class="s-footer-pinned-type-1__content">
-        <div class="s-footer-pinned-type-1__text sb-font-p3" data-i18n="cookies.text">Мы используем cookies для улучшения работы сайта. Подробнее — в Политике. Продолжая пользоваться сайтом, вы даёте согласие на использование файлов cookies.</div>
-        <a class="sb-button-primary sb-button-primary_white s-footer-pinned-type-1__button sb-button-scheme-dark" href="#call-to-action-6" style="background-color: #FFFFFF;" data-i18n="cookies.more">Подробнее</a>
-      </div>
+      <a href="/rasshifrovka-audio/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.transcription">Расшифровка аудио и видео →</a>
     </div>
   </div>
 </section>
@@ -391,13 +378,13 @@
 </section>
 
 <!-- FORM -->
-<section class="s-form-type-2 sb-block sb-block_fullscreen s-form-type-2_with-timer sb-text-white" data-type="form" id="form">
+<section class="s-form-type-2 sb-block sb-block_fullscreen sb-text-white" data-type="form" id="form">
   <div class="sb-background-image sb-background" style="background-image: url(https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/patterns/2e0feee7-0cbb-492f-9624-6140cab9c283/2e0feee7-0cbb-492f-9624-6140cab9c283-320214.jpg);">
     <div class="sb-background-overlay" style="opacity: 0.3"></div>
   </div>
   <div class="sb-container s-form-type-2__container">
     <form accept-charset="UTF-8" name="littera-contact" action="https://bplittera.rf.gd/send.php" enctype="multipart/form-data" class="s-form-type-2__main sb-text-dark" method="POST">
-      <input type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+      <input type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-10000px;">
       <input type="hidden" name="lang" value="ru" data-i18n-lang>
       <div class="sb-background" style="background: #fff;"></div>
       
@@ -405,16 +392,16 @@
         <h3 class="sb-col_12 sb-font-h3 sb-font-title sb-m-14-bottom" data-i18n="form.title">Задайте свой вопрос здесь</h3>
         
         <div class="sb-col_12 s-form-type-2__field">
-           <input autocomplete="name" class="sb-input__field" name="name" type="text" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px;" data-i18n-placeholder="form.name" placeholder="Имя">
+           <input autocomplete="name" class="sb-input__field" name="name" type="text" style="width:100%; padding:18px 12px 4px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px;" data-i18n-placeholder="form.name" placeholder="Имя">
         </div>
         <div class="sb-col_12 s-form-type-2__field">
-           <input autocomplete="tel" class="sb-input__field" name="phone" required type="tel" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px;" data-i18n-placeholder="form.phone" placeholder="Телефон">
+           <input autocomplete="tel" class="sb-input__field" name="phone" required type="tel" style="width:100%; padding:18px 12px 4px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px;" data-i18n-placeholder="form.phone" placeholder="Телефон">
         </div>
         <div class="sb-col_12 s-form-type-2__field">
-           <input autocomplete="email" class="sb-input__field" name="email" type="email" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px;" data-i18n-placeholder="form.email" placeholder="Email">
+           <input autocomplete="email" class="sb-input__field" name="email" type="email" style="width:100%; padding:18px 12px 4px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px;" data-i18n-placeholder="form.email" placeholder="Email">
         </div>
         <div class="sb-col_12 s-form-type-2__field">
-           <textarea name="message" rows="4" style="width:100%; padding:12px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px;" data-i18n-placeholder="form.message" placeholder="Сообщение"></textarea>
+           <textarea name="message" rows="4" style="width:100%; padding:18px 12px 4px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px;" data-i18n-placeholder="form.message" placeholder="Сообщение"></textarea>
         </div>
 
         <div class="sb-col_12 s-form-type-2__field">
@@ -425,6 +412,7 @@
               <span class="file-input-text" id="file-name-display" data-i18n="form.fileNotSelected">Файл не выбран</span>
             </div>
           </div>
+          <div style="font-size:12px; color:#666; margin-top:5px;" data-i18n="form.fileLimit">До 5 файлов, не более 10 МБ каждый. Форматы: PDF, DOC, DOCX, JPG, JPEG, PNG.</div>
         </div>
 
         <div class="sb-col_12 s-form-type-2__submit" style="text-align: center;">
@@ -442,54 +430,10 @@
   <div class="sb-background" style="background: #FFFFFF;"></div>
   <div class="sb-container">
     <h2 class="sb-font-h2 sb-font-title sb-m-12-bottom" data-i18n="contacts.title">Контакты</h2>
-    <p data-i18n="contacts.text">Работаем для вас с 09:00 до 23:00 каждый день, но отвечаем и в нерабочее время. Пишите!</p>
+    <p data-i18n="contacts.text">Работаем для вас с 09:00 до 23:00 каждый день, но отвечаем и в нерабочее время.</p>
     <div class="sb-row" style="margin-top:20px;">
       <div class="sb-col_lg-6"><h4 class="sb-font-h4">+79246033487</h4></div>
       <div class="sb-col_lg-6"><h4 class="sb-font-h4">perevod_littera@bk.ru</h4></div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA 1 -->
-<section class="s-call-to-action-type-1 sb-text-dark sb-padding-top_l sb-padding-bottom_l" data-type="call-to-action" id="call-to-action-4">
-  <div class="sb-background" style="background: #ffffff;"></div>
-  <div class="sb-container sb-m-clear-bottom">
-    <div class="s-call-to-action-type-1__buttons sb-m-clear-bottom">
-      <a class="sb-button-primary sb-button-primary_white s-call-to-action-type-1__button sb-m-20-bottom sb-button-scheme-white" href="https://api.whatsapp.com/send?phone=79246033487" style="background-color: #20BF6B;" target="_blank" data-i18n="cta.writeWhatsapp">Написать нам в WhatsApp</a>
-      <a class="sb-button-secondary sb-button-secondary_white s-call-to-action-type-1__button sb-m-20-bottom sb-button-type_bordered" href="https://t.me/bplittera" style="border-color: rgba(125, 201, 254, 1);" target="_blank" data-i18n="cta.writeTelegram">Написать нам в Telegram</a>
-    </div>
-  </div>
-</section>
-
-<!-- CTA 2 -->
-<section class="s-call-to-action-type-1 sb-text-dark sb-padding-top_l sb-padding-bottom_l" data-type="call-to-action" id="call-to-action-5">
-  <div class="sb-background" style="background: #ffffff;"></div>
-  <div class="sb-container sb-m-clear-bottom">
-    <div class="s-call-to-action-type-1__buttons sb-m-clear-bottom">
-      <a class="sb-button-primary sb-button-primary_white s-call-to-action-type-1__button sb-m-20-bottom sb-button-scheme-white" href="https://max.ru/u/f9LHodD0cOK2jtJ7Z84fDNEfv90saKnwfuygN4xUXvLGX0BVg1utsqWq-74?clckid=c0783a1a" style="background-color: rgba(196, 69, 105, 1);" target="_blank" data-i18n="cta.writeMax">Написать нам в Max</a>
-      <a class="sb-button-secondary sb-button-secondary_white s-call-to-action-type-1__button sb-m-20-bottom sb-button-type_bordered" href="mailto:perevod_littera@bk.ru" style="border-color: rgba(48, 57, 82, 1);" data-i18n="cta.writeEmail">Отправить письмо нам на почту</a>
-    </div>
-  </div>
-</section>
-
-<!-- CTA 3 -->
-<section class="s-call-to-action-type-1 sb-text-dark sb-padding-top_l sb-padding-bottom_l" data-type="call-to-action" id="call-to-action-3">
-  <div class="sb-background" style="background: #ffffff;"></div>
-  <div class="sb-container sb-m-clear-bottom">
-    <div class="s-call-to-action-type-1__buttons sb-m-clear-bottom">
-      <a class="sb-button-primary sb-button-primary_white s-call-to-action-type-1__button sb-m-20-bottom sb-button-scheme-white" data-button-animation-enabled="buttonLink" href="viber://chat?number=%2B79246033487" style="background-color: rgba(144, 75, 144, 1);" target="_blank" data-i18n="cta.writeViber">Написать нам в Viber</a>
-      <a class="sb-button-secondary sb-button-secondary_white s-call-to-action-type-1__button sb-m-20-bottom sb-button-type_bordered" data-button-animation-enabled="buttonLink" href="weixin://dl/chat?wxid_7f12v4r3698l22" style="border-color: #20BF6B;" target="_blank" data-i18n="cta.writeWechat">Написать нам в WeChat</a>
-    </div>
-  </div>
-</section>
-
-<!-- CTA 4 -->
-<section class="s-call-to-action-type-1 sb-text-dark sb-padding-top_l sb-padding-bottom_l" data-type="call-to-action" id="call-to-action-6">
-  <div class="sb-background" style="background: #ffffff;"></div>
-  <div class="sb-container sb-m-clear-bottom">
-    <div class="s-call-to-action-type-1__buttons sb-m-clear-bottom">
-      <button class="sb-button-primary sb-button-primary_white s-call-to-action-type-1__button sb-m-20-bottom sb-button-scheme-white" data-button-animation-enabled="buttonLink" data-popup-id="text" style="background-color: #111111;" type="button" data-i18n="privacy.button">Политика конфиденциальности</button>
-      <a class="sb-button-secondary sb-button-secondary_white s-call-to-action-type-1__button sb-m-20-bottom sb-button-type_bordered" data-button-animation-enabled="buttonLink" href="#script-2" style="border-color: rgba(17,17,17,0.16);" data-i18n="pay.button">Оплатить услуги картой прямо на сайте</a>
     </div>
   </div>
 </section>
@@ -511,28 +455,42 @@
   </div>
 </section>
 
-<!-- YOOKASSA -->
-<section data-type="script" id="script-2" style="padding: 40px 0; background: #f7f8fa;">
-  <div class="sb-container">
-    <h2 class="sb-font-h3" data-i18n="pay.title" style="text-align: center; margin-bottom: 20px;">Оплата услуг картой</h2>
-    
-    <form method="POST" action="https://yookassa.ru/integration/simplepay/payment" target="_blank" class="yoomoney-payment-form" style="background:#fff; padding:20px; border-radius:8px; max-width:500px; margin:0 auto; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-      <input type="hidden" name="shopId" value="1537158">
-      
-      <div data-i18n="pay.buyer" style="font-weight:bold; margin-bottom:10px; font-size: 18px; color:#111;">О покупателе</div>
-      <input type="email" name="cps_email" placeholder="Email" required data-i18n-placeholder="pay.email" style="width:100%; padding:12px; margin-bottom:10px; border:1px solid #ccc; border-radius:6px;">
-      <input type="tel" name="cps_phone" placeholder="Телефон" required data-i18n-placeholder="pay.phone" style="width:100%; padding:12px; margin-bottom:10px; border:1px solid #ccc; border-radius:6px;">
-      
-      <div data-i18n="pay.sum" style="font-weight:bold; margin:15px 0 10px; font-size: 18px; color:#111;">Сумма к оплате (руб.)</div>
-      <input type="number" name="sum" placeholder="0.00" step="0.01" required style="width:100%; padding:12px; margin-bottom:20px; border:1px solid #ccc; border-radius:6px;">
-      
-      <button type="submit" style="width:100%; background:#904B90; color:#fff; font-size:16px; padding:14px; border-radius:6px; cursor:pointer; border:none;" data-i18n="pay.submit">Оплатить</button>
-      
-      <input type="hidden" name="paymentType" value="AC">
-      <input type="hidden" name="cms_name" value="Littera">
-      <input type="hidden" name="cps_email_receipt" value="">
-      <input type="hidden" name="ym_merchant_receipt" value="">
+<!-- YOOKASSA (Оригинальная рабочая форма) -->
+<section data-type="script" id="script-2">
+  <div class="sb-container sb-container_no-position">
+    <br>
+    <form accept-charset="utf-8" action="https://yookassa.ru/integration/simplepay/payment" class="yoomoney-payment-form" method="post" target="_blank">
+      <div class="ym-products ym-display-none">
+        <div class="ym-block-title ym-products-title" data-i18n="pay.products">Товары</div>
+        <div class="ym-product">
+          <div class="ym-product-line">
+            <span class="ym-product-description"><span class="ym-product-count">1×</span><span data-i18n="pay.productName">Перевод с/на иностранный язык</span></span>
+            <span class="ym-product-price" data-count="1" data-id="36" data-price="0.0">0,00&nbsp;₽</span>
+          </div>
+          <input disabled name="text" type="hidden" value="Перевод с/на иностранный язык">
+          <input disabled name="price" type="hidden" value="0.0">
+          <input disabled name="quantity" type="hidden" value="1">
+          <input disabled name="paymentSubjectType" type="hidden" value="commodity">
+          <input disabled name="paymentMethodType" type="hidden" value="full_prepayment">
+          <input disabled name="tax" type="hidden" value="1">
+        </div>
+      </div>
+      <input name="ym_merchant_receipt" type="hidden" value="">
+      <div class="ym-customer-info">
+        <div class="ym-block-title" data-i18n="pay.buyer">О покупателе</div>
+        <input class="ym-input" name="cps_email" placeholder="Email" type="text" value="">
+        <input class="ym-input" name="cps_phone" placeholder="Телефон" type="text" value="">
+      </div>
+      <div class="ym-hidden-inputs"></div>
+      <input name="sumEqualPrice" type="hidden" value="true">
+      <div class="ym-payment-btn-block ym-before-line ym-align-space-between">
+        <div class="ym-input-icon-rub"><input class="ym-input ym-sum-input ym-required-input" name="sum" placeholder="0.00" step="any" type="number"></div>
+        <button class="ym-btn-pay ym-result-price" data-text="Заплатить"><span class="ym-text-crop" data-i18n="pay.pay">Заплатить</span><span class="ym-price-output"></span></button>
+        <img alt="ЮKassa" class="ym-logo" height="27" src="https://yookassa.ru/integration/simplepay/img/iokassa-gray.svg?v=1.23.0" width="114">
+      </div>
+      <input name="shopId" type="hidden" value="1537158">
     </form>
+    <script src="https://yookassa.ru/integration/simplepay/js/yookassa_construct_form.js?v=1.23.0"></script>
   </div>
 </section>
 
@@ -548,6 +506,9 @@
 </section>
 
 </div>
+
+<!-- Кнопка Наверх -->
+<button id="scrollToTopBtn" title="Наверх">↑</button>
 
 <!-- ПОПАПЫ -->
 <template id="popups-stash">
@@ -616,10 +577,25 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
   }
+
+  // 4. Кнопка Наверх
+  var topBtn = document.getElementById("scrollToTopBtn");
+  if (topBtn) {
+    window.onscroll = function() {
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        topBtn.style.display = "block";
+      } else {
+        topBtn.style.display = "none";
+      }
+    };
+    topBtn.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 });
 </script>
 
-<!-- АВТОПЕРЕВОД (с защитой от перевода названия бренда) -->
+<!-- АВТОПЕРЕВОД (с защитой бренда и заменой ₽ на RUB) -->
 <script>
 (function() {
   var urlParams = new URLSearchParams(window.location.search);
@@ -637,18 +613,29 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       
       if (textToTranslate && textToTranslate.length > 1) {
-        // Защита бренда
+        // 1. Защита бренда
         var hasBrand = textToTranslate.indexOf('Литтера') !== -1;
-        var protectedText = textToTranslate.replace(/Литтера/g, '___BRAND___');
+        var protectedText = textToTranslate.replace(/Литтера/g, 'XBRANDX');
+
+        // 2. Принудительная замена символа рубля на RUB для API
+        protectedText = protectedText.replace(/₽/g, 'RUB');
+        protectedText = protectedText.replace(/&nbsp;₽/g, ' RUB');
+        protectedText = protectedText.replace(/руб\./g, 'RUB');
 
         fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=ru&tl=' + currentLang + '&dt=t&q=' + encodeURIComponent(protectedText))
           .then(response => response.json())
           .then(data => {
             if (data && data[0] && data[0][0] && data[0][0][0]) {
               var translatedText = data[0][0][0];
+              
+              // Возвращаем бренд обратно
               if (hasBrand) {
-                translatedText = translatedText.replace(/___BRAND___/g, 'Littera');
+                translatedText = translatedText.replace(/XBRANDX/g, 'Littera');
               }
+              
+              // Окончательно убираем возможные артефакты
+              translatedText = translatedText.replace(/&nbsp;/g, ' ');
+
               if (el.hasAttribute('data-i18n')) {
                 el.innerHTML = translatedText;
               } else {
