@@ -31,12 +31,17 @@
   }
 
   function detectLang() {
+    // 1. Проверяем URL
     var urlLang = getLangFromUrl();
     if (urlLang) return urlLang;
-    var stored = getLangFromStorage();
-    if (stored && SUPPORTED.indexOf(stored) !== -1) return stored;
+    
+    // 2. Проверяем язык браузера (как вы просили в п.5)
+    var nav = (navigator.language || '').slice(0, 2).toLowerCase();
+    if (SUPPORTED.indexOf(nav) !== -1) return nav;
+    
+    // 3. По умолчанию
     return DEFAULT_LANG;
-  }
+}
 
   function applyLangToLinks(lang) {
     if (lang === DEFAULT_LANG) return;
@@ -247,16 +252,6 @@
   function setLang(lang) {
     if (SUPPORTED.indexOf(lang) === -1) lang = DEFAULT_LANG;
     saveLang(lang);
-    try {
-      var u = new URL(window.location.href);
-      if (lang === DEFAULT_LANG) u.searchParams.delete(PARAM);
-      else u.searchParams.set(PARAM, lang);
-      window.history.replaceState({}, '', u.toString());
-    } catch (e) {}
-    document.documentElement.setAttribute('lang', lang);
-    translateNode(document.body, lang);
-    applyLangToLinks(lang);
-    document.dispatchEvent(new CustomEvent('littera:langchange', { detail: { lang: lang } }));
   }
 
   function init() {
