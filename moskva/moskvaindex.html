@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бюро переводов «Литтера» в Москве — перевод документов</title>
+<meta name="description" content="Бюро переводов «Литтера» в Москве: перевод документов, паспортов и свидетельств, нотариальное заверение переводов. Уточните стоимость и сроки по телефону.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://bplittera.ru/moskva/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Бюро переводов «Литтера» в Москве">
+<meta property="og:description" content="Перевод документов и нотариальное заверение переводов. Москва, Бобров переулок, 4, строение 2.">
+<meta property="og:url" content="https://bplittera.ru/moskva/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 Arial,sans-serif;color:#252525;background:#fff}
+header,main,footer{max-width:980px;margin:auto;padding:24px}
+header,footer{border-bottom:1px solid #e8e8e8}
+a{color:#145da0}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.2}
+.address{padding:18px;background:#f5f7fa;border-radius:8px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+.actions a{display:inline-block;padding:11px 16px;border:1px solid #145da0;border-radius:6px;text-decoration:none}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://bplittera.ru/moskva/#moscow-office","name":"Бюро переводов «Литтера» — Москва","url":"https://bplittera.ru/moskva/","description":"Бюро переводов «Литтера» в Москве: перевод документов и нотариальное заверение переводов.","telephone":["+79246033487","+79025785602"],"address":{"@type":"PostalAddress","streetAddress":"Бобров переулок, дом 4, строение 2","addressLocality":"Москва","addressRegion":"Москва","addressCountry":"RU"}}</script>
+</head>
+<body>
+<header>
+  <a href="/">Бюро переводов «Литтера»</a>
+</header>
+<main>
+  <h1>Бюро переводов «Литтера» в Москве</h1>
+  <p>Бюро переводов «Литтера» оказывает услуги письменного перевода документов и помогает с нотариальным заверением переводов. Условия, стоимость и сроки выполнения конкретного заказа зависят от языка, объёма и требований принимающей организации.</p>
+  
+  <div class="address">
+    <h2>Адрес московского офиса</h2>
+    <p><strong>Москва, Бобров переулок, дом 4, строение 2.</strong></p>
+    <p>Телефоны: <a href="tel:+79246033487">+7 924 603-34-87</a>, <a href="tel:+79025785602">+7 902 578-56-02</a>.</p>
+  </div>
+  
+  <h2>Услуги бюро переводов</h2>
+  <ul>
+    <li><a href="/perevod-dokumentov/">Перевод документов</a></li>
+    <li><a href="/perevod-pasporta/">Перевод паспорта</a></li>
+    <li><a href="/perevod-svidetelstv/">Перевод свидетельств</a></li>
+    <li><a href="/notarialnoe-zaverenie/">Нотариальное заверение перевода</a></li>
+  </ul>
+  
+  <h2>Как уточнить стоимость и сроки</h2>
+  <p>Свяжитесь с бюро по телефону или отправьте запрос через <a href="/#form">форму обратной связи на сайте</a>. Для предварительной оценки сообщите язык перевода и тип документа. Окончательные условия подтверждаются после ознакомления с документом.</p>
+  
+  <div class="actions">
+    <a href="tel:+79246033487">Позвонить</a>
+    <a href="tel:+79025785602">Второй номер</a>
+    <a href="/#form">Отправить заявку</a>
+  </div>
+  
+  <p><a href="/">Вернуться на главную страницу</a></p>
+</main>
+<footer>
+  Бюро переводов «Литтера» · Москва
+</footer>
+
+<!-- АВТОПЕРЕВОД ДЛЯ ПОДСТРАНИЦ -->
+<script>
+(function() {
+  var urlParams = new URLSearchParams(window.location.search);
+  var currentLang = urlParams.get('lang') || localStorage.getItem('littera_lang') || 'ru';
+  
+  if (currentLang && currentLang !== 'ru' && currentLang !== 'en') {
+    document.addEventListener('DOMContentLoaded', function() {
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      var nodes = [];
+      var n;
+      while ((n = walker.nextNode())) {
+        if (n.parentElement && /^(SCRIPT|STYLE|NOSCRIPT|IFRAME)$/.test(n.parentElement.tagName)) continue;
+        var text = n.nodeValue.trim();
+        if (text.length > 2) nodes.push({ node: n, text: text });
+      }
+      nodes.forEach(function(item) {
+        var protectedText = item.text.replace(/Литтера/g, 'XBRANDX').replace(/₽/g, 'RUB');
+        fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=ru&tl=' + currentLang + '&dt=t&q=' + encodeURIComponent(protectedText))
+          .then(r => r.json())
+          .then(d => {
+            if (d && d[0] && d[0][0] && d[0][0][0]) {
+              item.node.nodeValue = d[0][0][0].replace(/XBRANDX/g, 'Littera').replace(/RUB/g, '₽');
+            }
+          }).catch(e => {});
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
