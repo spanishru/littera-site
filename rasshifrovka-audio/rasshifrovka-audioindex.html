@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Расшифровка аудио- и видеоматериалов — Бюро переводов «Литтера»</title>
+<meta name="description" content="Расшифровка аудио- и видеозаписей, судебных заседаний, интервью и диктофонных записей — бюро переводов «Литтера»">
+<link rel="canonical" href="https://bplittera.ru/rasshifrovka-audio/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Расшифровка аудио- и видеоматериалов — Бюро переводов «Литтера»">
+<meta property="og:description" content="Расшифровка аудио- и видеозаписей, судебных заседаний, интервью и диктофонных записей.">
+<meta property="og:url" content="https://bplittera.ru/rasshifrovka-audio/">
+<style>
+body{margin:0;background:#f7f8fa;color:#20242a;font:17px/1.65 Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:32px 22px 60px}
+.card{background:white;padding:clamp(22px,5vw,48px);border-radius:16px;box-shadow:0 4px 24px #17203312}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.15;margin:0 0 20px}
+h2{font-size:23px;margin-top:30px}
+a{color:#1557a0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+.btn{display:inline-block;padding:12px 18px;border-radius:8px;background:#1557a0;color:#fff;text-decoration:none}
+.muted{color:#626b75;font-size:14px}
+.back{display:inline-block;margin-bottom:24px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="/">← На главную</a>
+  <article class="card">
+    <h1>Расшифровка аудио- и видеоматериалов</h1>
+    <p>Бюро переводов «Литтера» принимает заказы на расшифровку аудио- и видеозаписей в текст. Подготавливаем читаемые стенограммы по материалам заказчика.</p>
+    
+    <h2>Что расшифровываем</h2>
+    <ul>
+      <li>Аудиозаписи и диктофонные записи</li>
+      <li>Стенограммы судебных заседаний</li>
+      <li>Интервью, беседы и подкасты</li>
+      <li>Другие аудио- и видеоматериалы</li>
+    </ul>
+    
+    <h2>Условия заказа</h2>
+    <p>Для оценки отправьте аудио- или видеофайл, укажите язык записи, желаемый формат стенограммы и срок. Возможность обработки, стоимость и сроки согласуются после ознакомления с материалом. Если требуется дословная расшифровка, тайм-коды или обозначение говорящих, сообщите об этом заранее.</p>
+    
+    <h2>Как оформить заказ</h2>
+    <p>Напишите нам и приложите файл или ссылку на материал. До начала работы согласуйте окончательную стоимость, срок и формат выдачи текста.</p>
+    
+    <div class="actions">
+      <a class="btn" href="https://max.ru/u/f9LHodD0cOK2jtJ7Z84fDNEfv90saKnwfuygN4xUXvLGX0BVg1utsqWq-74?clckid=c0783a1a">Написать в MAX</a>
+      <a class="btn" href="mailto:perevod_littera@bk.ru">Написать на почту</a>
+    </div>
+    
+    <p class="muted">Стоимость зависит от длительности, качества записи, количества говорящих и дополнительных требований.</p>
+  </article>
+  
+  <section class="card" style="margin-top:20px">
+    <h2>Другие услуги</h2>
+    <p>
+      <a href="/perevod-dokumentov/">Перевод документов</a> · 
+      <a href="/perevod-pasporta/">Перевод паспорта</a> · 
+      <a href="/perevod-svidetelstv/">Перевод свидетельств</a> · 
+      <a href="/notarialnoe-zaverenie/">Нотариальное заверение</a>
+    </p>
+    <p>
+      <a href="/#company-card">Реквизиты</a> · 
+      <a href="/#reviews">Живые отзывы о нас на различных площадках</a>
+    </p>
+  </section>
+</main>
+
+<!-- АВТОПЕРЕВОД ДЛЯ ПОДСТРАНИЦ -->
+<script>
+(function() {
+  var urlParams = new URLSearchParams(window.location.search);
+  var currentLang = urlParams.get('lang') || localStorage.getItem('littera_lang') || 'ru';
+  
+  if (currentLang && currentLang !== 'ru' && currentLang !== 'en') {
+    document.addEventListener('DOMContentLoaded', function() {
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      var nodes = [];
+      var n;
+      while ((n = walker.nextNode())) {
+        if (n.parentElement && /^(SCRIPT|STYLE|NOSCRIPT|IFRAME)$/.test(n.parentElement.tagName)) continue;
+        var text = n.nodeValue.trim();
+        if (text.length > 2) nodes.push({ node: n, text: text });
+      }
+      nodes.forEach(function(item) {
+        var protectedText = item.text.replace(/Литтера/g, 'XBRANDX').replace(/₽/g, 'RUB');
+        fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=ru&tl=' + currentLang + '&dt=t&q=' + encodeURIComponent(protectedText))
+          .then(r => r.json())
+          .then(d => {
+            if (d && d[0] && d[0][0] && d[0][0][0]) {
+              item.node.nodeValue = d[0][0][0].replace(/XBRANDX/g, 'Littera').replace(/RUB/g, '₽');
+            }
+          }).catch(e => {});
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
