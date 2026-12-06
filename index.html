@@ -54,14 +54,14 @@ html { scroll-behavior: smooth; }
   overflow: hidden !important;
   width: 100% !important;
   max-width: 100% !important;
-  /* Возвращаем фон напрямую на секцию, чтобы никакой белый блок не перекрывал */
+  /* Фон напрямую на секции */
   background-image: url('https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/patterns/d527a55b-0150-48f8-a69c-3abd9f033950/d527a55b-0150-48f8-a69c-3abd9f033950-320201.jpg') !important;
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
   position: relative !important;
 }
-/* Убираем вложенный фон, чтобы он не перекрывал картинку */
+/* Прячем вложенный фон, чтобы не перекрывал картинку */
 #main .sb-background-image { display: none !important; }
 
 #main .s-main-type-3__top-content {
@@ -133,7 +133,7 @@ html { scroll-behavior: smooth; }
   font-weight: 600 !important;
 }
 
-/* Шапка: логотип и меню */
+/* Шапка */
 .s-header-type-1 { padding-top: 10px !important; padding-bottom: 10px !important; position: relative; z-index: 100; }
 .s-header-type-1__wrapper { display: flex !important; align-items: center !important; justify-content: space-between !important; flex-wrap: nowrap !important; gap: 20px !important; }
 .sb-logotype-wrapper { display: flex !important; align-items: center !important; justify-content: flex-start !important; flex: 0 0 auto !important; min-width: 0; overflow: visible !important; margin-right: 0 !important; }
@@ -146,7 +146,7 @@ html { scroll-behavior: smooth; }
 .s-header-type-1__link { text-decoration: none !important; white-space: nowrap !important; }
 .s-header-type-1__link-wrapper li::marker, .s-header-type-1__link-wrapper li::before, .s-header-type-1__link-wrapper li::after { content: none !important; display: none !important; }
 
-/* Убираем точки в преимуществах */
+/* Убираем точки */
 .s-advantages-type-9__number, .s-advantages-type-9__item::before, .s-advantages-type-9__item::after { display: none !important; }
 #advantages ul, #advantages ol { list-style: none !important; padding-left: 0 !important; }
 #advantages li::marker { content: "" !important; font-size: 0 !important; }
@@ -240,7 +240,6 @@ html { scroll-behavior: smooth; }
 
 <!-- HERO -->
 <section class="s-main-type-3 sb-block sb-block_fullscreen s-main-type-3_with-scroll-icon sb-text-white sb-align-center" data-type="main" id="main">
-  <!-- Фон задан через CSS, чтобы гарантированно не было белой рамки -->
   <div class="sb-container s-main-type-3__container sb-m-clear-top">
     <div class="sb-row s-main-type-3__top-content sb-row_center">
       <div class="sb-col_lg-8 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-m-clear-top">
@@ -666,13 +665,10 @@ html { scroll-behavior: smooth; }
 <!-- СКРИПТЫ -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  // 1. Закрытие панели языков при клике вне её
   var langWrapper = document.querySelector('.littera-lang-wrapper');
   if (langWrapper) {
     document.addEventListener('click', function (e) {
-      if (!langWrapper.contains(e.target)) {
-        langWrapper.classList.remove('is-active');
-      }
+      if (!langWrapper.contains(e.target)) langWrapper.classList.remove('is-active');
     });
     var langBtn = langWrapper.querySelector('.littera-lang-btn');
     if (langBtn) {
@@ -682,31 +678,20 @@ document.addEventListener('DOMContentLoaded', function () {
         langWrapper.classList.toggle('is-active');
       });
     }
-    var langLinks = langWrapper.querySelectorAll('.littera-lang-dropdown a');
-    langLinks.forEach(function(link) {
-      link.addEventListener('click', function() {
-        langWrapper.classList.remove('is-active');
-      });
+    langWrapper.querySelectorAll('.littera-lang-dropdown a').forEach(function(link) {
+      link.addEventListener('click', function() { langWrapper.classList.remove('is-active'); });
     });
   }
 
-  // 2. Логика для бренда: на русском "Литтера", на остальных "Littera"
   function updateBrand() {
     var urlParams = new URLSearchParams(window.location.search);
     var lang = urlParams.get('lang') || 'ru';
-    var brandElements = document.querySelectorAll('[data-brand="littera"]');
-    
-    brandElements.forEach(function(el) {
-      if (lang === 'ru') {
-        el.textContent = 'Литтера';
-      } else {
-        el.textContent = 'Littera';
-      }
+    document.querySelectorAll('[data-brand="littera"]').forEach(function(el) {
+      el.textContent = (lang === 'ru') ? 'Литтера' : 'Littera';
     });
   }
   updateBrand();
 
-  // 3. Обработчик файлов
   var fileInput = document.getElementById('form-attachments');
   var fileDisplay = document.getElementById('file-name-display');
   if (fileInput && fileDisplay) {
@@ -723,7 +708,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 4. Кнопка реквизитов
   var hideBtn = document.querySelector('.requisites-hide-button');
   var reqContent = document.getElementById('requisites-content');
   if (hideBtn && reqContent) {
@@ -745,10 +729,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 5. Кнопки скролла
-  function scrollToBottom() {
-    window.scrollTo({ top: Math.max(document.body.scrollHeight, document.documentElement.scrollHeight), behavior: 'smooth' });
-  }
+  function scrollToBottom() { window.scrollTo({ top: Math.max(document.body.scrollHeight, document.documentElement.scrollHeight), behavior: 'smooth' }); }
   var topBtn = document.getElementById('scrollToTopBtn');
   var bottomBtn = document.getElementById('scrollToBottomBtn');
   function updateScrollButtons() {
@@ -775,7 +756,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 6. Статус формы
   var urlParams = new URLSearchParams(window.location.search);
   var status = urlParams.get('contact');
   if (status === 'success') {
