@@ -34,36 +34,39 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* === Базовые исправления интерфейса бюро переводов «Littera» === */
+/* === Исправления === */
 html { scroll-behavior: smooth; }
 
-/* 1. РАДИКАЛЬНОЕ УДАЛЕНИЕ БЕЛОЙ РАМКИ И ВОЗВРАТ ФОНА */
-#main, #main .sb-block, #main .sb-container, #main .s-main-type-3__container, 
-#main .sb-row, #main .s-main-type-3__top-content, #main .sb-col_lg-8, 
-#main .sb-m-clear-top, #main .sb-m-clear-bottom {
-  background-color: transparent !important;
-  background: transparent !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
+/* 1. ФОН НА ВЕСЬ ЭКРАН, БЕЗ БЕЛОЙ РАМКИ */
+body {
+  background: #1b1b1b !important; /* тёмный фон под всем сайтом, чтобы не было белых полос */
+  margin: 0 !important;
+  padding: 0 !important;
 }
-
 #main {
   margin: 0 !important;
   padding: 0 !important;
-  overflow: hidden !important;
   width: 100% !important;
   max-width: 100% !important;
-  /* Фон напрямую на секции */
+  min-height: 100vh !important; /* растягиваем на весь экран */
+  overflow: hidden !important;
   background-image: url('https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/patterns/d527a55b-0150-48f8-a69c-3abd9f033950/d527a55b-0150-48f8-a69c-3abd9f033950-320201.jpg') !important;
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
   position: relative !important;
 }
-/* Прячем вложенный фон, чтобы не перекрывал картинку */
+#main, #main .sb-block, #main .sb-container, #main .s-main-type-3__container, 
+#main .sb-row, #main .s-main-type-3__top-content, #main .sb-col_lg-8, 
+#main .sb-m-clear-top, #main .sb-m-clear-bottom {
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
 #main .sb-background-image { display: none !important; }
-
 #main .s-main-type-3__top-content {
   min-height: 100vh;
   display: flex !important;
@@ -92,11 +95,6 @@ html { scroll-behavior: smooth; }
   gap: 16px !important;
   margin: 30px auto 0 !important;
   width: 100% !important;
-}
-#main::before, #main::after,
-#main > *::before, #main > *::after {
-  display: none !important;
-  content: none !important;
 }
 
 /* 2. КНОПКИ В HERO */
@@ -134,7 +132,7 @@ html { scroll-behavior: smooth; }
 }
 
 /* Шапка */
-.s-header-type-1 { padding-top: 10px !important; padding-bottom: 10px !important; position: relative; z-index: 100; }
+.s-header-type-1 { padding-top: 10px !important; padding-bottom: 10px !important; position: relative; z-index: 100; background: #fff !important; }
 .s-header-type-1__wrapper { display: flex !important; align-items: center !important; justify-content: space-between !important; flex-wrap: nowrap !important; gap: 20px !important; }
 .sb-logotype-wrapper { display: flex !important; align-items: center !important; justify-content: flex-start !important; flex: 0 0 auto !important; min-width: 0; overflow: visible !important; margin-right: 0 !important; }
 .sb-logotype-wrapper__image { display: block !important; width: auto !important; height: auto !important; max-width: min(160px, 20vw) !important; max-height: 60px !important; object-fit: contain !important; object-position: center !important; }
@@ -205,8 +203,8 @@ html { scroll-behavior: smooth; }
 .s-form-type-2__submit { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; text-align: center !important; width: 100% !important; }
 .s-form-type-2__submit button, .s-form-type-2__button { display: inline-flex !important; align-items: center !important; justify-content: center !important; text-align: center !important; margin-inline: auto !important; line-height: 1.25 !important; padding-left: 32px !important; padding-right: 32px !important; }
 
-/* Бренд не переносится */
-[data-brand="littera"], .brand-littera { white-space: nowrap; }
+/* Бренд не переносится и не переводится */
+[data-brand="littera"], .brand-littera, .notranslate { white-space: nowrap; translate: none !important; }
 
 @media (max-width: 992px) {
   .s-header-type-1__wrapper { flex-wrap: wrap !important; justify-content: center !important; }
@@ -245,7 +243,7 @@ html { scroll-behavior: smooth; }
       <div class="sb-col_lg-8 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-m-clear-top">
         <div class="sb-m-clear-bottom">
           <h1 class="sb-font-h1 sb-font-title sb-m-9-bottom">
-            <div><span data-i18n="hero.title">Бюро переводов</span> <span data-brand="littera">Littera</span><br></div>
+            <div><span data-i18n="hero.title">Бюро переводов</span> <span class="notranslate" data-brand="littera">Littera</span><br></div>
             <span data-i18n="hero.subtitle">Переводы с/на любые языки мира</span>
           </h1>
           <div class="sb-text-opacity sb-font-p2">
@@ -277,10 +275,9 @@ html { scroll-behavior: smooth; }
             <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="#advantages" data-i18n="nav.advantages">Преимущества</a></li>
             <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="#reviews" data-i18n="nav.reviews">Отзывы</a></li>
             <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="/rasshifrovka-audio/" data-i18n="nav.transcription">Расшифровка аудио</a></li>
-            <!-- НОВЫЕ ССЫЛКИ НА ОФИСЫ -->
+            <!-- Ссылки на офисы (добавлены ключи для перевода) -->
             <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="/moskva/" data-i18n="nav.officeMoscow">Офис в Москве</a></li>
             <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="/irkutsk/" data-i18n="nav.officeIrkutsk">Офис в Иркутске</a></li>
-            <!-- -->
             <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="#company-card" data-i18n="nav.requisites">Реквизиты</a></li>
             <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="#contacts-extensible" data-i18n="nav.contacts">Контакты</a></li>
           </ul>
@@ -327,7 +324,7 @@ html { scroll-behavior: smooth; }
         <div class="sb-row sb-m-clear-bottom">
           <h2 class="sb-col_lg-10 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-font-h2 sb-font-title sb-m-12-bottom" data-i18n="about.title">О компании</h2>
           <h4 class="sb-col_lg-10 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-font-h4 sb-font-title sb-m-18-bottom">
-            <span data-i18n="about.lead">Бюро переводов</span> <span data-brand="littera">Littera</span> <span data-i18n="about.leadEnd">работает на рынке языковых услуг более 23 лет</span>
+            <span data-i18n="about.lead">Бюро переводов</span> <span class="notranslate" data-brand="littera">Littera</span> <span data-i18n="about.leadEnd">работает на рынке языковых услуг более 23 лет</span>
           </h4>
           <div class="sb-col_lg-10 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-text-opacity sb-font-p3" data-i18n="about.text">Напишите нам и мы подробно проконсультируем вас не только по переводу, но и по требованиям заверения и легализации ваших документов</div>
         </div>
@@ -411,7 +408,6 @@ html { scroll-behavior: smooth; }
       <a href="/perevod-svidetelstv/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.certificates">Перевод свидетельств →</a>
       <a href="/notarialnoe-zaverenie/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.notary">Нотариальное заверение →</a>
       <a href="/rasshifrovka-audio/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.transcription">Расшифровка аудио и видео →</a>
-      <!-- НОВЫЕ ССЫЛКИ НА ОФИСЫ -->
       <a href="/moskva/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.officeMoscow">Офис в Москве →</a>
       <a href="/irkutsk/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.officeIrkutsk">Офис в Иркутске →</a>
     </div>
@@ -572,7 +568,7 @@ html { scroll-behavior: smooth; }
       <h2 class="sb-font-h2" data-i18n="requisites.title">Реквизиты</h2>
       <table class="requisites-table" aria-label="Реквизиты организации">
         <tbody>
-          <tr><td data-i18n="requisites.organization">Организация</td><td><span data-i18n="about.lead">Бюро переводов</span> <span data-brand="littera">Littera</span></td></tr>
+          <tr><td data-i18n="requisites.organization">Организация</td><td><span data-i18n="about.lead">Бюро переводов</span> <span class="notranslate" data-brand="littera">Littera</span></td></tr>
           <tr><td data-i18n="requisites.inn">ИНН</td><td>381108453254</td></tr>
           <tr><td data-i18n="requisites.ogrn">ОГРН/ОГРНИП</td><td>320385000014820</td></tr>
           <tr><td data-i18n="requisites.account">Счёт</td><td>40802810018350060234</td></tr>
@@ -627,7 +623,7 @@ html { scroll-behavior: smooth; }
 <!-- FOOTER -->
 <section class="s-footer-customer-type-3 sb-text-dark sb-padding-top_l" data-type="footer-customer" id="footer-customer">
   <div class="sb-container" style="text-align:center; padding-bottom:40px;">
-    <p><span data-i18n="about.lead">Бюро переводов</span> <span data-brand="littera">Littera</span></p>
+    <p><span data-i18n="about.lead">Бюро переводов</span> <span class="notranslate" data-brand="littera">Littera</span></p>
     <p style="margin-top:10px;">
       <a href="#about" style="margin:0 10px;" data-i18n="nav.about">О компании</a>
       <a href="#form" style="margin:0 10px;" data-i18n="nav.contacts">Контакты</a>
@@ -653,8 +649,8 @@ html { scroll-behavior: smooth; }
           </div>
         </div>
         <div class="s-text-type-5__content sb-m-clear-bottom">
-          <h4 class="sb-font-h4 sb-font-title sb-m-18-bottom"><span data-i18n="privacy.title">Политика конфиденциальности Бюро переводов</span> <span data-brand="littera">Littera</span></h4>
-          <div class="sb-font-p3"><span data-i18n="privacy.text">Я даю согласие Бюро переводов</span> <span data-brand="littera">Littera</span> <span data-i18n="privacy.textEnd">(далее — Компания) на обработку всех моих персональных данных...</span></div>
+          <h4 class="sb-font-h4 sb-font-title sb-m-18-bottom"><span data-i18n="privacy.title">Политика конфиденциальности Бюро переводов</span> <span class="notranslate" data-brand="littera">Littera</span></h4>
+          <div class="sb-font-p3"><span data-i18n="privacy.text">Я даю согласие Бюро переводов</span> <span class="notranslate" data-brand="littera">Littera</span> <span data-i18n="privacy.textEnd">(далее — Компания) на обработку всех моих персональных данных...</span></div>
         </div>
       </div>
     </div>
@@ -665,6 +661,7 @@ html { scroll-behavior: smooth; }
 <!-- СКРИПТЫ -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+  // 1. Языковое меню (закрытие)
   var langWrapper = document.querySelector('.littera-lang-wrapper');
   if (langWrapper) {
     document.addEventListener('click', function (e) {
@@ -683,15 +680,25 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // 2. Бренд: Littera на EN, Литтера на RU. НЕ ТРОГАЕМ элементы с class="notranslate"
   function updateBrand() {
     var urlParams = new URLSearchParams(window.location.search);
     var lang = urlParams.get('lang') || 'ru';
     document.querySelectorAll('[data-brand="littera"]').forEach(function(el) {
+      if (el.classList.contains('notranslate')) return; // защита от повторной замены
       el.textContent = (lang === 'ru') ? 'Литтера' : 'Littera';
     });
   }
   updateBrand();
 
+  // 3. Отключаем автопереводчик Google для элементов с data-i18n (их переводит только littera-i18n.js)
+  // (Google Translate API читает атрибуты translate="no" и class="notranslate")
+  document.querySelectorAll('[data-i18n], [data-i18n-placeholder], [data-i18n-aria-label]').forEach(function(el) {
+    el.classList.add('notranslate');
+    el.setAttribute('translate', 'no');
+  });
+
+  // 4. Файлы
   var fileInput = document.getElementById('form-attachments');
   var fileDisplay = document.getElementById('file-name-display');
   if (fileInput && fileDisplay) {
@@ -708,6 +715,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // 5. Реквизиты
   var hideBtn = document.querySelector('.requisites-hide-button');
   var reqContent = document.getElementById('requisites-content');
   if (hideBtn && reqContent) {
@@ -729,6 +737,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // 6. Кнопки прокрутки
   function scrollToBottom() { window.scrollTo({ top: Math.max(document.body.scrollHeight, document.documentElement.scrollHeight), behavior: 'smooth' }); }
   var topBtn = document.getElementById('scrollToTopBtn');
   var bottomBtn = document.getElementById('scrollToBottomBtn');
@@ -756,6 +765,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // 7. Статус формы
   var urlParams = new URLSearchParams(window.location.search);
   var status = urlParams.get('contact');
   if (status === 'success') {
