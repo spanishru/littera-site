@@ -34,6 +34,38 @@ li::before,ul::before,ul::after{content:none!important;display:none!important}
 @media(max-width:600px){header,main,footer{padding:18px}.actions{gap:18px}.actions a{width:100%;max-width:320px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://bplittera.ru/moskva/#moscow-office","name":"Бюро переводов «Литтера» — Москва","url":"https://bplittera.ru/moskva/","description":"Бюро переводов «Литтера» в Москве: перевод документов и нотариальное заверение переводов.","telephone":["+79246033487","+79025785602"],"address":{"@type":"PostalAddress","streetAddress":"Бобров переулок, дом 4, строение 2","addressLocality":"Москва","addressRegion":"Москва","addressCountry":"RU"}}</script>
+
+<style>
+.littera-subpage-language { position:relative; z-index:10000; display:flex; justify-content:flex-end; max-width:900px; margin:0 auto; padding:14px 22px 0; font:15px/1.4 'Nunito',Arial,sans-serif; }
+.littera-subpage-language .littera-lang-wrapper { position:relative; }
+.littera-subpage-language .littera-lang-btn { border:1px solid #d5d5d5; border-radius:12px; background:#fff; padding:9px 16px; cursor:pointer; font:inherit; }
+.littera-subpage-language .littera-lang-dropdown { display:none; position:absolute; right:0; top:100%; min-width:150px; background:#fff; border:1px solid #ddd; border-radius:12px; box-shadow:0 6px 20px #0002; overflow:hidden; }
+.littera-subpage-language .littera-lang-wrapper:hover .littera-lang-dropdown,
+.littera-subpage-language .littera-lang-wrapper:focus-within .littera-lang-dropdown { display:block; }
+.littera-subpage-language .littera-lang-dropdown a { display:block; padding:10px 14px; text-decoration:none; color:#222; }
+.littera-subpage-language .littera-lang-dropdown a:hover { background:#f3f3f3; }
+</style>
+<div class="littera-subpage-language">
+  <div class="littera-lang-wrapper">
+    <button class="littera-lang-btn" type="button" aria-label="Select language">🌐 <span data-i18n="lang.label">Язык</span></button>
+    <div class="littera-lang-dropdown">
+      <a href="?lang=ru" data-lang="ru">🇷🇺 Русский</a>
+      <a href="?lang=en" data-lang="en">🇬🇧 English</a>
+    </div>
+  </div>
+</div>
+<script defer src="/assets/js/littera-i18n.js"></script>
+
+
+<style>
+.card, .panel, .details, .contact-card, .service-card, .actions a, .btn {
+  border-radius: 16px !important;
+}
+header, main, footer, .hero, .hero::before, .hero::after {
+  outline: 0 !important;
+}
+</style>
+
 </head>
 <body>
 <header>
