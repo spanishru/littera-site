@@ -37,16 +37,20 @@
 /* === Базовые исправления интерфейса бюро переводов «Littera» === */
 html { scroll-behavior: smooth; }
 
-/* Главный экран: полностью убираем рамки/белые поля и центрируем */
+/* Главный экран: полностью убираем любые рамки, тени и отступы */
+#main,
+#main * {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
 #main {
   margin: 0 !important;
   padding: 0 !important;
   overflow: hidden !important;
   width: 100% !important;
   max-width: 100% !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
+  background-color: transparent !important;
 }
 #main .sb-container,
 #main .s-main-type-3__container {
@@ -55,15 +59,14 @@ html { scroll-behavior: smooth; }
   margin-left: auto !important;
   margin-right: auto !important;
   max-width: 100% !important;
-  border: 0 !important;
-  box-shadow: none !important;
+  background-color: transparent !important;
 }
 #main .s-main-type-3__top-content {
   min-height: min(78vh, 760px);
   display: flex !important;
   flex-direction: column !important;
-  align-items: center !important; /* Центрируем по горизонтали */
-  justify-content: center !important; /* Центрируем по вертикали */
+  align-items: center !important;
+  justify-content: center !important;
   text-align: center !important;
   margin: 0 auto !important;
   width: 100% !important;
@@ -75,6 +78,7 @@ html { scroll-behavior: smooth; }
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
+  background-color: transparent !important;
 }
 #main .s-main-type-3__buttons {
   display: flex !important;
@@ -87,7 +91,7 @@ html { scroll-behavior: smooth; }
 }
 #main .s-main-type-3__buttons a { margin: 0 !important; }
 
-/* Убираем артефакты фона (белые полосы) */
+/* Убираем артефакты фона (белые полосы, псевдоэлементы) */
 #main::before, #main::after,
 #main > *:not(.sb-background-image)::before,
 #main > *:not(.sb-background-image)::after,
@@ -98,12 +102,6 @@ html { scroll-behavior: smooth; }
 #main .s-main-type-3__top-content > div::after {
   content: none !important;
   display: none !important;
-}
-#main .sb-background-image,
-#main .sb-background-overlay {
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
 }
 
 /* Шапка: логотип и меню */
@@ -118,7 +116,7 @@ html { scroll-behavior: smooth; }
   align-items: center !important;
   justify-content: space-between !important;
   flex-wrap: nowrap !important;
-  gap: 20px !important; /* Отступы между логотипом, меню и кнопками */
+  gap: 20px !important;
 }
 .sb-logotype-wrapper {
   display: flex !important;
@@ -151,7 +149,7 @@ html { scroll-behavior: smooth; }
   flex-wrap: wrap !important;
   justify-content: center !important;
   align-items: center !important;
-  gap: 20px 24px !important; /* Отступы между пунктами меню */
+  gap: 20px 24px !important;
   list-style: none !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -621,7 +619,7 @@ html { scroll-behavior: smooth; }
     <h2 class="sb-font-h2 sb-font-title sb-m-12-bottom" data-i18n="contacts.title">Контакты</h2>
     <p data-i18n="contacts.text">Работаем для вас с 09:00 до 23:00 каждый день, но отвечаем и в нерабочее время. Пишите!</p>
     <div class="littera-contact-details" aria-label="Контактные данные">
-      <p><strong>Телефон:</strong> <a href="tel:+79246033487">+7 924 603-34-87</a></p>
+      <p><strong data-i18n="contacts.phone">Телефон:</strong> <a href="tel:+79246033487">+7 924 603-34-87</a></p>
       <p><strong>Email:</strong> <a href="mailto:perevod_littera@bk.ru">perevod_littera@bk.ru</a></p>
     </div>
   </div>
@@ -680,12 +678,12 @@ html { scroll-behavior: smooth; }
       <table class="requisites-table" aria-label="Реквизиты организации">
         <tbody>
           <tr><td data-i18n="requisites.organization">Организация</td><td>Бюро переводов <span data-no-translate data-brand="littera">Littera</span></td></tr>
-          <tr><td>ИНН</td><td>381108453254</td></tr>
-          <tr><td>ОГРН/ОГРНИП</td><td>320385000014820</td></tr>
+          <tr><td data-i18n="requisites.inn">ИНН</td><td>381108453254</td></tr>
+          <tr><td data-i18n="requisites.ogrn">ОГРН/ОГРНИП</td><td>320385000014820</td></tr>
           <tr><td data-i18n="requisites.account">Счёт</td><td>40802810018350060234</td></tr>
-          <tr><td>БИК</td><td>042520607</td></tr>
-          <tr><td data-i18n="requisites.bankName">Наименование Банка</td><td>БАЙКАЛЬСКИЙ БАНК ПАО СБЕРБАНК</td></tr>
-          <tr><td>К/С</td><td>30101810900000000607</td></tr>
+          <tr><td data-i18n="requisites.bik">БИК</td><td>042520607</td></tr>
+          <tr><td data-i18n="requisites.bankName">Наименование Банка</td><td data-i18n="requisites.bankNameValue">БАЙКАЛЬСКИЙ БАНК ПАО СБЕРБАНК</td></tr>
+          <tr><td data-i18n="requisites.ks">К/С</td><td>30101810900000000607</td></tr>
         </tbody>
       </table>
     </div>
@@ -787,7 +785,6 @@ document.addEventListener('DOMContentLoaded', function () {
         langWrapper.classList.toggle('is-active');
       });
     }
-    // Закрываем при клике по ссылке (перед переходом)
     var langLinks = langWrapper.querySelectorAll('.littera-lang-dropdown a');
     langLinks.forEach(function(link) {
       link.addEventListener('click', function() {
@@ -811,7 +808,6 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   updateBrand();
 
-  // Обработчик выбора языка
   var fileInput = document.getElementById('form-attachments');
   var fileDisplay = document.getElementById('file-name-display');
   if (fileInput && fileDisplay) {
