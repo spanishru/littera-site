@@ -37,44 +37,35 @@
 /* === Базовые исправления интерфейса бюро переводов «Littera» === */
 html { scroll-behavior: smooth; }
 
-/* 1. ПОЛНОЕ УДАЛЕНИЕ БЕЛОЙ РАМКИ И ФОНОВ В HERO */
+/* 1. РАДИКАЛЬНОЕ УДАЛЕНИЕ БЕЛОЙ РАМКИ И ВОЗВРАТ ФОНА */
+#main, #main .sb-block, #main .sb-container, #main .s-main-type-3__container, 
+#main .sb-row, #main .s-main-type-3__top-content, #main .sb-col_lg-8, 
+#main .sb-m-clear-top, #main .sb-m-clear-bottom {
+  background-color: transparent !important;
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
 #main {
   margin: 0 !important;
   padding: 0 !important;
   overflow: hidden !important;
   width: 100% !important;
   max-width: 100% !important;
-  background: transparent !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
+  /* Возвращаем фон напрямую на секцию, чтобы никакой белый блок не перекрывал */
+  background-image: url('https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/patterns/d527a55b-0150-48f8-a69c-3abd9f033950/d527a55b-0150-48f8-a69c-3abd9f033950-320201.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  position: relative !important;
 }
-#main > *,
-#main .sb-block,
-#main .sb-container,
-#main .sb-row,
-#main .sb-col_lg-8,
-#main .sb-m-clear-top,
-#main .sb-m-clear-bottom {
-  background: transparent !important;
-  background-color: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  outline: none !important;
-  margin-top: 0 !important; /* Убираем возможные отступы сверху */
-  margin-bottom: 0 !important;
-}
-#main .sb-container,
-#main .s-main-type-3__container {
-  padding-left: 15px !important;
-  padding-right: 15px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  max-width: 100% !important;
-}
+/* Убираем вложенный фон, чтобы он не перекрывал картинку */
+#main .sb-background-image { display: none !important; }
+
 #main .s-main-type-3__top-content {
-  min-height: 100vh; /* Растягиваем на весь экран для устранения белых полос */
+  min-height: 100vh;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -108,7 +99,7 @@ html { scroll-behavior: smooth; }
   content: none !important;
 }
 
-/* 2. КНОПКИ В HERO (непрозрачные, видимые) */
+/* 2. КНОПКИ В HERO */
 .s-main-type-3__buttons a {
   display: inline-flex !important;
   align-items: center !important;
@@ -121,22 +112,18 @@ html { scroll-behavior: smooth; }
   line-height: 1.2 !important;
   min-width: 180px !important;
   box-sizing: border-box !important;
-  /* Первая кнопка (фиолетовая) */
   background-color: #904B90 !important;
   color: #ffffff !important;
   border: 2px solid #904B90 !important;
   opacity: 1 !important;
   visibility: visible !important;
 }
-/* Вторая кнопка (прозрачная с белой рамкой) */
 .s-main-type-3__buttons a:nth-child(2) {
   background-color: transparent !important;
   color: #ffffff !important;
   border: 2px solid rgba(255,255,255,0.56) !important;
 }
-.s-main-type-3__buttons a:hover {
-  opacity: 0.8 !important;
-}
+.s-main-type-3__buttons a:hover { opacity: 0.8 !important; }
 
 /* 3. ЧЕТКОСТЬ ТЕКСТА В HERO */
 #main b[data-i18n="hero.text"] {
@@ -147,75 +134,20 @@ html { scroll-behavior: smooth; }
 }
 
 /* Шапка: логотип и меню */
-.s-header-type-1 {
-  padding-top: 10px !important;
-  padding-bottom: 10px !important;
-  position: relative;
-  z-index: 100;
-}
-.s-header-type-1__wrapper {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  flex-wrap: nowrap !important;
-  gap: 20px !important;
-}
-.sb-logotype-wrapper {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  flex: 0 0 auto !important;
-  min-width: 0;
-  overflow: visible !important;
-  margin-right: 0 !important;
-}
-.sb-logotype-wrapper__image {
-  display: block !important;
-  width: auto !important;
-  height: auto !important;
-  max-width: min(160px, 20vw) !important;
-  max-height: 60px !important;
-  object-fit: contain !important;
-  object-position: center !important;
-}
+.s-header-type-1 { padding-top: 10px !important; padding-bottom: 10px !important; position: relative; z-index: 100; }
+.s-header-type-1__wrapper { display: flex !important; align-items: center !important; justify-content: space-between !important; flex-wrap: nowrap !important; gap: 20px !important; }
+.sb-logotype-wrapper { display: flex !important; align-items: center !important; justify-content: flex-start !important; flex: 0 0 auto !important; min-width: 0; overflow: visible !important; margin-right: 0 !important; }
+.sb-logotype-wrapper__image { display: block !important; width: auto !important; height: auto !important; max-width: min(160px, 20vw) !important; max-height: 60px !important; object-fit: contain !important; object-position: center !important; }
 
-/* Меню: убираем слипание, возвращаем отступы */
-.s-header-type-1__menu-wrapper {
-  flex: 1 1 auto !important;
-  display: flex !important;
-  justify-content: center !important;
-  margin: 0 20px !important;
-}
-.s-header-type-1__link-wrapper {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  justify-content: center !important;
-  align-items: center !important;
-  gap: 20px 24px !important;
-  list-style: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-.s-header-type-1__link-wrapper li {
-  list-style: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-.s-header-type-1__link {
-  text-decoration: none !important;
-  white-space: nowrap !important;
-}
-.s-header-type-1__link-wrapper li::marker,
-.s-header-type-1__link-wrapper li::before,
-.s-header-type-1__link-wrapper li::after {
-  content: none !important;
-  display: none !important;
-}
+/* Меню */
+.s-header-type-1__menu-wrapper { flex: 1 1 auto !important; display: flex !important; justify-content: center !important; margin: 0 20px !important; }
+.s-header-type-1__link-wrapper { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; align-items: center !important; gap: 20px 24px !important; list-style: none !important; margin: 0 !important; padding: 0 !important; }
+.s-header-type-1__link-wrapper li { list-style: none !important; margin: 0 !important; padding: 0 !important; }
+.s-header-type-1__link { text-decoration: none !important; white-space: nowrap !important; }
+.s-header-type-1__link-wrapper li::marker, .s-header-type-1__link-wrapper li::before, .s-header-type-1__link-wrapper li::after { content: none !important; display: none !important; }
 
-/* Убираем декоративные маркеры/точки перед преимуществами */
-.s-advantages-type-9__number,
-.s-advantages-type-9__item::before,
-.s-advantages-type-9__item::after { display: none !important; }
+/* Убираем точки в преимуществах */
+.s-advantages-type-9__number, .s-advantages-type-9__item::before, .s-advantages-type-9__item::after { display: none !important; }
 #advantages ul, #advantages ol { list-style: none !important; padding-left: 0 !important; }
 #advantages li::marker { content: "" !important; font-size: 0 !important; }
 
@@ -229,62 +161,18 @@ html { scroll-behavior: smooth; }
 .littera-lang-dropdown a:hover { background: #f0f0f0; }
 .littera-lang-dropdown a[aria-current="true"] { background: #f0e6f0; font-weight: 700; }
 
-/* Кнопки мессенджеров — по две в ряд */
-.s-call-to-action-type-1__buttons {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  column-gap: 28px !important;
-  row-gap: 24px !important;
-  align-items: stretch !important;
-}
-.s-call-to-action-type-1__buttons a,
-.s-call-to-action-type-1__buttons button {
-  width: 100% !important;
-  max-width: none !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  box-sizing: border-box !important;
-  min-height: 54px;
-}
+/* Кнопки мессенджеров */
+.s-call-to-action-type-1__buttons { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 28px !important; row-gap: 24px !important; align-items: stretch !important; }
+.s-call-to-action-type-1__buttons a, .s-call-to-action-type-1__buttons button { width: 100% !important; max-width: none !important; min-width: 0 !important; margin: 0 !important; box-sizing: border-box !important; min-height: 54px; }
 .s-call-to-action-type-1 { padding-top: 30px !important; padding-bottom: 30px !important; }
 
 /* Кнопки прокрутки */
-#scrollToTopBtn, #scrollToBottomBtn {
-  display: none;
-  position: fixed;
-  right: 26px;
-  z-index: 9999;
-  width: 52px;
-  height: 52px;
-  padding: 0;
-  background: #904B90;
-  color: #fff;
-  border: 0;
-  border-radius: 50%;
-  cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0,0,0,.3);
-  font-family: Arial, sans-serif;
-  font-size: 34px;
-  font-weight: 900;
-  line-height: 48px;
-  text-align: center;
-  -webkit-text-stroke: 2px currentColor !important;
-  text-shadow: 0.8px 0 currentColor, -0.8px 0 currentColor,
-               0 0.8px currentColor, 0 -0.8px currentColor !important;
-}
+#scrollToTopBtn, #scrollToBottomBtn { display: none; position: fixed; right: 26px; z-index: 9999; width: 52px; height: 52px; padding: 0; background: #904B90; color: #fff; border: 0; border-radius: 50%; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,.3); font-family: Arial, sans-serif; font-size: 34px; font-weight: 900; line-height: 48px; text-align: center; -webkit-text-stroke: 2px currentColor !important; text-shadow: 0.8px 0 currentColor, -0.8px 0 currentColor, 0 0.8px currentColor, 0 -0.8px currentColor !important; }
 #scrollToTopBtn { bottom: 88px; }
 #scrollToBottomBtn { bottom: 26px; }
 #scrollToTopBtn:hover, #scrollToBottomBtn:hover { background: #6d356d; }
 .step-scroll { cursor: pointer; background: transparent !important; border: 0 !important; box-shadow: none !important; }
-.step-scroll-arrow {
-  border: 0 !important;
-  border-right: 6px solid #fff !important;
-  border-bottom: 6px solid #fff !important;
-  width: 18px !important;
-  height: 18px !important;
-  transform: rotate(45deg) scale(1.12) !important;
-  margin: -7px auto 0 !important;
-}
+.step-scroll-arrow { border: 0 !important; border-right: 6px solid #fff !important; border-bottom: 6px solid #fff !important; width: 18px !important; height: 18px !important; transform: rotate(45deg) scale(1.12) !important; margin: -7px auto 0 !important; }
 
 /* Форма и реквизиты */
 .file-input-wrapper { position: relative; overflow: hidden; display: inline-block; width: 100%; }
@@ -299,10 +187,7 @@ html { scroll-behavior: smooth; }
 .input-group input, .input-group textarea { width: 100%; padding: 22px 12px 6px; border: 1px solid #ccc; border-radius: 18px; font-size: 15px; font-family: inherit; background: #fff; outline: none; transition: border-color .2s; }
 .input-group input:focus, .input-group textarea:focus { border-color: #904B90; }
 .input-group label { position: absolute; top: 16px; left: 12px; font-size: 15px; color: #888; pointer-events: none; transition: .2s ease all; }
-.input-group input:focus ~ label,
-.input-group input:not(:placeholder-shown) ~ label,
-.input-group textarea:focus ~ label,
-.input-group textarea:not(:placeholder-shown) ~ label { top: 4px; font-size: 11px; color: #904B90; font-weight: 600; }
+.input-group input:focus ~ label, .input-group input:not(:placeholder-shown) ~ label, .input-group textarea:focus ~ label, .input-group textarea:not(:placeholder-shown) ~ label { top: 4px; font-size: 11px; color: #904B90; font-weight: 600; }
 .input-group input::placeholder, .input-group textarea::placeholder { color: transparent; }
 
 /* Отдельный блок контактов */
@@ -311,47 +196,14 @@ html { scroll-behavior: smooth; }
 .littera-contact-details a { color: inherit; text-decoration: none; }
 .littera-contact-details a:hover { text-decoration: underline; }
 
-/* Округлые углы карточек, форм, блоков услуг */
-.s-product-list-type-1__item,
-#service-pages a,
-.s-form-type-2__main,
-#company-card .sb-container,
-.requisites-hide-button,
-.s-call-to-action-type-1,
-.s-about-type-2__wrapper,
-.s-advantages-type-9__item,
-.s-contacts-extensible-type-2__wrapper {
-  border-radius: 18px !important;
-}
-#service-pages a {
-  border: 1px solid rgba(0,0,0,.06);
-  transition: transform .18s ease, box-shadow .18s ease;
-}
-#service-pages a:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 7px 20px rgba(0,0,0,.08);
-}
+/* Округлые углы */
+.s-product-list-type-1__item, #service-pages a, .s-form-type-2__main, #company-card .sb-container, .requisites-hide-button, .s-call-to-action-type-1, .s-about-type-2__wrapper, .s-advantages-type-9__item, .s-contacts-extensible-type-2__wrapper { border-radius: 18px !important; }
+#service-pages a { border: 1px solid rgba(0,0,0,.06); transition: transform .18s ease, box-shadow .18s ease; }
+#service-pages a:hover { transform: translateY(-2px); box-shadow: 0 7px 20px rgba(0,0,0,.08); }
 
-/* Кнопка «Отправить»: надпись строго по центру */
-.s-form-type-2__submit {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-  width: 100% !important;
-}
-.s-form-type-2__submit button,
-.s-form-type-2__button {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-  margin-inline: auto !important;
-  line-height: 1.25 !important;
-  padding-left: 32px !important;
-  padding-right: 32px !important;
-}
+/* Кнопка «Отправить» */
+.s-form-type-2__submit { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; text-align: center !important; width: 100% !important; }
+.s-form-type-2__submit button, .s-form-type-2__button { display: inline-flex !important; align-items: center !important; justify-content: center !important; text-align: center !important; margin-inline: auto !important; line-height: 1.25 !important; padding-left: 32px !important; padding-right: 32px !important; }
 
 /* Бренд не переносится */
 [data-brand="littera"], .brand-littera { white-space: nowrap; }
@@ -368,8 +220,7 @@ html { scroll-behavior: smooth; }
   .s-main-type-3__buttons a { width: min(100%, 360px) !important; }
   .sb-logotype-wrapper__image { max-width: 42vw !important; max-height: 78px !important; }
   .s-call-to-action-type-1__buttons { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 14px !important; row-gap: 18px !important; }
-  .s-call-to-action-type-1__buttons a,
-  .s-call-to-action-type-1__buttons button { padding-left: 8px !important; padding-right: 8px !important; font-size: 12px !important; }
+  .s-call-to-action-type-1__buttons a, .s-call-to-action-type-1__buttons button { padding-left: 8px !important; padding-right: 8px !important; font-size: 12px !important; }
   .s-call-to-action-type-1 { padding-top: 24px !important; padding-bottom: 24px !important; }
   #scrollToTopBtn, #scrollToBottomBtn { right: 14px; width: 46px; height: 46px; font-size: 30px; line-height: 43px; }
   #scrollToTopBtn { bottom: 76px; }
@@ -379,9 +230,7 @@ html { scroll-behavior: smooth; }
   .requisites-table td { border: 0 !important; border-radius: 0 !important; }
   .littera-contact-details { flex-direction: column; gap: 10px; }
   #requisites-content { padding: 16px !important; border-radius: 16px !important; }
-  .s-product-list-type-1__item,
-  #service-pages a,
-  .s-form-type-2__main { border-radius: 15px !important; }
+  .s-product-list-type-1__item, #service-pages a, .s-form-type-2__main { border-radius: 15px !important; }
 }
 </style>
 </head>
@@ -391,15 +240,13 @@ html { scroll-behavior: smooth; }
 
 <!-- HERO -->
 <section class="s-main-type-3 sb-block sb-block_fullscreen s-main-type-3_with-scroll-icon sb-text-white sb-align-center" data-type="main" id="main">
-  <div class="sb-background-image sb-background" style="background-image: url(https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/patterns/d527a55b-0150-48f8-a69c-3abd9f033950/d527a55b-0150-48f8-a69c-3abd9f033950-320201.jpg);">
-    <div class="sb-background-overlay" style="opacity: 0.3"></div>
-  </div>
+  <!-- Фон задан через CSS, чтобы гарантированно не было белой рамки -->
   <div class="sb-container s-main-type-3__container sb-m-clear-top">
     <div class="sb-row s-main-type-3__top-content sb-row_center">
       <div class="sb-col_lg-8 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-m-clear-top">
         <div class="sb-m-clear-bottom">
           <h1 class="sb-font-h1 sb-font-title sb-m-9-bottom">
-            <div><span data-i18n="hero.title">Бюро переводов</span> <span data-brand="littera" data-no-translate="true">Littera</span><br></div>
+            <div><span data-i18n="hero.title">Бюро переводов</span> <span data-brand="littera">Littera</span><br></div>
             <span data-i18n="hero.subtitle">Переводы с/на любые языки мира</span>
           </h1>
           <div class="sb-text-opacity sb-font-p2">
@@ -431,6 +278,10 @@ html { scroll-behavior: smooth; }
             <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="#advantages" data-i18n="nav.advantages">Преимущества</a></li>
             <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="#reviews" data-i18n="nav.reviews">Отзывы</a></li>
             <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="/rasshifrovka-audio/" data-i18n="nav.transcription">Расшифровка аудио</a></li>
+            <!-- НОВЫЕ ССЫЛКИ НА ОФИСЫ -->
+            <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="/moskva/" data-i18n="nav.officeMoscow">Офис в Москве</a></li>
+            <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="/irkutsk/" data-i18n="nav.officeIrkutsk">Офис в Иркутске</a></li>
+            <!-- -->
             <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="#company-card" data-i18n="nav.requisites">Реквизиты</a></li>
             <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="#contacts-extensible" data-i18n="nav.contacts">Контакты</a></li>
           </ul>
@@ -477,7 +328,7 @@ html { scroll-behavior: smooth; }
         <div class="sb-row sb-m-clear-bottom">
           <h2 class="sb-col_lg-10 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-font-h2 sb-font-title sb-m-12-bottom" data-i18n="about.title">О компании</h2>
           <h4 class="sb-col_lg-10 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-font-h4 sb-font-title sb-m-18-bottom">
-            <span data-i18n="about.lead">Бюро переводов</span> <span data-brand="littera" data-no-translate="true">Littera</span> <span data-i18n="about.leadEnd">работает на рынке языковых услуг более 23 лет</span>
+            <span data-i18n="about.lead">Бюро переводов</span> <span data-brand="littera">Littera</span> <span data-i18n="about.leadEnd">работает на рынке языковых услуг более 23 лет</span>
           </h4>
           <div class="sb-col_lg-10 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-text-opacity sb-font-p3" data-i18n="about.text">Напишите нам и мы подробно проконсультируем вас не только по переводу, но и по требованиям заверения и легализации ваших документов</div>
         </div>
@@ -561,6 +412,9 @@ html { scroll-behavior: smooth; }
       <a href="/perevod-svidetelstv/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.certificates">Перевод свидетельств →</a>
       <a href="/notarialnoe-zaverenie/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.notary">Нотариальное заверение →</a>
       <a href="/rasshifrovka-audio/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.transcription">Расшифровка аудио и видео →</a>
+      <!-- НОВЫЕ ССЫЛКИ НА ОФИСЫ -->
+      <a href="/moskva/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.officeMoscow">Офис в Москве →</a>
+      <a href="/irkutsk/" style="display:block;padding:18px;background:#fff;border-radius:10px;text-decoration:none" data-i18n="service.link.officeIrkutsk">Офис в Иркутске →</a>
     </div>
   </div>
 </section>
@@ -719,7 +573,7 @@ html { scroll-behavior: smooth; }
       <h2 class="sb-font-h2" data-i18n="requisites.title">Реквизиты</h2>
       <table class="requisites-table" aria-label="Реквизиты организации">
         <tbody>
-          <tr><td data-i18n="requisites.organization">Организация</td><td><span data-i18n="about.lead">Бюро переводов</span> <span data-brand="littera" data-no-translate="true">Littera</span></td></tr>
+          <tr><td data-i18n="requisites.organization">Организация</td><td><span data-i18n="about.lead">Бюро переводов</span> <span data-brand="littera">Littera</span></td></tr>
           <tr><td data-i18n="requisites.inn">ИНН</td><td>381108453254</td></tr>
           <tr><td data-i18n="requisites.ogrn">ОГРН/ОГРНИП</td><td>320385000014820</td></tr>
           <tr><td data-i18n="requisites.account">Счёт</td><td>40802810018350060234</td></tr>
@@ -774,7 +628,7 @@ html { scroll-behavior: smooth; }
 <!-- FOOTER -->
 <section class="s-footer-customer-type-3 sb-text-dark sb-padding-top_l" data-type="footer-customer" id="footer-customer">
   <div class="sb-container" style="text-align:center; padding-bottom:40px;">
-    <p><span data-i18n="about.lead">Бюро переводов</span> <span data-brand="littera" data-no-translate="true">Littera</span></p>
+    <p><span data-i18n="about.lead">Бюро переводов</span> <span data-brand="littera">Littera</span></p>
     <p style="margin-top:10px;">
       <a href="#about" style="margin:0 10px;" data-i18n="nav.about">О компании</a>
       <a href="#form" style="margin:0 10px;" data-i18n="nav.contacts">Контакты</a>
@@ -800,8 +654,8 @@ html { scroll-behavior: smooth; }
           </div>
         </div>
         <div class="s-text-type-5__content sb-m-clear-bottom">
-          <h4 class="sb-font-h4 sb-font-title sb-m-18-bottom"><span data-i18n="privacy.title">Политика конфиденциальности Бюро переводов</span> <span data-brand="littera" data-no-translate="true">Littera</span></h4>
-          <div class="sb-font-p3"><span data-i18n="privacy.text">Я даю согласие Бюро переводов</span> <span data-brand="littera" data-no-translate="true">Littera</span> <span data-i18n="privacy.textEnd">(далее — Компания) на обработку всех моих персональных данных...</span></div>
+          <h4 class="sb-font-h4 sb-font-title sb-m-18-bottom"><span data-i18n="privacy.title">Политика конфиденциальности Бюро переводов</span> <span data-brand="littera">Littera</span></h4>
+          <div class="sb-font-p3"><span data-i18n="privacy.text">Я даю согласие Бюро переводов</span> <span data-brand="littera">Littera</span> <span data-i18n="privacy.textEnd">(далее — Компания) на обработку всех моих персональных данных...</span></div>
         </div>
       </div>
     </div>
