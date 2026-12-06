@@ -2,9 +2,9 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Бюро переводов «Литтера» — переводы документов, апостиль</title>
-<meta content="Бюро переводов «Литтера»: письменный и устный перевод документов с иностранных языков, нотариальное заверение, апостиль и легализация документов." name="description">
-<meta content="бюро переводов Литтера, бюро переводов, перевод документов, письменный перевод, устный перевод, нотариальный перевод, нотариальное заверение перевода, апостиль, легализация документов" name="keywords">
+<title>Бюро переводов «Littera» — переводы документов, апостиль</title>
+<meta content="Бюро переводов «Littera»: письменный и устный перевод документов с иностранных языков, нотариальное заверение, апостиль и легализация документов." name="description">
+<meta content="бюро переводов Littera, бюро переводов, перевод документов, письменный перевод, устный перевод, нотариальный перевод, нотариальное заверение перевода, апостиль, легализация документов" name="keywords">
 <meta content="width=device-width, initial-scale=1" name="viewport">
 <meta content="index,follow,max-image-preview:large" name="robots">
 <link href="assets/styles/styles-element.css" rel="stylesheet">
@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* Исправления интерфейса бюро переводов «Литтера» */
+/* Исправления интерфейса бюро переводов «Littera» */
 html { scroll-behavior: smooth; }
 .s-main-type-3,
 .s-main-type-3__container,
@@ -396,6 +396,121 @@ html, body, body *, button, input, textarea, select {
   .s-form-type-2__main { border-radius: 15px !important; }
 }
 
+
+/* === Корректировки по последним замечаниям === */
+
+/* Скругляем карточки и панели, включая реквизиты и контентные блоки. */
+.s-product-list-type-1__item,
+#service-pages a,
+.s-form-type-2__main,
+#requisites-content,
+#company-card .sb-container,
+.requisites-hide-button,
+.requisites-table tr td,
+.s-call-to-action-type-1,
+.s-about-type-2__wrapper,
+.s-advantages-type-9__item,
+.s-contacts-extensible-type-2__wrapper,
+.littera-contact-details,
+.file-input-btn,
+.input-group input,
+.input-group textarea {
+  border-radius: 18px !important;
+}
+.requisites-table tr td:first-child,
+.requisites-table tr td:last-child {
+  border-radius: 12px !important;
+}
+#requisites-content {
+  border: 0 !important;
+}
+
+/* Убираем рамку/ободок главного экрана и круг вокруг индикатора. */
+#main,
+#main *,
+#main *::before,
+#main *::after {
+  outline-color: transparent !important;
+}
+#main,
+#main .sb-container,
+#main .s-main-type-3__container,
+#main .s-main-type-3__top-content,
+#main .sb-background-image,
+#main .sb-background-overlay {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#main .step-scroll-round {
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#main .step-scroll {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#main .step-scroll-arrow {
+  width: 18px !important;
+  height: 18px !important;
+  border: 0 !important;
+  border-right: 4px solid #fff !important;
+  border-bottom: 4px solid #fff !important;
+  transform: rotate(45deg) !important;
+  margin: -7px auto 0 !important;
+  border-radius: 1px !important;
+}
+
+/* Убираем декоративные точки, цифры и маркеры преимуществ. */
+#advantages ul,
+#advantages ol,
+#advantages li {
+  list-style: none !important;
+}
+#advantages li::marker,
+#advantages li::before,
+#advantages li::after,
+#advantages [class*="number"],
+#advantages [class*="marker"],
+#advantages [class*="dot"],
+.s-advantages-type-9__item::before,
+.s-advantages-type-9__item::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Надпись кнопки отправки всегда строго по центру. */
+.s-form-type-2__submit,
+.s-form-type-2__submit button,
+.s-form-type-2__button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+.s-form-type-2__submit button,
+.s-form-type-2__button {
+  margin-inline: auto !important;
+}
+.s-form-type-2__submit button span,
+.s-form-type-2__button span {
+  width: 100% !important;
+  text-align: center !important;
+}
+
+/* Название бренда не переносится и не стилизуется как переводимый текст. */
+[data-brand="littera"],
+.brand-littera {
+  white-space: nowrap;
+}
+
 </style>
 </head>
 
@@ -412,7 +527,7 @@ html, body, body *, button, input, textarea, select {
       <div class="sb-col_lg-8 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-m-clear-top">
         <div class="sb-m-clear-bottom">
           <h1 class="sb-font-h1 sb-font-title sb-m-9-bottom">
-            <div data-i18n="hero.title">Бюро переводов Литтера<br></div>
+            <div data-i18n="hero.title">Бюро переводов <span data-no-translate data-brand="littera"><span data-no-translate data-brand="littera">Littera</span></span><br></div>
             <span data-i18n="hero.subtitle">Переводы с/на любые языки мира</span>
           </h1>
           <div class="sb-text-opacity sb-font-p2">
@@ -426,7 +541,7 @@ html, body, body *, button, input, textarea, select {
       </div>
     </div>
   </div>
-  <div class="step-scroll" data-step-scroll="" role="button" tabindex="0" aria-label="Прокрутить вниз"><div class="step-scroll-round"><div class="step-scroll-arrow"></div></div></div>
+  <div class="step-scroll" data-step-scroll="" role="button" tabindex="0" aria-label="Scroll down"><div class="step-scroll-arrow" aria-hidden="true"></div></div>
 </section>
 
 <!-- HEADER -->
@@ -435,7 +550,7 @@ html, body, body *, button, input, textarea, select {
   <div class="sb-container">
     <div class="s-header-type-1__wrapper js-wrapper s-header-type-1__wrapper_right-align-links s-header-type-1__wrapper_square-logo">
       <a class="sb-logotype-wrapper sb-logotype-wrapper_adaptive_size-xl_square" href="/" target="_self" style="margin-right:auto;">
-        <img alt="Бюро переводов Литтера" class="lazy sb-logotype-wrapper__image" src="assets/img/9519cc02-0c9f-421a-9c71-c1e3c606edcf-5414711.jpeg">
+        <img alt="Бюро переводов <span data-no-translate data-brand="littera"><span data-no-translate data-brand="littera">Littera</span></span>" class="lazy sb-logotype-wrapper__image" src="assets/img/9519cc02-0c9f-421a-9c71-c1e3c606edcf-5414711.jpeg">
       </a>
       <div class="s-header-type-1__menu-wrapper js-menu">
         <nav class="s-header-type-1__menu">
@@ -489,7 +604,7 @@ html, body, body *, button, input, textarea, select {
       <div class="s-about-type-2__text-container sb-col_sm-12 sb-col_xs-12 sb-col_lg-12 sb-col_md-12">
         <div class="sb-row sb-m-clear-bottom">
           <h2 class="sb-col_lg-10 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-font-h2 sb-font-title sb-m-12-bottom" data-i18n="about.title">О компании</h2>
-          <h4 class="sb-col_lg-10 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-font-h4 sb-font-title sb-m-18-bottom" data-i18n="about.lead">Бюро переводов Литтера работает на рынке языковых услуг более 23 лет</h4>
+          <h4 class="sb-col_lg-10 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-font-h4 sb-font-title sb-m-18-bottom" data-i18n="about.lead">Бюро переводов <span data-no-translate data-brand="littera"><span data-no-translate data-brand="littera">Littera</span></span> работает на рынке языковых услуг более 23 лет</h4>
           <div class="sb-col_lg-10 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-text-opacity sb-font-p3" data-i18n="about.text">Напишите нам и мы подробно проконсультируем вас не только по переводу, но и по требованиям заверения и легализации ваших документов</div>
         </div>
       </div>
@@ -730,7 +845,7 @@ html, body, body *, button, input, textarea, select {
       <h2 class="sb-font-h2" data-i18n="requisites.title">Реквизиты</h2>
       <table class="requisites-table" aria-label="Реквизиты организации">
         <tbody>
-          <tr><td data-i18n="requisites.organization">Организация</td><td>Бюро переводов Литтера</td></tr>
+          <tr><td data-i18n="requisites.organization">Организация</td><td>Бюро переводов <span data-no-translate data-brand="littera"><span data-no-translate data-brand="littera">Littera</span></span></td></tr>
           <tr><td>ИНН</td><td>381108453254</td></tr>
           <tr><td>ОГРН/ОГРНИП</td><td>320385000014820</td></tr>
           <tr><td data-i18n="requisites.account">Счёт</td><td>40802810018350060234</td></tr>
@@ -785,7 +900,7 @@ html, body, body *, button, input, textarea, select {
 <!-- FOOTER -->
 <section class="s-footer-customer-type-3 sb-text-dark sb-padding-top_l" data-type="footer-customer" id="footer-customer">
   <div class="sb-container" style="text-align:center; padding-bottom:40px;">
-    <p data-i18n="requisites.companyName">Бюро переводов Литтера</p>
+    <p data-i18n="requisites.companyName">Бюро переводов <span data-no-translate data-brand="littera"><span data-no-translate data-brand="littera">Littera</span></span></p>
     <p style="margin-top:10px;">
       <a href="#about" style="margin:0 10px;" data-i18n="nav.about">О компании</a>
       <a href="#form" style="margin:0 10px;" data-i18n="nav.contacts">Контакты</a>
@@ -811,8 +926,8 @@ html, body, body *, button, input, textarea, select {
           </div>
         </div>
         <div class="s-text-type-5__content sb-m-clear-bottom">
-          <h4 class="sb-font-h4 sb-font-title sb-m-18-bottom" data-i18n="privacy.title">Политика конфиденциальности Бюро переводов Литтера</h4>
-          <div class="sb-font-p3" data-i18n="privacy.text">Я даю согласие Бюро переводов Литтера (далее — Компания) на обработку всех моих персональных данных...</div>
+          <h4 class="sb-font-h4 sb-font-title sb-m-18-bottom" data-i18n="privacy.title">Политика конфиденциальности Бюро переводов <span data-no-translate data-brand="littera"><span data-no-translate data-brand="littera">Littera</span></span></h4>
+          <div class="sb-font-p3" data-i18n="privacy.text">Я даю согласие Бюро переводов <span data-no-translate data-brand="littera"><span data-no-translate data-brand="littera">Littera</span></span> (далее — Компания) на обработку всех моих персональных данных...</div>
         </div>
       </div>
     </div>
@@ -823,18 +938,7 @@ html, body, body *, button, input, textarea, select {
 <!-- СКРИПТЫ -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  var langLinks = document.querySelectorAll('.littera-lang-dropdown a[data-lang]');
-  langLinks.forEach(function (link) {
-    link.addEventListener('click', function (e) {
-      e.preventDefault();
-      var lang = this.getAttribute('data-lang') || 'ru';
-      try { localStorage.setItem('littera_lang', lang); } catch (err) {}
-      var url = new URL(window.location.href);
-      if (lang === 'ru') url.searchParams.delete('lang');
-      else url.searchParams.set('lang', lang);
-      window.location.href = url.toString();
-    });
-  });
+  // Обработчик выбора языка находится в littera-i18n.js.
 
   var fileInput = document.getElementById('form-attachments');
   var fileDisplay = document.getElementById('file-name-display');
