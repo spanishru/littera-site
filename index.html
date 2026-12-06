@@ -37,14 +37,7 @@
 /* === Базовые исправления интерфейса бюро переводов «Littera» === */
 html { scroll-behavior: smooth; }
 
-/* Главный экран: полностью убираем любые рамки, тени, фоны */
-#main,
-#main * {
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-  background-color: transparent !important;
-}
+/* 1. ПОЛНОЕ УДАЛЕНИЕ БЕЛОЙ РАМКИ И ФОНОВ В HERO */
 #main {
   margin: 0 !important;
   padding: 0 !important;
@@ -52,6 +45,25 @@ html { scroll-behavior: smooth; }
   width: 100% !important;
   max-width: 100% !important;
   background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+#main > *,
+#main .sb-block,
+#main .sb-container,
+#main .sb-row,
+#main .sb-col_lg-8,
+#main .sb-m-clear-top,
+#main .sb-m-clear-bottom {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  margin-top: 0 !important; /* Убираем возможные отступы сверху */
+  margin-bottom: 0 !important;
 }
 #main .sb-container,
 #main .s-main-type-3__container {
@@ -60,10 +72,9 @@ html { scroll-behavior: smooth; }
   margin-left: auto !important;
   margin-right: auto !important;
   max-width: 100% !important;
-  background: transparent !important;
 }
 #main .s-main-type-3__top-content {
-  min-height: min(78vh, 760px);
+  min-height: 100vh; /* Растягиваем на весь экран для устранения белых полос */
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -71,7 +82,8 @@ html { scroll-behavior: smooth; }
   text-align: center !important;
   margin: 0 auto !important;
   width: 100% !important;
-  background: transparent !important;
+  padding: 40px 15px !important;
+  box-sizing: border-box !important;
 }
 #main .s-main-type-3__top-content > div {
   margin-left: auto !important;
@@ -80,30 +92,58 @@ html { scroll-behavior: smooth; }
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
-  background: transparent !important;
 }
 #main .s-main-type-3__buttons {
   display: flex !important;
   justify-content: center !important;
   align-items: center !important;
-  flex-wrap: wrap;
+  flex-wrap: wrap !important;
   gap: 16px !important;
   margin: 30px auto 0 !important;
   width: 100% !important;
 }
-#main .s-main-type-3__buttons a { margin: 0 !important; }
-
-/* Убираем артефакты фона (белые полосы, псевдоэлементы) */
 #main::before, #main::after,
-#main > *:not(.sb-background-image)::before,
-#main > *:not(.sb-background-image)::after,
-#main .sb-container::before, #main .sb-container::after,
-#main .s-main-type-3__top-content::before,
-#main .s-main-type-3__top-content::after,
-#main .s-main-type-3__top-content > div::before,
-#main .s-main-type-3__top-content > div::after {
-  content: none !important;
+#main > *::before, #main > *::after {
   display: none !important;
+  content: none !important;
+}
+
+/* 2. КНОПКИ В HERO (непрозрачные, видимые) */
+.s-main-type-3__buttons a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 14px 32px !important;
+  border-radius: 30px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  font-size: 16px !important;
+  line-height: 1.2 !important;
+  min-width: 180px !important;
+  box-sizing: border-box !important;
+  /* Первая кнопка (фиолетовая) */
+  background-color: #904B90 !important;
+  color: #ffffff !important;
+  border: 2px solid #904B90 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+/* Вторая кнопка (прозрачная с белой рамкой) */
+.s-main-type-3__buttons a:nth-child(2) {
+  background-color: transparent !important;
+  color: #ffffff !important;
+  border: 2px solid rgba(255,255,255,0.56) !important;
+}
+.s-main-type-3__buttons a:hover {
+  opacity: 0.8 !important;
+}
+
+/* 3. ЧЕТКОСТЬ ТЕКСТА В HERO */
+#main b[data-i18n="hero.text"] {
+  opacity: 1 !important;
+  color: #fff !important;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.5) !important;
+  font-weight: 600 !important;
 }
 
 /* Шапка: логотип и меню */
@@ -323,9 +363,9 @@ html { scroll-behavior: smooth; }
 }
 
 @media (max-width: 640px) {
-  .s-main-type-3__top-content { min-height: 68vh; padding: 28px 18px !important; }
-  .s-main-type-3__buttons { flex-direction: column; }
-  .s-main-type-3__buttons a { width: min(100%, 360px); }
+  .s-main-type-3__top-content { padding: 28px 18px !important; }
+  .s-main-type-3__buttons { flex-direction: column !important; }
+  .s-main-type-3__buttons a { width: min(100%, 360px) !important; }
   .sb-logotype-wrapper__image { max-width: 42vw !important; max-height: 78px !important; }
   .s-call-to-action-type-1__buttons { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 14px !important; row-gap: 18px !important; }
   .s-call-to-action-type-1__buttons a,
@@ -359,7 +399,7 @@ html { scroll-behavior: smooth; }
       <div class="sb-col_lg-8 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-m-clear-top">
         <div class="sb-m-clear-bottom">
           <h1 class="sb-font-h1 sb-font-title sb-m-9-bottom">
-            <div data-i18n="hero.title">Бюро переводов <span data-brand="littera">Littera</span><br></div>
+            <div><span data-i18n="hero.title">Бюро переводов</span> <span data-brand="littera" data-no-translate="true">Littera</span><br></div>
             <span data-i18n="hero.subtitle">Переводы с/на любые языки мира</span>
           </h1>
           <div class="sb-text-opacity sb-font-p2">
@@ -436,7 +476,9 @@ html { scroll-behavior: smooth; }
       <div class="s-about-type-2__text-container sb-col_sm-12 sb-col_xs-12 sb-col_lg-12 sb-col_md-12">
         <div class="sb-row sb-m-clear-bottom">
           <h2 class="sb-col_lg-10 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-font-h2 sb-font-title sb-m-12-bottom" data-i18n="about.title">О компании</h2>
-          <h4 class="sb-col_lg-10 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-font-h4 sb-font-title sb-m-18-bottom" data-i18n="about.lead">Бюро переводов <span data-brand="littera">Littera</span> работает на рынке языковых услуг более 23 лет</h4>
+          <h4 class="sb-col_lg-10 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-font-h4 sb-font-title sb-m-18-bottom">
+            <span data-i18n="about.lead">Бюро переводов</span> <span data-brand="littera" data-no-translate="true">Littera</span> <span data-i18n="about.leadEnd">работает на рынке языковых услуг более 23 лет</span>
+          </h4>
           <div class="sb-col_lg-10 sb-col_md-12 sb-col_sm-12 sb-col_xs-12 sb-text-opacity sb-font-p3" data-i18n="about.text">Напишите нам и мы подробно проконсультируем вас не только по переводу, но и по требованиям заверения и легализации ваших документов</div>
         </div>
       </div>
@@ -677,7 +719,7 @@ html { scroll-behavior: smooth; }
       <h2 class="sb-font-h2" data-i18n="requisites.title">Реквизиты</h2>
       <table class="requisites-table" aria-label="Реквизиты организации">
         <tbody>
-          <tr><td data-i18n="requisites.organization">Организация</td><td>Бюро переводов <span data-brand="littera">Littera</span></td></tr>
+          <tr><td data-i18n="requisites.organization">Организация</td><td><span data-i18n="about.lead">Бюро переводов</span> <span data-brand="littera" data-no-translate="true">Littera</span></td></tr>
           <tr><td data-i18n="requisites.inn">ИНН</td><td>381108453254</td></tr>
           <tr><td data-i18n="requisites.ogrn">ОГРН/ОГРНИП</td><td>320385000014820</td></tr>
           <tr><td data-i18n="requisites.account">Счёт</td><td>40802810018350060234</td></tr>
@@ -732,7 +774,7 @@ html { scroll-behavior: smooth; }
 <!-- FOOTER -->
 <section class="s-footer-customer-type-3 sb-text-dark sb-padding-top_l" data-type="footer-customer" id="footer-customer">
   <div class="sb-container" style="text-align:center; padding-bottom:40px;">
-    <p>Бюро переводов <span data-brand="littera">Littera</span></p>
+    <p><span data-i18n="about.lead">Бюро переводов</span> <span data-brand="littera" data-no-translate="true">Littera</span></p>
     <p style="margin-top:10px;">
       <a href="#about" style="margin:0 10px;" data-i18n="nav.about">О компании</a>
       <a href="#form" style="margin:0 10px;" data-i18n="nav.contacts">Контакты</a>
@@ -758,8 +800,8 @@ html { scroll-behavior: smooth; }
           </div>
         </div>
         <div class="s-text-type-5__content sb-m-clear-bottom">
-          <h4 class="sb-font-h4 sb-font-title sb-m-18-bottom" data-i18n="privacy.title">Политика конфиденциальности Бюро переводов <span data-brand="littera">Littera</span></h4>
-          <div class="sb-font-p3" data-i18n="privacy.text">Я даю согласие Бюро переводов <span data-brand="littera">Littera</span> (далее — Компания) на обработку всех моих персональных данных...</div>
+          <h4 class="sb-font-h4 sb-font-title sb-m-18-bottom"><span data-i18n="privacy.title">Политика конфиденциальности Бюро переводов</span> <span data-brand="littera" data-no-translate="true">Littera</span></h4>
+          <div class="sb-font-p3"><span data-i18n="privacy.text">Я даю согласие Бюро переводов</span> <span data-brand="littera" data-no-translate="true">Littera</span> <span data-i18n="privacy.textEnd">(далее — Компания) на обработку всех моих персональных данных...</span></div>
         </div>
       </div>
     </div>
@@ -782,7 +824,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (langBtn) {
       langBtn.addEventListener('click', function(e) {
         e.preventDefault();
-        e.stopPropagation(); // Предотвращаем всплытие, чтобы не сработал обработчик document
+        e.stopPropagation();
         langWrapper.classList.toggle('is-active');
       });
     }
@@ -799,9 +841,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var urlParams = new URLSearchParams(window.location.search);
     var lang = urlParams.get('lang') || 'ru';
     var brandElements = document.querySelectorAll('[data-brand="littera"]');
+    
     brandElements.forEach(function(el) {
-      // Если это элемент с вложенными тегами (например, h1), меняем только текстовые узлы
-      // Но так как у нас просто span с текстом, используем textContent
       if (lang === 'ru') {
         el.textContent = 'Литтера';
       } else {
