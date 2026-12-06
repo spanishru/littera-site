@@ -34,12 +34,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* === Исправления === */
+/* === Базовые исправления интерфейса бюро переводов «Littera» === */
 html { scroll-behavior: smooth; }
 
 /* 1. ФОН НА ВЕСЬ ЭКРАН, БЕЗ БЕЛОЙ РАМКИ */
 body {
-  background: #1b1b1b !important; /* тёмный фон под всем сайтом, чтобы не было белых полос */
+  background: #1b1b1b !important;
   margin: 0 !important;
   padding: 0 !important;
 }
@@ -48,7 +48,7 @@ body {
   padding: 0 !important;
   width: 100% !important;
   max-width: 100% !important;
-  min-height: 100vh !important; /* растягиваем на весь экран */
+  min-height: 100vh !important;
   overflow: hidden !important;
   background-image: url('https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/patterns/d527a55b-0150-48f8-a69c-3abd9f033950/d527a55b-0150-48f8-a69c-3abd9f033950-320201.jpg') !important;
   background-size: cover !important;
@@ -131,6 +131,26 @@ body {
   font-weight: 600 !important;
 }
 
+/* ИСПРАВЛЕНИЕ СЕТКИ ПРЕИМУЩЕСТВ (чтобы не слипались) */
+.s-advantages-type-9__list {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 30px !important;
+  margin-top: 30px !important;
+  width: 100% !important;
+}
+.s-advantages-type-9__item {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-bottom: 0 !important;
+}
+@media (max-width: 768px) {
+  .s-advantages-type-9__list {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+}
+
 /* Шапка */
 .s-header-type-1 { padding-top: 10px !important; padding-bottom: 10px !important; position: relative; z-index: 100; background: #fff !important; }
 .s-header-type-1__wrapper { display: flex !important; align-items: center !important; justify-content: space-between !important; flex-wrap: nowrap !important; gap: 20px !important; }
@@ -144,7 +164,7 @@ body {
 .s-header-type-1__link { text-decoration: none !important; white-space: nowrap !important; }
 .s-header-type-1__link-wrapper li::marker, .s-header-type-1__link-wrapper li::before, .s-header-type-1__link-wrapper li::after { content: none !important; display: none !important; }
 
-/* Убираем точки */
+/* Убираем точки в преимуществах */
 .s-advantages-type-9__number, .s-advantages-type-9__item::before, .s-advantages-type-9__item::after { display: none !important; }
 #advantages ul, #advantages ol { list-style: none !important; padding-left: 0 !important; }
 #advantages li::marker { content: "" !important; font-size: 0 !important; }
@@ -275,7 +295,6 @@ body {
             <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="#advantages" data-i18n="nav.advantages">Преимущества</a></li>
             <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="#reviews" data-i18n="nav.reviews">Отзывы</a></li>
             <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="/rasshifrovka-audio/" data-i18n="nav.transcription">Расшифровка аудио</a></li>
-            <!-- Ссылки на офисы (добавлены ключи для перевода) -->
             <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="/moskva/" data-i18n="nav.officeMoscow">Офис в Москве</a></li>
             <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="/irkutsk/" data-i18n="nav.officeIrkutsk">Офис в Иркутске</a></li>
             <li class="s-header-type-1__link-item"><a class="s-header-type-1__link sb-font-p3" href="#company-card" data-i18n="nav.requisites">Реквизиты</a></li>
@@ -661,7 +680,6 @@ body {
 <!-- СКРИПТЫ -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  // 1. Языковое меню (закрытие)
   var langWrapper = document.querySelector('.littera-lang-wrapper');
   if (langWrapper) {
     document.addEventListener('click', function (e) {
@@ -680,25 +698,18 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 2. Бренд: Littera на EN, Литтера на RU. НЕ ТРОГАЕМ элементы с class="notranslate"
+  // Бренд
   function updateBrand() {
     var urlParams = new URLSearchParams(window.location.search);
     var lang = urlParams.get('lang') || 'ru';
     document.querySelectorAll('[data-brand="littera"]').forEach(function(el) {
-      if (el.classList.contains('notranslate')) return; // защита от повторной замены
+      if (el.classList.contains('notranslate')) return;
       el.textContent = (lang === 'ru') ? 'Литтера' : 'Littera';
     });
   }
   updateBrand();
 
-  // 3. Отключаем автопереводчик Google для элементов с data-i18n (их переводит только littera-i18n.js)
-  // (Google Translate API читает атрибуты translate="no" и class="notranslate")
-  document.querySelectorAll('[data-i18n], [data-i18n-placeholder], [data-i18n-aria-label]').forEach(function(el) {
-    el.classList.add('notranslate');
-    el.setAttribute('translate', 'no');
-  });
-
-  // 4. Файлы
+  // Файлы
   var fileInput = document.getElementById('form-attachments');
   var fileDisplay = document.getElementById('file-name-display');
   if (fileInput && fileDisplay) {
@@ -715,7 +726,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 5. Реквизиты
+  // Реквизиты
   var hideBtn = document.querySelector('.requisites-hide-button');
   var reqContent = document.getElementById('requisites-content');
   if (hideBtn && reqContent) {
@@ -737,7 +748,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 6. Кнопки прокрутки
+  // Кнопки прокрутки
   function scrollToBottom() { window.scrollTo({ top: Math.max(document.body.scrollHeight, document.documentElement.scrollHeight), behavior: 'smooth' }); }
   var topBtn = document.getElementById('scrollToTopBtn');
   var bottomBtn = document.getElementById('scrollToBottomBtn');
@@ -765,7 +776,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 7. Статус формы
+  // Статус формы
   var urlParams = new URLSearchParams(window.location.search);
   var status = urlParams.get('contact');
   if (status === 'success') {
