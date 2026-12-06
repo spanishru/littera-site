@@ -1,114 +1,166 @@
-/* assets/js/littera-i18n.js */
+/* Littera site-wide language helper.
+   Add <script defer src="/assets/js/littera-i18n.js"></script> to every page
+   (main page and all service subpages). */
 (function () {
   'use strict';
-  var SUPPORTED = ['ru','en','de','fr','es','it','pt','nl','pl','cs','ro','hu','bg','el','tr','zh','ja','ko','ar','hr'];
-  var DEFAULT_LANG = 'ru';
-  var PARAM = 'lang';
 
-  function getLangFromUrl() {
-    try {
-      var p = new URLSearchParams(window.location.search).get(PARAM);
-      return p && SUPPORTED.indexOf(p) !== -1 ? p : null;
-    } catch (e) { return null; }
+  function getLang() {
+    var params = new URLSearchParams(window.location.search);
+    var lang = params.get('lang');
+    if (!lang) {
+      try { lang = localStorage.getItem('littera_lang'); } catch (e) {}
+    }
+    return lang || 'ru';
   }
 
-  var DICT = {
-    ru: {
-      'lang.label': 'Язык',
-      'nav.main': 'Главная', 'nav.catalog': 'Каталог',
-      'nav.about': 'О компании', 'nav.advantages': 'Преимущества', 'nav.reviews': 'Отзывы', 'nav.transcription': 'Расшифровка аудио- и видеоматериалов', 'nav.requisites': 'Реквизиты', 'nav.contacts': 'Контакты',
-      'cta.leaveRequest': 'Оставить заявку', 'cta.writeMax': 'Написать нам в MAX', 'cta.writeWhatsapp': 'Написать нам в WhatsApp', 'cta.writeTelegram': 'Написать нам в Telegram', 'cta.writeViber': 'Написать нам в Viber', 'cta.writeWechat': 'Написать нам в WeChat', 'cta.writeEmail': 'Отправить письмо нам на почту',
-      'hero.title': 'Бюро переводов Литтера<br>', 'hero.subtitle': 'Переводы с/на любые языки мира',
-      'hero.text': 'Более 23 лет предлагаем услуги качественных переводов с/на языки всех народов мира с возможностью нотариального заверения',
-      'about.title': 'О компании', 'about.lead': 'Бюро переводов Литтера работает на рынке языковых услуг более 23 лет',
-      'about.text': 'Напишите нам и мы подробно проконсультируем вас не только по переводу, но и по требованиям заверения и легализации ваших документов',
-      'adv.title': '3 причины выбрать нас', 'adv.1.title': 'Оперативно', 'adv.1.text': 'Переводы в течение нескольких часов',
-      'adv.2.title': 'Ответим даже во сне', 'adv.2.text': 'Вы можете связаться с нами в любое время',
-      'adv.3.title': 'Просто', 'adv.3.text': 'Отправьте нам фото документа на почту или в любой из мессенджеров, этого достаточно для перевода',
-      'services.title': 'Список услуг',
-      'services.detail.title': 'Подробнее об услугах бюро переводов', 'services.detail.text': 'Условия, состав услуги и ориентиры по стоимости — на отдельных страницах.',
-      'service.link.docs': 'Перевод документов →', 'service.link.passport': 'Перевод паспорта →', 'service.link.certificates': 'Перевод свидетельств →', 'service.link.notary': 'Нотариальное заверение →', 'service.link.transcription': 'Расшифровка аудио- и видеоматериалов →',
-      'form.title': 'Задайте свой вопрос здесь', 'form.name': 'Имя', 'form.phone': 'Телефон', 'form.email': 'Email', 'form.message': 'Сообщение', 'form.attach': 'Прикрепить документы (до 5 файлов)', 'form.submit': 'Отправить',
-      'form.fileSelect': 'Выбрать файлы', 'form.fileNotSelected': 'Файл не выбран',
-      'form.success': 'Заявка успешно отправлена!', 'form.error': 'Во время отправки произошла ошибка.',
-      'contacts.title': 'Контакты', 'contacts.text': 'Работаем для вас с 09:00 до 23:00 каждый день, но отвечаем и в нерабочее время. Пишите!',
-      'requisites.title': 'Реквизиты', 'requisites.companyName': 'Бюро переводов Литтера', 'requisites.hideBtn': 'Скрыть реквизиты ×',
-      'requisites.inn': 'ИНН', 'requisites.ogrn': 'ОГРН', 'requisites.bank': 'Банк', 'requisites.account': 'Расчетный счет',
-      'pay.title': 'Оплата услуг картой', 'pay.email': 'Email', 'pay.phone': 'Телефон', 'pay.sum': 'Сумма к оплате (руб.)', 'pay.submit': 'Оплатить', // Добавлено pay.phone, pay.submit
-      'service.passport.title': 'Перевод разворота паспорта с фото на основные европейские языки',
-      'service.passport.desc': 'Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.',
-      'service.page.title': 'Одна отчетная страница перевода (1800 знаков с пробелами) на основные европейские языки',
-      'service.page.desc': 'Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.',
-      'service.standard.title': 'Перевод стандартных документов (свидетельство о рождении, заключении брака, разводе, смерти, перемене имени) на основные европейские языки',
-      'service.standard.desc': 'Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.'
-    },
-    en: {
-      'lang.label': 'Language',
-      'nav.main': 'Home', 'nav.catalog': 'Catalog',
-      'nav.about': 'About us', 'nav.advantages': 'Advantages', 'nav.reviews': 'Reviews', 'nav.transcription': 'Audio and video transcription', 'nav.requisites': 'Company details', 'nav.contacts': 'Contacts',
-      'cta.leaveRequest': 'Send a request', 'cta.writeMax': 'Write to us on MAX', 'cta.writeWhatsapp': 'Write to us on WhatsApp', 'cta.writeTelegram': 'Write to us on Telegram', 'cta.writeViber': 'Write to us on Viber', 'cta.writeWechat': 'Write to us on WeChat', 'cta.writeEmail': 'Send us an email',
-      'hero.title': 'Littera Translation Bureau<br>', 'hero.subtitle': 'Translation from/to any language',
-      'hero.text': 'For over 23 years we have been providing high-quality translation from/to languages of all nations with notarization available',
-      'about.title': 'About us', 'about.lead': 'Littera Translation Bureau has been on the language services market for over 23 years',
-      'about.text': 'Write to us and we will advise you in detail not only on translation, but also on the requirements for certification and legalization of your documents',
-      'adv.title': '3 reasons to choose us', 'adv.1.title': 'Fast', 'adv.1.text': 'Translations within a few hours',
-      'adv.2.title': 'We answer even in our sleep', 'adv.2.text': 'You can contact us at any time',
-      'adv.3.title': 'Simple', 'adv.3.text': 'Send us a photo of the document by email or any messenger — that is enough for translation',
-      'services.title': 'Services',
-      'services.detail.title': 'More about translation bureau services', 'services.detail.text': 'Terms, scope of service and price guidelines — on separate pages.',
-      'service.link.docs': 'Document translation →', 'service.link.passport': 'Passport translation →', 'service.link.certificates': 'Certificate translation →', 'service.link.notary': 'Notarization →', 'service.link.transcription': 'Audio and video transcription →',
-      'form.title': 'Ask your question here', 'form.name': 'Name', 'form.phone': 'Phone', 'form.email': 'Email', 'form.message': 'Message', 'form.attach': 'Attach documents (up to 5 files)', 'form.submit': 'Send',
-      'form.fileSelect': 'Choose files', 'form.fileNotSelected': 'No file chosen',
-      'form.success': 'Your request has been sent successfully!', 'form.error': 'Failed to send the request.',
-      'contacts.title': 'Contacts', 'contacts.text': 'We work for you from 09:00 to 23:00 every day, but we also answer outside working hours. Write to us!',
-      'requisites.title': 'Company details', 'requisites.companyName': 'Littera Translation Bureau', 'requisites.hideBtn': 'Hide details ×',
-      'requisites.inn': 'INN', 'requisites.ogrn': 'OGRN', 'requisites.bank': 'Bank', 'requisites.account': 'Settlement account',
-      'pay.title': 'Card payment for services', 'pay.email': 'Email', 'pay.phone': 'Phone', 'pay.sum': 'Amount to pay (RUB)', 'pay.submit': 'Pay', // Добавлено pay.phone, pay.submit
-      'service.passport.title': 'Translation of passport spread with photo into major European languages',
-      'service.passport.desc': 'Notarization of translation in Irkutsk 1000 RUB, in Moscow 1300 RUB. Certification inscription and translation bureau seal in the target language are free.',
-      'service.page.title': 'One translation page (1800 characters with spaces) into major European languages',
-      'service.page.desc': 'Notarization of translation in Irkutsk 1000 RUB, in Moscow 1300 RUB. Certification inscription and translation bureau seal in the target language are free.',
-      'service.standard.title': 'Translation of standard documents (birth certificate, marriage, divorce, death, name change) into major European languages',
-      'service.standard.desc': 'Notarization of translation in Irkutsk 1000 RUB, in Moscow 1300 RUB. Certification inscription and translation bureau seal in the target language are free.'
-    }
-  };
+  var lang = getLang();
+  document.documentElement.setAttribute('lang', lang);
 
-  function t(key, lang) {
-    var chain = [lang, 'en', 'ru'];
-    for (var i = 0; i < chain.length; i++) {
-      var l = chain[i];
-      if (DICT[l] && DICT[l][key] != null) return DICT[l][key];
-    }
-    return null;
+  try {
+    if (lang) localStorage.setItem('littera_lang', lang);
+  } catch (e) {}
+
+  // Carry the selected language across every same-site navigation link.
+  function updateInternalLinks(root) {
+    (root || document).querySelectorAll('a[href]').forEach(function (a) {
+      var href = a.getAttribute('href');
+      if (!href || href.charAt(0) === '#' ||
+          /^(mailto:|tel:|javascript:|https?:|data:|viber:|weixin:)/i.test(href)) return;
+      try {
+        var target = new URL(href, window.location.origin);
+        if (target.origin !== window.location.origin) return;
+        if (lang === 'ru') target.searchParams.delete('lang');
+        else target.searchParams.set('lang', lang);
+        a.setAttribute('href', target.pathname + target.search + target.hash);
+      } catch (e) {}
+    });
   }
 
-  function translateNode(root, lang) {
-    var keyed = root.querySelectorAll('[data-i18n]');
-    for (var i = 0; i < keyed.length; i++) {
-      var el = keyed[i];
-      var val = t(el.getAttribute('data-i18n'), lang);
-      if (val != null) el.innerHTML = val;
+  // Translate visible text nodes without replacing element contents,
+  // so links, icons, emphasis and other nested markup remain intact.
+  var cache = Object.create(null);
+  var inFlight = Object.create(null);
+
+  function translateTextNode(node) {
+    if (!node || !node.nodeValue || node.__litteraTranslated) return;
+    var original = node.nodeValue;
+    var trimmed = original.trim();
+    if (trimmed.length < 2) return;
+
+    var parent = node.parentElement;
+    if (!parent || /^(SCRIPT|STYLE|NOSCRIPT|IFRAME|SVG|TEMPLATE)$/i.test(parent.tagName)) return;
+    if (parent.closest('[data-no-translate], script, style, noscript, iframe, svg, template')) return;
+
+    var protectedText = trimmed.replace(/Литтера/g, 'LITTERA_BRAND')
+      .replace(/₽/g, 'RUB_SYMBOL');
+    var key = lang + '|' + protectedText;
+
+    function apply(translated) {
+      if (!translated || !node.parentNode) return;
+      var leading = original.match(/^\s*/)[0];
+      var trailing = original.match(/\s*$/)[0];
+      node.nodeValue = leading + translated + trailing;
+      node.__litteraTranslated = true;
     }
-    var placeholders = root.querySelectorAll('[data-i18n-placeholder]');
-    for (var j = 0; j < placeholders.length; j++) {
-      var pEl = placeholders[j];
-      var pVal = t(pEl.getAttribute('data-i18n-placeholder'), lang);
-      if (pVal != null) pEl.setAttribute('placeholder', pVal);
+
+    if (cache[key]) { apply(cache[key]); return; }
+    if (inFlight[key]) {
+      inFlight[key].then(apply);
+      return;
     }
+
+    var endpoint = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=ru&tl=' +
+      encodeURIComponent(lang) + '&dt=t&q=' + encodeURIComponent(protectedText);
+
+    inFlight[key] = fetch(endpoint)
+      .then(function (response) {
+        if (!response.ok) throw new Error('Translation service unavailable');
+        return response.json();
+      })
+      .then(function (data) {
+        var result = data && data[0]
+          ? data[0].map(function (part) { return part && part[0] ? part[0] : ''; }).join('')
+          : '';
+        result = result.replace(/LITTERA_BRAND/g, lang === 'en' ? 'Littera' : 'Литтера')
+          .replace(/RUB_SYMBOL/g, '₽');
+        cache[key] = result;
+        return result;
+      })
+      .catch(function () { return ''; })
+      .finally(function () { delete inFlight[key]; });
+
+    inFlight[key].then(apply);
+  }
+
+  function translateAttributes(root) {
+    (root || document).querySelectorAll('[placeholder], [aria-label], [title]').forEach(function (el) {
+      ['placeholder', 'aria-label', 'title'].forEach(function (attr) {
+        var original = el.getAttribute(attr);
+        if (!original || original.length < 2 || el.getAttribute('data-littera-' + attr)) return;
+        el.setAttribute('data-littera-' + attr, 'pending');
+        var protectedText = original.replace(/Литтера/g, 'LITTERA_BRAND')
+          .replace(/₽/g, 'RUB_SYMBOL');
+        var endpoint = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=ru&tl=' +
+          encodeURIComponent(lang) + '&dt=t&q=' + encodeURIComponent(protectedText);
+        fetch(endpoint).then(function (r) { return r.json(); }).then(function (data) {
+          var translated = data && data[0]
+            ? data[0].map(function (part) { return part && part[0] ? part[0] : ''; }).join('')
+            : '';
+          if (translated) {
+            translated = translated.replace(/LITTERA_BRAND/g, lang === 'en' ? 'Littera' : 'Литтера')
+              .replace(/RUB_SYMBOL/g, '₽');
+            el.setAttribute(attr, translated);
+          }
+          el.setAttribute('data-littera-' + attr, 'done');
+        }).catch(function () { el.removeAttribute('data-littera-' + attr); });
+      });
+    });
+  }
+
+  function translateRoot(root) {
+    if (lang === 'ru') return;
+    var walker = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    var node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    nodes.forEach(translateTextNode);
+    translateAttributes(root || document);
+    updateInternalLinks(root || document);
   }
 
   function init() {
-    var lang = getLangFromUrl() || DEFAULT_LANG;
-    if (lang === 'ru' || lang === 'en') {
-      translateNode(document.body, lang);
+    var langField = document.querySelector('[data-i18n-lang]');
+    if (langField) langField.value = lang;
+    updateInternalLinks(document);
+    translateRoot(document.body);
+
+    // Also translate dynamically inserted content, e.g. widgets and popup text.
+    if (lang !== 'ru' && window.MutationObserver) {
+      var observer = new MutationObserver(function (records) {
+        records.forEach(function (record) {
+          record.addedNodes.forEach(function (added) {
+            if (added.nodeType === Node.TEXT_NODE) translateTextNode(added);
+            else if (added.nodeType === Node.ELEMENT_NODE) translateRoot(added);
+          });
+        });
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
     }
-    var langInput = document.querySelector('input[name="lang"]');
-    if (langInput) langInput.value = lang;
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
+  // The main page language selector saves the choice and reloads the same page.
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.littera-lang-dropdown a[data-lang]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        var chosen = this.getAttribute('data-lang') || 'ru';
+        try { localStorage.setItem('littera_lang', chosen); } catch (e) {}
+        var next = new URL(window.location.href);
+        if (chosen === 'ru') next.searchParams.delete('lang');
+        else next.searchParams.set('lang', chosen);
+        window.location.href = next.toString();
+      });
+    });
     init();
-  }
+  });
 })();
