@@ -246,6 +246,156 @@ html, body, button, input, textarea, select,
   .s-call-to-action-type-1__buttons { column-gap: 14px !important; row-gap: 18px !important; }
 }
 
+
+/* === Финальные исправления основной страницы === */
+
+/* Более округлый шрифт на всех элементах, включая компоненты конструктора */
+html, body, body *, button, input, textarea, select {
+  font-family: "Nunito", "Trebuchet MS", Arial, sans-serif !important;
+}
+
+/* Главный экран: убрать рамку, обводку и декоративные контуры темы.
+   Фон и кнопки сохраняются; удаляются только обводки контейнеров и псевдоэлементы. */
+#main,
+#main > .sb-container,
+#main .s-main-type-3__container,
+#main .s-main-type-3__top-content,
+#main .s-main-type-3__top-content > div,
+#main .sb-row,
+#main .sb-col_lg-8,
+#main .sb-m-clear-bottom {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background-color: transparent;
+}
+#main::before, #main::after,
+#main > *:not(.sb-background-image)::before,
+#main > *:not(.sb-background-image)::after,
+#main .sb-container::before, #main .sb-container::after,
+#main .s-main-type-3__top-content::before,
+#main .s-main-type-3__top-content::after,
+#main .s-main-type-3__top-content > div::before,
+#main .s-main-type-3__top-content > div::after {
+  content: none !important;
+  display: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+#main .sb-background-image,
+#main .sb-background-overlay {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Декоративные точки/маркеры: убираем и псевдоэлементы, и маркеры списков */
+#advantages ul, #advantages ol,
+.s-advantages-type-9__list ul, .s-advantages-type-9__list ol {
+  list-style: none !important;
+  padding-left: 0 !important;
+}
+#advantages li::marker,
+.s-advantages-type-9__list li::marker { content: "" !important; font-size: 0 !important; }
+#advantages .s-advantages-type-9__item::before,
+#advantages .s-advantages-type-9__item::after,
+#advantages .s-advantages-type-9__list::before,
+#advantages .s-advantages-type-9__list::after,
+.s-advantages-type-9__item::before,
+.s-advantages-type-9__item::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Округлые углы карточек, форм, блоков услуг и реквизитов */
+.s-product-list-type-1__item,
+#service-pages a,
+.s-form-type-2__main,
+.input-group input,
+.input-group textarea,
+.file-input-btn,
+.littera-contact-details,
+.s-call-to-action-type-1__button,
+.s-main-type-3__button,
+.s-header-type-1__button,
+.requisites-hide-button,
+#requisites-content {
+  border-radius: 18px !important;
+}
+#requisites-content {
+  padding: clamp(18px, 3vw, 32px) !important;
+  background: #1b1b1b !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  overflow: hidden;
+}
+.requisites-table {
+  border-collapse: separate !important;
+  border-spacing: 0 9px !important;
+}
+.requisites-table tr td {
+  background: #252525 !important;
+  border: 0 !important;
+  padding: 12px 14px !important;
+}
+.requisites-table tr td:first-child {
+  border-radius: 12px 0 0 12px !important;
+}
+.requisites-table tr td:last-child {
+  border-radius: 0 12px 12px 0 !important;
+}
+#company-card .sb-container {
+  border-radius: 22px !important;
+}
+#service-pages a {
+  border: 1px solid rgba(0,0,0,.06);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+#service-pages a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px rgba(0,0,0,.08);
+}
+
+/* Кнопка «Отправить»: надпись строго по центру */
+.s-form-type-2__submit {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100% !important;
+}
+.s-form-type-2__submit button,
+.s-form-type-2__button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  line-height: 1.25 !important;
+  padding-left: 32px !important;
+  padding-right: 32px !important;
+}
+.s-form-type-2__submit button > *,
+.s-form-type-2__button > * {
+  text-align: center !important;
+}
+
+/* Скругление на мобильных устройствах */
+@media (max-width: 640px) {
+  #requisites-content { padding: 16px !important; border-radius: 16px !important; }
+  .requisites-table tr td:first-child,
+  .requisites-table tr td:last-child { border-radius: 0 !important; }
+  .requisites-table tr { border-radius: 12px !important; overflow: hidden; }
+  .s-product-list-type-1__item,
+  #service-pages a,
+  .s-form-type-2__main { border-radius: 15px !important; }
+}
+
 </style>
 </head>
 
@@ -773,55 +923,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-<script>
-(function () {
-  function getCurrentLanguage() {
-    var params = new URLSearchParams(window.location.search);
-    var lang = params.get('lang');
-    if (!lang) {
-      try { lang = localStorage.getItem('littera_lang'); } catch (err) {}
-    }
-    return lang || 'ru';
-  }
+<script defer src="/assets/js/littera-i18n.js"></script>
 
-  function translatePage() {
-    var currentLang = getCurrentLanguage();
-    if (!currentLang || currentLang === 'ru') return;
-
-    // Важно: английский (en) также переводится; ранее он был исключён условием.
-    var elements = document.querySelectorAll('[data-i18n], [data-i18n-placeholder]');
-    elements.forEach(function (el) {
-      var isPlaceholder = el.hasAttribute('data-i18n-placeholder');
-      var original = isPlaceholder ? el.getAttribute('placeholder') : el.textContent.trim();
-      if (!original || original.length < 2 || el.getAttribute('data-translation-running') === '1') return;
-
-      el.setAttribute('data-translation-running', '1');
-      var protectedText = original.replace(/Литтера/g, 'LITTERA_BRAND').replace(/₽/g, 'RUB_SYMBOL');
-      var endpoint = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=ru&tl=' +
-        encodeURIComponent(currentLang) + '&dt=t&q=' + encodeURIComponent(protectedText);
-
-      fetch(endpoint)
-        .then(function (response) { if (!response.ok) throw new Error('Translation service unavailable'); return response.json(); })
-        .then(function (data) {
-          if (!data || !data[0]) return;
-          var translated = data[0].map(function (part) { return part && part[0] ? part[0] : ''; }).join('');
-          translated = translated.replace(/LITTERA_BRAND/g, currentLang === 'en' ? 'Littera' : 'Литтера')
-            .replace(/RUB_SYMBOL/g, '₽');
-          if (isPlaceholder) el.setAttribute('placeholder', translated);
-          else {
-            // Сохраняем вложенную разметку и обработчики: меняем текстовый узел/содержимое элемента.
-            el.textContent = translated;
-          }
-        })
-        .catch(function (err) { console.warn('Translation error:', err); })
-        .finally(function () { el.removeAttribute('data-translation-running'); });
-    });
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', translatePage);
-  else translatePage();
-})();
-</script>
-<script defer src="assets/js/littera-i18n.js"></script>
 </body>
 </html>
