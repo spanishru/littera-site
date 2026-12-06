@@ -511,6 +511,69 @@ html, body, body *, button, input, textarea, select {
   white-space: nowrap;
 }
 
+
+/* Final visual refinements */
+.s-header-type-1__wrapper,
+.s-header-type-1__wrapper *,
+.s-main-type-3,
+.s-main-type-3 *,
+.s-main-type-3::before,
+.s-main-type-3::after,
+.s-main-type-3__container,
+.s-main-type-3__top-content {
+  outline: 0 !important;
+}
+.s-main-type-3,
+.s-main-type-3__container,
+.s-main-type-3__top-content,
+#main, #main::before, #main::after {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.step-scroll,
+.step-scroll::before,
+.step-scroll::after,
+.step-scroll-arrow,
+.step-scroll-arrow::before,
+.step-scroll-arrow::after {
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.step-scroll { border: 0 !important; background: transparent !important; }
+.step-scroll-arrow { border-color: currentColor !important; }
+.s-company-card-type-2,
+.s-company-card-type-2__wrapper,
+.s-contacts-extensible-type-2,
+.s-form-type-2,
+.s-about-type-2,
+.s-advantages-type-9__item,
+.s-product-list-type-1__item,
+.s-call-to-action-type-1,
+.requisites-table,
+#requisites-content,
+.littera-contact-details,
+.s-footer-customer-type-3,
+.s-footer-pinned-type-1 {
+  border-radius: 18px !important;
+}
+.s-advantages-type-9__item,
+.s-advantages-type-9__item::marker,
+.s-advantages-type-9__item::before,
+.s-advantages-type-9__item::after,
+.s-advantages-type-9__number,
+#advantages li::marker {
+  list-style: none !important;
+  content: none !important;
+  display: none !important;
+}
+.s-advantages-type-9__list,
+#advantages ul,
+#advantages ol { list-style: none !important; padding-left: 0 !important; }
+@media (max-width: 760px) {
+  .littera-lang-wrapper { margin-left: 6px !important; }
+  .s-header-type-1__wrapper { gap: 8px !important; }
+}
+
 </style>
 </head>
 
@@ -550,7 +613,7 @@ html, body, body *, button, input, textarea, select {
   <div class="sb-container">
     <div class="s-header-type-1__wrapper js-wrapper s-header-type-1__wrapper_right-align-links s-header-type-1__wrapper_square-logo">
       <a class="sb-logotype-wrapper sb-logotype-wrapper_adaptive_size-xl_square" href="/" target="_self" style="margin-right:auto;">
-        <img alt="Бюро переводов <span data-no-translate data-brand="littera"><span data-no-translate data-brand="littera">Littera</span></span>" class="lazy sb-logotype-wrapper__image" src="assets/img/9519cc02-0c9f-421a-9c71-c1e3c606edcf-5414711.jpeg">
+        <img alt="Littera Translation Bureau" class="lazy sb-logotype-wrapper__image" src="assets/img/9519cc02-0c9f-421a-9c71-c1e3c606edcf-5414711.jpeg">
       </a>
       <div class="s-header-type-1__menu-wrapper js-menu">
         <nav class="s-header-type-1__menu">
@@ -571,24 +634,6 @@ html, body, body *, button, input, textarea, select {
         <div class="littera-lang-dropdown">
           <a href="?lang=ru" data-lang="ru">🇷🇺 Русский</a>
           <a href="?lang=en" data-lang="en">🇬🇧 English</a>
-          <a href="?lang=de" data-lang="de">🇩🇪 Deutsch</a>
-          <a href="?lang=fr" data-lang="fr">🇫🇷 Français</a>
-          <a href="?lang=es" data-lang="es">🇪🇸 Español</a>
-          <a href="?lang=it" data-lang="it">🇮🇹 Italiano</a>
-          <a href="?lang=pt" data-lang="pt">🇵🇹 Português</a>
-          <a href="?lang=nl" data-lang="nl">🇳🇱 Nederlands</a>
-          <a href="?lang=pl" data-lang="pl">🇵🇱 Polski</a>
-          <a href="?lang=cs" data-lang="cs">🇨🇿 Čeština</a>
-          <a href="?lang=ro" data-lang="ro">🇷🇴 Română</a>
-          <a href="?lang=hu" data-lang="hu">🇭🇺 Magyar</a>
-          <a href="?lang=bg" data-lang="bg">🇧🇬 Български</a>
-          <a href="?lang=el" data-lang="el">🇬🇷 Ελληνικά</a>
-          <a href="?lang=tr" data-lang="tr">🇹🇷 Türkçe</a>
-          <a href="?lang=zh" data-lang="zh">🇨🇳 中文</a>
-          <a href="?lang=ja" data-lang="ja">🇯🇵 日本語</a>
-          <a href="?lang=ko" data-lang="ko">🇰🇷 한국어</a>
-          <a href="?lang=ar" data-lang="ar">🇸🇦 العربية</a>
-          <a href="?lang=hr" data-lang="hr">🇭🇷 Hrvatski</a>
         </div>
       </div>
       <a class="s-header-type-1__button sb-button-secondary sb-button-type_bordered" href="#form" style="border-color: rgba(17,17,17,0.16); margin-left:15px;" data-i18n="cta.leaveRequest">Оставить заявку</a>
