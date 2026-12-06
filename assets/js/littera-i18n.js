@@ -1,166 +1,378 @@
-/* Littera site-wide language helper.
-   Add <script defer src="/assets/js/littera-i18n.js"></script> to every page
-   (main page and all service subpages). */
+
+/* Littera i18n engine — offline, no external translation API, no page reload.
+   Add this file to every page:
+   <script defer src="/assets/js/littera-i18n.js"></script>
+   Translation strings are stored in the local dictionary below.
+*/
 (function () {
   'use strict';
 
-  function getLang() {
-    var params = new URLSearchParams(window.location.search);
-    var lang = params.get('lang');
-    if (!lang) {
-      try { lang = localStorage.getItem('littera_lang'); } catch (e) {}
+  var LANGS = [
+    'ru', 'en', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'pl', 'cs',
+    'ro', 'hu', 'bg', 'el', 'tr', 'zh', 'ja', 'ko', 'ar', 'hr'
+  ];
+
+  var STORAGE_KEY = 'littera_lang';
+  var PARAM_KEY = 'lang';
+
+  /* Локальный словарь переводов.
+     Недостающие записи пока остаются на русском.
+     Внешние переводчики и API не используются. */
+
+  var DICT = {
+    en: {
+      'hero.title': 'Translation Bureau Littera',
+      'hero.subtitle': 'Translations to and from languages around the world',
+      'hero.text': 'For over 23 years, we have provided high-quality translations to and from languages around the world, including notarized translations.',
+
+      'cta.writeMax': 'Contact us on MAX',
+      'cta.leaveRequest': 'Submit a request',
+
+      'nav.about': 'About us',
+      'nav.advantages': 'Advantages',
+      'nav.reviews': 'Reviews',
+      'nav.transcription': 'Audio transcription',
+      'nav.requisites': 'Company details',
+      'nav.contacts': 'Contacts',
+
+      'lang.label': 'Language',
+
+      'about.title': 'About us',
+      'about.lead': 'Littera Translation Bureau has been operating in the language services market',
+      'about.text': 'Contact us for detailed advice on translation, notarization and document legalization requirements.',
+
+      'adv.title': '3 reasons to choose us',
+      'adv.1.title': 'Fast service',
+      'adv.1.text': 'Translations within a few hours',
+      'adv.2.title': 'Available around the clock',
+      'adv.2.text': 'You can contact us at any time',
+      'adv.3.title': 'Simple',
+      'adv.3.text': 'Send us a photo of your document by email or messenger. That is enough to get started.',
+
+      'services.title': 'Our services',
+      'services.detail.title': 'More about Littera translation services',
+
+      'service.passport.title': 'Translation of a passport page with photo into major European languages',
+      'service.passport.desc': 'Notarization of a translation: RUB 1,000 in Irkutsk and RUB 1,300 in Moscow.',
+
+      'service.page.title': 'One translation page (1,800 characters including spaces) into major European languages',
+      'service.page.desc': 'Notarization of a translation: RUB 1,000 in Irkutsk and RUB 1,300 in Moscow.',
+
+      'service.standard.title': 'Translation of standard documents into major European languages',
+      'service.standard.desc': 'Notarization of a translation: RUB 1,000 in Irkutsk and RUB 1,300 in Moscow.',
+
+      'price.700': 'RUB 700',
+
+      'service.link.docs': 'Document translation →',
+      'service.link.passport': 'Passport translation →',
+      'service.link.certificates': 'Certificate translation →',
+      'service.link.notary': 'Notarization →',
+      'service.link.transcription': 'Audio and video transcription →',
+
+      'cookies.text': 'We use cookies to improve the website. For details, see our Privacy Policy. By continuing to use this website, you agree to the use of cookies.',
+      'cookies.more': 'Learn more',
+
+      'form.title': 'Send us your question',
+      'form.name': 'Name',
+      'form.phone': 'Phone',
+      'form.email': 'Email',
+      'form.message': 'Message',
+      'form.fileSelect': 'Choose files',
+      'form.fileNotSelected': 'No file selected',
+      'form.fileLimit': 'Up to 5 files, no more than 10 MB each. Formats: PDF, DOC, DOCX, JPG, JPEG, PNG.',
+      'form.submit': 'Send',
+      'form.success': 'Your request has been sent successfully!',
+      'form.error': 'An error occurred while sending the form.',
+
+      'contacts.title': 'Contacts',
+      'contacts.text': 'We are available every day from 09:00 to 23:00 and also respond outside business hours. Contact us!',
+
+      'cta.writeWhatsapp': 'Contact us on WhatsApp',
+      'cta.writeTelegram': 'Contact us on Telegram',
+      'cta.writeEmail': 'Email us',
+      'cta.writeViber': 'Contact us on Viber',
+      'cta.writeWechat': 'Contact us on WeChat',
+
+      'privacy.button': 'Privacy Policy',
+      'pay.button': 'Pay for services by card on the website',
+
+      'requisites.hideBtn': 'Show company details +',
+      'requisites.title': 'Company details',
+      'requisites.organization': 'Organization',
+      'requisites.account': 'Account',
+      'requisites.bankName': 'Bank name',
+      'requisites.companyName': 'Littera Translation Bureau',
+
+      'pay.products': 'Items',
+      'pay.productName': 'Translation to/from a foreign language',
+      'pay.buyer': 'Customer details',
+      'pay.pay': 'Pay',
+
+      'privacy.title': 'Privacy Policy of Littera Translation Bureau',
+      'privacy.text': 'I consent to the processing of my personal data by Littera Translation Bureau.'
     }
-    return lang || 'ru';
+  };
+
+  function validLang(value) {
+    return LANGS.indexOf(value) !== -1 ? value : 'ru';
   }
 
-  var lang = getLang();
-  document.documentElement.setAttribute('lang', lang);
+  function readLang() {
+    var fromUrl = new URLSearchParams(window.location.search).get(PARAM_KEY);
 
-  try {
-    if (lang) localStorage.setItem('littera_lang', lang);
-  } catch (e) {}
+    if (fromUrl) {
+      return validLang(fromUrl);
+    }
 
-  // Carry the selected language across every same-site navigation link.
-  function updateInternalLinks(root) {
+    try {
+      var stored = localStorage.getItem(STORAGE_KEY);
+
+      if (stored) {
+        return validLang(stored);
+      }
+    } catch (e) {}
+
+    return 'ru';
+  }
+
+  var currentLang = readLang();
+
+  var originalText = new WeakMap();
+  var originalAttrs = new WeakMap();
+
+  function brandSafe(value) {
+    return String(value || '')
+      .replace(/Бюро\s+переводов\s+Литтера/gi, 'Littera Translation Bureau')
+      .replace(/Литтера/gi, 'Littera');
+  }
+
+  function getValue(key) {
+    if (currentLang === 'ru') {
+      return null;
+    }
+
+    return DICT[currentLang] && DICT[currentLang][key] || null;
+  }
+
+  function saveOriginalText(el) {
+    if (!originalText.has(el)) {
+      originalText.set(el, el.textContent);
+    }
+  }
+
+  function applyKeyedText(root) {
+    var nodes = root.querySelectorAll
+      ? root.querySelectorAll('[data-i18n]')
+      : [];
+
+    nodes.forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+
+      saveOriginalText(el);
+
+      var translated = getValue(key);
+
+      if (currentLang === 'ru') {
+        el.textContent = originalText.get(el);
+      } else if (translated) {
+        el.textContent = translated;
+      } else {
+        el.textContent = brandSafe(originalText.get(el));
+      }
+    });
+  }
+
+  function applyAttributes(root) {
+    var attrs = [
+      'placeholder',
+      'aria-label',
+      'title',
+      'alt'
+    ];
+
+    var nodes = root.querySelectorAll
+      ? root.querySelectorAll(
+          '[data-i18n-placeholder], ' +
+          '[data-i18n-title], ' +
+          '[data-i18n-aria-label], ' +
+          '[data-i18n-alt]'
+        )
+      : [];
+
+    nodes.forEach(function (el) {
+      attrs.forEach(function (attr) {
+        var key = el.getAttribute('data-i18n-' + attr);
+
+        if (!key) {
+          return;
+        }
+
+        var store = originalAttrs.get(el) || {};
+
+        if (!(attr in store)) {
+          store[attr] = el.getAttribute(attr) || '';
+        }
+
+        originalAttrs.set(el, store);
+
+        var translated = getValue(key);
+
+        if (currentLang === 'ru') {
+          el.setAttribute(attr, store[attr]);
+        } else if (translated) {
+          el.setAttribute(attr, translated);
+        }
+      });
+    });
+  }
+
+  function carryLanguage(root) {
     (root || document).querySelectorAll('a[href]').forEach(function (a) {
       var href = a.getAttribute('href');
-      if (!href || href.charAt(0) === '#' ||
-          /^(mailto:|tel:|javascript:|https?:|data:|viber:|weixin:)/i.test(href)) return;
+
+      if (
+        !href ||
+        href.charAt(0) === '#' ||
+        /^(mailto:|tel:|javascript:|https?:|data:|viber:|weixin:)/i.test(href)
+      ) {
+        return;
+      }
+
       try {
-        var target = new URL(href, window.location.origin);
-        if (target.origin !== window.location.origin) return;
-        if (lang === 'ru') target.searchParams.delete('lang');
-        else target.searchParams.set('lang', lang);
-        a.setAttribute('href', target.pathname + target.search + target.hash);
+        var u = new URL(href, window.location.href);
+
+        if (u.origin !== window.location.origin) {
+          return;
+        }
+
+        if (currentLang === 'ru') {
+          u.searchParams.delete(PARAM_KEY);
+        } else {
+          u.searchParams.set(PARAM_KEY, currentLang);
+        }
+
+        a.setAttribute(
+          'href',
+          u.pathname + u.search + u.hash
+        );
       } catch (e) {}
     });
   }
 
-  // Translate visible text nodes without replacing element contents,
-  // so links, icons, emphasis and other nested markup remain intact.
-  var cache = Object.create(null);
-  var inFlight = Object.create(null);
+  function render(root) {
+    var scope = root || document;
 
-  function translateTextNode(node) {
-    if (!node || !node.nodeValue || node.__litteraTranslated) return;
-    var original = node.nodeValue;
-    var trimmed = original.trim();
-    if (trimmed.length < 2) return;
+    applyKeyedText(scope);
+    applyAttributes(scope);
+    carryLanguage(scope);
 
-    var parent = node.parentElement;
-    if (!parent || /^(SCRIPT|STYLE|NOSCRIPT|IFRAME|SVG|TEMPLATE)$/i.test(parent.tagName)) return;
-    if (parent.closest('[data-no-translate], script, style, noscript, iframe, svg, template')) return;
+    document.documentElement.setAttribute('lang', currentLang);
 
-    var protectedText = trimmed.replace(/Литтера/g, 'LITTERA_BRAND')
-      .replace(/₽/g, 'RUB_SYMBOL');
-    var key = lang + '|' + protectedText;
+    var field = document.querySelector('[data-i18n-lang]');
 
-    function apply(translated) {
-      if (!translated || !node.parentNode) return;
-      var leading = original.match(/^\s*/)[0];
-      var trailing = original.match(/\s*$/)[0];
-      node.nodeValue = leading + translated + trailing;
-      node.__litteraTranslated = true;
+    if (field) {
+      field.value = currentLang;
     }
 
-    if (cache[key]) { apply(cache[key]); return; }
-    if (inFlight[key]) {
-      inFlight[key].then(apply);
-      return;
-    }
-
-    var endpoint = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=ru&tl=' +
-      encodeURIComponent(lang) + '&dt=t&q=' + encodeURIComponent(protectedText);
-
-    inFlight[key] = fetch(endpoint)
-      .then(function (response) {
-        if (!response.ok) throw new Error('Translation service unavailable');
-        return response.json();
-      })
-      .then(function (data) {
-        var result = data && data[0]
-          ? data[0].map(function (part) { return part && part[0] ? part[0] : ''; }).join('')
-          : '';
-        result = result.replace(/LITTERA_BRAND/g, lang === 'en' ? 'Littera' : 'Литтера')
-          .replace(/RUB_SYMBOL/g, '₽');
-        cache[key] = result;
-        return result;
-      })
-      .catch(function () { return ''; })
-      .finally(function () { delete inFlight[key]; });
-
-    inFlight[key].then(apply);
-  }
-
-  function translateAttributes(root) {
-    (root || document).querySelectorAll('[placeholder], [aria-label], [title]').forEach(function (el) {
-      ['placeholder', 'aria-label', 'title'].forEach(function (attr) {
-        var original = el.getAttribute(attr);
-        if (!original || original.length < 2 || el.getAttribute('data-littera-' + attr)) return;
-        el.setAttribute('data-littera-' + attr, 'pending');
-        var protectedText = original.replace(/Литтера/g, 'LITTERA_BRAND')
-          .replace(/₽/g, 'RUB_SYMBOL');
-        var endpoint = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=ru&tl=' +
-          encodeURIComponent(lang) + '&dt=t&q=' + encodeURIComponent(protectedText);
-        fetch(endpoint).then(function (r) { return r.json(); }).then(function (data) {
-          var translated = data && data[0]
-            ? data[0].map(function (part) { return part && part[0] ? part[0] : ''; }).join('')
-            : '';
-          if (translated) {
-            translated = translated.replace(/LITTERA_BRAND/g, lang === 'en' ? 'Littera' : 'Литтера')
-              .replace(/RUB_SYMBOL/g, '₽');
-            el.setAttribute(attr, translated);
-          }
-          el.setAttribute('data-littera-' + attr, 'done');
-        }).catch(function () { el.removeAttribute('data-littera-' + attr); });
-      });
+    document.querySelectorAll(
+      '.littera-lang-dropdown a[data-lang]'
+    ).forEach(function (a) {
+      a.setAttribute(
+        'aria-current',
+        a.getAttribute('data-lang') === currentLang
+          ? 'true'
+          : 'false'
+      );
     });
   }
 
-  function translateRoot(root) {
-    if (lang === 'ru') return;
-    var walker = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT);
-    var nodes = [];
-    var node;
-    while ((node = walker.nextNode())) nodes.push(node);
-    nodes.forEach(translateTextNode);
-    translateAttributes(root || document);
-    updateInternalLinks(root || document);
+  function chooseLanguage(next) {
+    currentLang = validLang(next);
+
+    try {
+      localStorage.setItem(STORAGE_KEY, currentLang);
+    } catch (e) {}
+
+    var url = new URL(window.location.href);
+
+    if (currentLang === 'ru') {
+      url.searchParams.delete(PARAM_KEY);
+    } else {
+      url.searchParams.set(PARAM_KEY, currentLang);
+    }
+
+    window.history.replaceState(
+      {},
+      '',
+      url.pathname + url.search + url.hash
+    );
+
+    render(document);
+
+    document.dispatchEvent(
+      new CustomEvent('littera:languagechange', {
+        detail: {
+          lang: currentLang
+        }
+      })
+    );
   }
 
   function init() {
-    var langField = document.querySelector('[data-i18n-lang]');
-    if (langField) langField.value = lang;
-    updateInternalLinks(document);
-    translateRoot(document.body);
+    render(document);
 
-    // Also translate dynamically inserted content, e.g. widgets and popup text.
-    if (lang !== 'ru' && window.MutationObserver) {
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest(
+        '.littera-lang-dropdown a[data-lang]'
+      );
+
+      if (!link) {
+        return;
+      }
+
+      event.preventDefault();
+
+      chooseLanguage(
+        link.getAttribute('data-lang')
+      );
+    });
+
+    if (window.MutationObserver && document.body) {
       var observer = new MutationObserver(function (records) {
         records.forEach(function (record) {
-          record.addedNodes.forEach(function (added) {
-            if (added.nodeType === Node.TEXT_NODE) translateTextNode(added);
-            else if (added.nodeType === Node.ELEMENT_NODE) translateRoot(added);
+          record.addedNodes.forEach(function (node) {
+            if (node.nodeType === 1) {
+              render(node);
+            }
           });
         });
       });
-      observer.observe(document.body, { childList: true, subtree: true });
+
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true
+      });
     }
   }
 
-  // The main page language selector saves the choice and reloads the same page.
-  document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('.littera-lang-dropdown a[data-lang]').forEach(function (link) {
-      link.addEventListener('click', function (event) {
-        event.preventDefault();
-        var chosen = this.getAttribute('data-lang') || 'ru';
-        try { localStorage.setItem('littera_lang', chosen); } catch (e) {}
-        var next = new URL(window.location.href);
-        if (chosen === 'ru') next.searchParams.delete('lang');
-        else next.searchParams.set('lang', chosen);
-        window.location.href = next.toString();
-      });
-    });
+  window.LitteraI18n = {
+    getLanguage: function () {
+      return currentLang;
+    },
+
+    setLanguage: chooseLanguage,
+
+    refresh: function () {
+      render(document);
+    },
+
+    languages: LANGS.slice()
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
     init();
-  });
+  }
+
 })();
