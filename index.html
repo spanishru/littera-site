@@ -30,6 +30,9 @@
 <link href="assets/styles/bevel-type-1.css" rel="stylesheet">
 <link href="assets/styles/popups.css" rel="stylesheet">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* Исправления интерфейса бюро переводов «Литтера» */
 html { scroll-behavior: smooth; }
@@ -174,6 +177,75 @@ html { scroll-behavior: smooth; }
   .requisites-table tr { display: block; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.16); }
   .requisites-table td { border: 0; }
 }
+
+
+/* Дополнительные точечные исправления по обратной связи */
+html, body, button, input, textarea, select,
+.sb-body, .sb-body p, .sb-body a, .sb-body h1, .sb-body h2,
+.sb-body h3, .sb-body h4, .sb-body h5, .sb-body h6,
+.sb-body li, .sb-body label, .sb-body .sb-font-title,
+.sb-body .sb-font-h1, .sb-body .sb-font-h2, .sb-body .sb-font-h3,
+.sb-body .sb-font-h4, .sb-body .sb-font-p1, .sb-body .sb-font-p2,
+.sb-body .sb-font-p3 {
+  font-family: "Nunito", "Trebuchet MS", Arial, sans-serif !important;
+}
+
+/* Главный экран: полностью убрать внешнюю рамку и псевдоэлементы темы */
+#main, #main::before, #main::after,
+#main > *, #main > *::before, #main > *::after,
+#main .sb-container, #main .s-main-type-3__container,
+#main .s-main-type-3__top-content, #main .sb-background,
+#main .sb-background-image, #main .sb-background-overlay {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+#main { overflow: hidden !important; }
+
+/* Декоративные точки и маркеры в блоке преимуществ */
+#advantages li::marker { content: "" !important; font-size: 0 !important; }
+#advantages .s-advantages-type-9__number,
+#advantages [class*="number"],
+#advantages [class*="marker"],
+#advantages .s-advantages-type-9__item::before,
+#advantages .s-advantages-type-9__item::after,
+#advantages .s-advantages-type-9__list::before,
+#advantages .s-advantages-type-9__list::after { display: none !important; content: none !important; }
+#advantages ul, #advantages ol { list-style: none !important; padding-left: 0 !important; }
+
+/* Отдельный блок контактов */
+.littera-contact-details { display: flex; flex-wrap: wrap; gap: 12px 36px; margin-top: 22px; }
+.littera-contact-details p { margin: 0 !important; font-size: 18px; }
+.littera-contact-details a { color: inherit; text-decoration: none; }
+.littera-contact-details a:hover { text-decoration: underline; }
+
+/* Больше воздуха между кнопками мессенджеров */
+.s-call-to-action-type-1 { padding-top: 30px !important; padding-bottom: 30px !important; }
+.s-call-to-action-type-1__buttons {
+  column-gap: 28px !important;
+  row-gap: 24px !important;
+}
+.s-call-to-action-type-1__buttons a,
+.s-call-to-action-type-1__buttons button { min-height: 54px; }
+
+/* Стрелки прокрутки — более толстые и контрастные */
+#scrollToTopBtn, #scrollToBottomBtn {
+  -webkit-text-stroke: 2px currentColor !important;
+  text-shadow: 0.8px 0 currentColor, -0.8px 0 currentColor,
+               0 0.8px currentColor, 0 -0.8px currentColor !important;
+  font-weight: 900 !important;
+}
+.step-scroll-arrow {
+  border-width: 0 6px 6px 0 !important;
+  border-style: solid !important;
+  transform: scale(1.12) !important;
+}
+@media (max-width: 640px) {
+  .littera-contact-details { flex-direction: column; gap: 10px; }
+  .s-call-to-action-type-1 { padding-top: 24px !important; padding-bottom: 24px !important; }
+  .s-call-to-action-type-1__buttons { column-gap: 14px !important; row-gap: 18px !important; }
+}
+
 </style>
 </head>
 
@@ -449,6 +521,10 @@ html { scroll-behavior: smooth; }
   <div class="sb-container">
     <h2 class="sb-font-h2 sb-font-title sb-m-12-bottom" data-i18n="contacts.title">Контакты</h2>
     <p data-i18n="contacts.text">Работаем для вас с 09:00 до 23:00 каждый день, но отвечаем и в нерабочее время. Пишите!</p>
+    <div class="littera-contact-details" aria-label="Контактные данные">
+      <p><strong>Телефон:</strong> <a href="tel:+79246033487">+7 924 603-34-87</a></p>
+      <p><strong>Email:</strong> <a href="mailto:perevod_littera@bk.ru">perevod_littera@bk.ru</a></p>
+    </div>
   </div>
 </section>
 
