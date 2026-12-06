@@ -1,6 +1,6 @@
 /**
  * LitteraI18n — модуль локализации.
- * Работает с атрибутами data-i18n, сохраняет выбор в localStorage.
+ * Исправлена ошибка с бесконечным редиректом на подстраницах.
  */
 (function () {
   'use strict';
@@ -161,21 +161,17 @@
       "irkutsk.howToP2": ". For a preliminary estimate, specify the translation language and document type. Final terms are confirmed after reviewing the document.",
       "irkutsk.callBtn": "Call", "irkutsk.callBtn2": "Second number", "irkutsk.submitBtn": "Send Request",
       "irkutsk.backHome": "Back to main page", "irkutsk.footer": "Littera Translation Bureau · Irkutsk"
-    },
-
-    de: {
-      // ... (аналогично)
     }
   };
 
-  // Заглушки для остальных языков
+  // Заглушки для остальных языков (чтобы не было пустых переводов)
   ['fr','es','it','pt','nl','pl','cs','ro','hu','bg','el','tr','zh','ja','ko','ar','hr','de'].forEach(function(l) {
     if (!TRANSLATIONS[l]) TRANSLATIONS[l] = Object.assign({}, TRANSLATIONS.en);
   });
 
   var currentLang = DEFAULT_LANG;
 
-  function getLangFromUrl() {
+  function getLang() {
     try {
       var params = new URLSearchParams(window.location.search);
       var urlLang = (params.get('lang') || '').toLowerCase();
@@ -188,16 +184,21 @@
     return DEFAULT_LANG;
   }
 
-  function saveLang(lang) {
+  // БЕЗОПАСНОЕ переключение языка (без перезагрузки страницы)
+  function setLang(lang) {
+    if (SUPPORTED_LANGS.indexOf(lang) === -1) return;
+    currentLang = lang;
     try { localStorage.setItem('littera_lang', lang); } catch (e) {}
-    document.documentElement.lang = lang;
+    
+    // Меняем только параметр lang в URL, не трогая путь (pathname)
     try {
-      var params = new URLSearchParams(window.location.search);
-      if (params.get('lang') !== lang) {
-        params.set('lang', lang);
-        window.location.search = params.toString();
-      }
+      var url = new URL(window.location);
+      url.searchParams.set('lang', lang);
+      window.history.replaceState({}, '', url);
     } catch (e) {}
+
+    document.documentElement.lang = lang;
+    applyTranslations();
   }
 
   function t(key) {
@@ -215,7 +216,15 @@
       var key = el.getAttribute('data-i18n');
       var value = t(key);
       if (value) {
-        el.textContent = value;
+        // Защита бренда
+        if (el.querySelector('[data-brand="littera"]')) {
+          var textNode = el.firstChild;
+          if (textNode && textNode.nodeType === 3) {
+            textNode.nodeValue = value + ' ';
+          }
+        } else {
+          el.textContent = value;
+        }
       }
       el.classList.add('notranslate');
       el.setAttribute('translate', 'no');
@@ -240,12 +249,8 @@
 
   function formatFileCount(n) {
     if (!n || n <= 0) return t('file.one');
-    if (n % 10 === 1 && n % 100 !== 11) {
-      return t('file.one').replace('1', String(n));
-    }
-    if (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) {
-      return t('file.few').replace('{n}', String(n));
-    }
+    if (n % 10 === 1 && n % 100 !== 11) return t('file.one').replace('1', String(n));
+    if (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) return t('file.few').replace('{n}', String(n));
     return t('file.many').replace('{n}', String(n));
   }
 
@@ -253,18 +258,13 @@
     t: t,
     refresh: function () { applyTranslations(); },
     getLang: function () { return currentLang; },
-    setLang: function (lang) {
-      if (SUPPORTED_LANGS.indexOf(lang) === -1) return;
-      currentLang = lang;
-      saveLang(lang);
-      applyTranslations();
-    },
+    setLang: setLang,
     supportedLangs: SUPPORTED_LANGS.slice(),
     formatFileCount: formatFileCount
   };
 
   function init() {
-    currentLang = getLangFromUrl();
+    currentLang = getLang();
     document.documentElement.lang = currentLang;
 
     var langLinks = document.querySelectorAll('.littera-lang-dropdown a[data-lang]');
