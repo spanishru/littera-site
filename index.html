@@ -164,11 +164,12 @@ html, body {
 }
 .s-header-type-1__link-wrapper { 
   display: flex !important; 
-  flex-direction: column !important; /* ВОТ ЗДЕСЬ ВЕРТИКАЛЬНЫЙ СПИСОК */
+  flex-direction: column !important; /* ВЕРТИКАЛЬНО */
   gap: 10px !important; 
   list-style: none !important; 
   padding: 0 !important; 
   margin: 0 !important; 
+  align-items: center;
 }
 .s-header-type-1__link-wrapper li {
   list-style: none !important;
@@ -393,6 +394,31 @@ html, body {
   text-decoration: none !important;
   margin: 0 10px !important;
 }
+
+/* --- 11. КНОПКИ ПРОКРУТКИ --- */
+#scrollToTopBtn, #scrollToBottomBtn {
+  display: none;
+  position: fixed;
+  right: 26px;
+  z-index: 9999;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  background: #904B90;
+  color: #fff;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,.3);
+  font-family: Arial, sans-serif;
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 48px;
+  text-align: center;
+}
+#scrollToTopBtn { bottom: 88px; }
+#scrollToBottomBtn { bottom: 26px; }
+#scrollToTopBtn:hover, #scrollToBottomBtn:hover { background: #6d356d; }
 
 [data-brand="littera"], .notranslate { white-space: nowrap; }
 </style>
@@ -790,6 +816,7 @@ html, body {
 
 </div>
 
+<!-- КНОПКИ ПРОКРУТКИ -->
 <button id="scrollToTopBtn" type="button" title="Наверх" aria-label="Наверх">↑</button>
 <button id="scrollToBottomBtn" type="button" title="Вниз" aria-label="Вниз">↓</button>
 
@@ -882,31 +909,59 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 5. Кнопки скролла
-  function scrollToBottom() { window.scrollTo({ top: Math.max(document.body.scrollHeight, document.documentElement.scrollHeight), behavior: 'smooth' }); }
+  // 5. Кнопки скролла (ВОЗВРАЩЕНЫ И РАБОТАЮТ)
+  function scrollToBottom() {
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+  }
   var topBtn = document.getElementById('scrollToTopBtn');
   var bottomBtn = document.getElementById('scrollToBottomBtn');
+
   function updateScrollButtons() {
     var y = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
     var max = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight) - window.innerHeight;
-    if (topBtn) topBtn.style.display = y > 250 ? 'block' : 'none';
-    if (bottomBtn) bottomBtn.style.display = max - y > 250 ? 'block' : 'none';
+    
+    if (topBtn) {
+      if (y > 250) {
+        topBtn.style.display = 'block';
+      } else {
+        topBtn.style.display = 'none';
+      }
+    }
+    
+    if (bottomBtn) {
+      if (max - y > 250) {
+        bottomBtn.style.display = 'block';
+      } else {
+        bottomBtn.style.display = 'none';
+      }
+    }
   }
+
   window.addEventListener('scroll', updateScrollButtons, { passive: true });
   window.addEventListener('resize', updateScrollButtons);
-  updateScrollButtons();
+  
   if (topBtn) topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
   if (bottomBtn) bottomBtn.addEventListener('click', scrollToBottom);
+  
+  // Инициализация при загрузке
+  updateScrollButtons();
 
+  // 6. Обработчик стрелки вниз в Hero
   var downControl = document.querySelector('.step-scroll');
   if (downControl) {
     downControl.addEventListener('click', function () {
       var next = document.getElementById('header');
-      if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      else scrollToBottom();
+      if (next) {
+        next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        scrollToBottom();
+      }
     });
     downControl.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); downControl.click(); }
+      if (e.key === 'Enter' || e.key === ' ') { 
+        e.preventDefault(); 
+        downControl.click(); 
+      }
     });
   }
 });
