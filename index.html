@@ -34,119 +34,97 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* === ИСПРАВЛЕНИЕ МАСШТАБА И СЕТКИ === */
-html { 
-  scroll-behavior: smooth; 
-  overflow-x: hidden; 
-}
-body { 
-  background: #1b1b1b !important; 
-  margin: 0 !important; 
-  padding: 0 !important; 
+/* === ГЛОБАЛЬНЫЕ ИСПРАВЛЕНИЯ МАСШТАБА, СЕТКИ И ЦВЕТОВ === */
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: hidden !important; /* Запрещаем горизонтальную прокрутку */
+  background-color: #f7f8fa !important; /* Светлый фон вместо черного */
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box !important; }
+
+/* Ограничиваем все контейнеры шириной экрана */
+.sb-container, .sb-row, .sb-col_lg-10, .sb-col_md-12, .sb-col_sm-12, .sb-col_xs-12, .sb-col_12 {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
 }
 
-/* Главный экран */
+/* --- 1. HERO (Главный экран) --- */
 #main {
-  margin: 0 !important; 
-  padding: 0 !important; 
-  width: 100% !important; 
-  max-width: 100vw !important;
-  min-height: 100vh !important; 
-  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  min-height: 100vh !important;
   background-image: url('https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/patterns/d527a55b-0150-48f8-a69c-3abd9f033950/d527a55b-0150-48f8-a69c-3abd9f033950-320201.jpg') !important;
-  background-size: cover !important; 
-  background-position: center !important; 
+  background-size: cover !important;
+  background-position: center !important;
   background-repeat: no-repeat !important;
-  border: 0 !important; 
-  box-shadow: none !important; 
   position: relative !important;
-}
-#main, #main .sb-block, #main .sb-container, #main .s-main-type-3__container, 
-#main .sb-row, #main .s-main-type-3__top-content, #main .sb-col_lg-8, 
-#main .sb-m-clear-top, #main .sb-m-clear-bottom {
-  background-color: transparent !important; 
-  border: 0 !important; 
+  border: 0 !important;
   box-shadow: none !important;
 }
 #main .sb-background-image { display: none !important; }
-
 #main .s-main-type-3__top-content {
-  min-height: 100vh; 
-  display: flex !important; 
+  min-height: 100vh;
+  display: flex !important;
   flex-direction: column !important;
-  align-items: center !important; 
-  justify-content: center !important; 
+  align-items: center !important;
+  justify-content: center !important;
   text-align: center !important;
-  margin: 0 auto !important; 
-  width: 100% !important; 
-  padding: 40px 15px !important; 
-  box-sizing: border-box !important;
+  padding: 40px 15px !important;
 }
-#main .s-main-type-3__top-content > div { 
-  margin-left: auto !important; 
-  margin-right: auto !important; 
-  text-align: center !important; 
-  display: flex !important; 
-  flex-direction: column !important; 
-  align-items: center !important; 
-  width: 100% !important; 
+#main .s-main-type-3__top-content > div {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100% !important;
   max-width: 900px !important;
 }
-#main .s-main-type-3__buttons { 
-  display: flex !important; 
-  justify-content: center !important; 
-  align-items: center !important; 
-  flex-wrap: wrap !important; 
-  gap: 16px !important; 
-  margin: 30px auto 0 !important; 
-  width: 100% !important; 
-}
-
-/* Кнопки */
-.s-main-type-3__buttons a {
-  display: inline-flex !important; 
-  align-items: center !important; 
+.s-main-type-3__buttons {
+  display: flex !important;
   justify-content: center !important;
-  padding: 14px 32px !important; 
-  border-radius: 30px !important; 
+  gap: 16px !important;
+  flex-wrap: wrap !important;
+  margin-top: 30px !important;
+  width: 100% !important;
+}
+/* Кнопки в Hero */
+.s-main-type-3__buttons a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 14px 32px !important;
+  border-radius: 30px !important;
   font-weight: 600 !important;
-  text-decoration: none !important; 
-  font-size: 16px !important; 
-  line-height: 1.2 !important;
-  min-width: 180px !important; 
-  box-sizing: border-box !important; 
+  text-decoration: none !important;
+  font-size: 16px !important;
+  min-width: 180px !important;
   background-color: #904B90 !important;
-  color: #ffffff !important; 
+  color: #ffffff !important;
   border: 2px solid #904B90 !important;
-  opacity: 1 !important; 
-  visibility: visible !important;
 }
-.s-main-type-3__buttons a:nth-child(2) { 
-  background-color: transparent !important; 
-  color: #ffffff !important; 
-  border: 2px solid rgba(255,255,255,0.56) !important; 
+.s-main-type-3__buttons a:nth-child(2) {
+  background-color: transparent !important;
+  color: #ffffff !important;
+  border: 2px solid rgba(255,255,255,0.56) !important;
 }
-.s-main-type-3__buttons a:hover { opacity: 0.8 !important; }
-#main b[data-i18n="hero.text"] { 
-  opacity: 1 !important; 
-  color: #fff !important; 
-  text-shadow: 0 2px 4px rgba(0,0,0,0.8) !important; 
-  font-weight: 600 !important; 
-  font-size: clamp(16px, 2vw, 20px); 
-  max-width: 900px;
-  margin: 0 auto;
-  display: block;
+#main b[data-i18n="hero.text"] {
+  color: #fff !important;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8) !important;
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 600 !important;
 }
 
-/* Шапка */
+/* --- 2. ШАПКА (Header) --- */
 .s-header-type-1 { 
-  padding-top: 10px !important; 
-  padding-bottom: 10px !important; 
-  position: relative; 
-  z-index: 100; 
+  padding: 10px 0 !important; 
   background: #fff !important; 
+  z-index: 100; 
+  position: relative;
 }
 .s-header-type-1__wrapper { 
   display: flex !important; 
@@ -154,116 +132,178 @@ body {
   justify-content: space-between !important; 
   flex-wrap: wrap !important; 
   gap: 20px !important; 
-  max-width: 100% !important;
-}
-.sb-logotype-wrapper { 
-  display: flex !important; 
-  align-items: center !important; 
-  justify-content: flex-start !important; 
-  flex: 0 0 auto !important; 
-  min-width: 0; 
-  overflow: visible !important; 
 }
 .sb-logotype-wrapper__image { 
-  display: block !important; 
-  width: auto !important; 
-  height: auto !important; 
   max-width: min(250px, 40vw) !important; 
   max-height: 100px !important; 
-  object-fit: contain !important; 
 }
 .s-header-type-1__menu-wrapper { 
   flex: 1 1 auto !important; 
   display: flex !important; 
   justify-content: center !important; 
-  margin: 0 10px !important; 
 }
 .s-header-type-1__link-wrapper { 
   display: flex !important; 
   flex-wrap: wrap !important; 
   justify-content: center !important; 
-  align-items: center !important; 
   gap: 15px 20px !important; 
   list-style: none !important; 
-  margin: 0 !important; 
   padding: 0 !important; 
-}
-.s-header-type-1__link-wrapper li { 
-  list-style: none !important; 
   margin: 0 !important; 
-  padding: 0 !important; 
 }
 .s-header-type-1__link { 
   text-decoration: none !important; 
   white-space: nowrap !important; 
 }
 
-/* ИСПРАВЛЕНИЕ СЕТКИ ПРЕИМУЩЕСТВ */
+/* --- 3. УСЛУГИ (Product List) --- */
+.s-product-list-type-1__item-content {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  gap: 20px !important;
+  flex-wrap: wrap !important; /* Чтобы цена не уезжала за край */
+}
+.s-product-list-type-1__info {
+  flex: 1 1 70% !important;
+  max-width: 100% !important;
+  word-wrap: break-word !important;
+}
+.s-product-list-type-1__price {
+  flex: 0 0 auto !important;
+  text-align: right !important;
+}
+
+/* --- 4. ПРЕИМУЩЕСТВА (Сетка) --- */
 .s-advantages-type-9__list {
   display: grid !important;
   grid-template-columns: repeat(3, 1fr) !important;
   gap: 30px !important;
-  margin-top: 30px !important;
   width: 100% !important;
-  box-sizing: border-box !important;
 }
-.s-advantages-type-9__item {
-  width: 100% !important;
-  max-width: 100% !important;
-  margin-bottom: 0 !important;
-  box-sizing: border-box !important;
-  word-wrap: break-word !important; /* Перенос длинных слов */
+.s-advantages-type-9__item { 
+  width: 100% !important; 
+  word-wrap: break-word !important;
 }
 @media (max-width: 768px) {
-  .s-advantages-type-9__list {
-    grid-template-columns: 1fr !important;
-    gap: 20px !important;
-  }
+  .s-advantages-type-9__list { grid-template-columns: 1fr !important; }
 }
 
-/* ОБЩЕЕ ИСПРАВЛЕНИЕ КОНТЕЙНЕРОВ */
-.sb-container, .sb-row, .sb-col_lg-10, .sb-col_md-12, .sb-col_sm-12, .sb-col_xs-12 {
-  max-width: 100% !important;
+/* --- 5. КОНТАКТЫ --- */
+#contacts-extensible {
+  text-align: center !important;
+}
+.littera-contact-details { 
+  display: flex !important; 
+  justify-content: center !important; 
+  flex-wrap: wrap !important; 
+  gap: 15px 30px !important; 
+  margin-top: 20px !important;
+}
+.littera-contact-details p { margin: 0 !important; }
+
+/* --- 6. КНОПКИ МЕССЕНДЖЕРОВ (Сетка) --- */
+.s-call-to-action-type-1 {
+  background-color: #f8f9fa !important; /* Мягкий светлый фон вместо черного */
+  padding: 20px 0 !important;
+}
+.s-call-to-action-type-1__buttons {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 20px !important; /* Отступы между кнопками */
+  max-width: 800px !important;
+  margin: 0 auto !important;
+}
+.s-call-to-action-type-1__buttons a,
+.s-call-to-action-type-1__buttons button {
+  width: 100% !important;
+  min-height: 54px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  margin: 0 !important;
   box-sizing: border-box !important;
 }
-.sb-row { margin-left: 0 !important; margin-right: 0 !important; }
-.sb-container { padding-left: 15px !important; padding-right: 15px !important; }
+@media (max-width: 640px) {
+  .s-call-to-action-type-1__buttons { grid-template-columns: 1fr !important; }
+}
 
-/* Форма */
+/* --- 7. ФОРМА (Центрирование и размеры) --- */
 .s-form-type-2__main {
-  max-width: 900px !important;
-  margin: 0 auto !important;
+  max-width: 600px !important; /* Форма не растягивается на весь экран */
+  margin: 40px auto !important;
   width: 100% !important;
   box-sizing: border-box !important;
-}
-.s-form-type-2__form-content {
+  background: #fff !important;
+  border-radius: 20px !important;
   padding: 20px !important;
-  box-sizing: border-box !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05) !important;
 }
-.input-group input, .input-group textarea { 
-  width: 100%; 
-  box-sizing: border-box;
-}
-
-/* Остальные блоки */
-#advantages ul, #advantages ol { list-style: none !important; padding-left: 0 !important; }
-#advantages li::marker { content: "" !important; }
-
-[data-brand="littera"], .brand-littera, .notranslate { 
-  white-space: nowrap; 
-  translate: none !important; 
+.s-form-type-2__form-content { padding: 0 !important; }
+.s-form-type-2__submit {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  margin-top: 20px !important;
 }
 
-@media (max-width: 992px) {
-  .s-header-type-1__wrapper { flex-direction: column !important; }
-  .s-header-type-1__menu-wrapper { order: 3; width: 100%; margin: 10px 0 0 0 !important; }
-  .sb-logotype-wrapper { margin-bottom: 10px; }
+/* --- 8. ЮKASSA (Исправление черного фона и текста) --- */
+#script-2, #script-2 .sb-container, .yoomoney-payment-form {
+  background-color: #f7f8fa !important; /* Убираем черный фон */
+  color: #333 !important;
 }
+.yoomoney-payment-form {
+  max-width: 600px !important;
+  margin: 0 auto !important;
+  padding: 20px !important;
+  background: #fff !important;
+  border-radius: 20px !important;
+}
+.ym-customer-info .ym-input {
+  background-color: #fff !important;
+  color: #333 !important;
+  border: 1px solid #ccc !important;
+  padding: 10px !important;
+  border-radius: 8px !important;
+}
+.ym-sum-input {
+  background-color: #fff !important;
+  color: #333 !important;
+  border: 1px solid #ccc !important;
+}
+.ym-btn-pay {
+  background-color: #20BF6B !important;
+  color: #fff !important;
+  border: none !important;
+  padding: 10px 20px !important;
+  border-radius: 8px !important;
+  font-weight: bold !important;
+}
+
+/* --- 9. ФУТЕР (Текст не виден, слишком контрастно) --- */
+.s-footer-customer-type-3 {
+  background-color: #f7f8fa !important;
+  color: #555 !important; /* Темно-серый текст вместо черного */
+  padding: 30px 0 !important;
+  text-align: center !important;
+}
+.s-footer-customer-type-3 a {
+  color: #904B90 !important; /* Фиолетовые ссылки для контраста */
+  text-decoration: none !important;
+  margin: 0 10px !important;
+}
+.s-footer-customer-type-3 a:hover { text-decoration: underline !important; }
+
+/* --- 10. ЗАПРЕТ ПЕРЕНОСА БРЕНДА --- */
+[data-brand="littera"], .notranslate { white-space: nowrap; }
 </style>
 </head>
 <body class="sb-body inter-bold__title inter sb-content-size_m sb-buttons-border_round">
+
 <div class="site-wrapper" tabindex="0">
 
+<!-- HERO -->
 <section class="s-main-type-3 sb-block sb-block_fullscreen s-main-type-3_with-scroll-icon sb-text-white sb-align-center" data-type="main" id="main">
   <div class="sb-container s-main-type-3__container sb-m-clear-top">
     <div class="sb-row s-main-type-3__top-content sb-row_center">
@@ -278,8 +318,8 @@ body {
           </div>
         </div>
         <div class="s-main-type-3__buttons">
-          <a class="s-main-type-3__button sb-button-primary sb-button-scheme-white" href="https://max.ru/u/f9LHodD0cOK2jtJ7Z84fDNEfv90saKnwfuygN4xUXvLGX0BVg1utsqWq-74?clckid=c0783a1a" style="background-color: #904B90;" target="_blank" data-i18n="cta.writeMax">Написать нам в MAX</a>
-          <a class="s-main-type-3__button sb-button-secondary sb-button-type_bordered" href="#form" style="border-color: rgba(255,255,255,0.56);" data-i18n="cta.leaveRequest">Оставить заявку</a>
+          <a class="s-main-type-3__button sb-button-primary sb-button-scheme-white" href="https://max.ru/u/f9LHodD0cOK2jtJ7Z84fDNEfv90saKnwfuygN4xUXvLGX0BVg1utsqWq-74?clckid=c0783a1a" target="_blank" data-i18n="cta.writeMax">Написать нам в MAX</a>
+          <a class="s-main-type-3__button sb-button-secondary sb-button-type_bordered" href="#form" data-i18n="cta.leaveRequest">Оставить заявку</a>
         </div>
       </div>
     </div>
@@ -287,8 +327,8 @@ body {
   <div class="step-scroll" data-step-scroll="" role="button" tabindex="0" aria-label="Scroll down" data-i18n-aria-label="scroll.down"><div class="step-scroll-arrow" aria-hidden="true"></div></div>
 </section>
 
+<!-- HEADER -->
 <section class="s-header-type-1 sb-text-dark" data-type="header" id="header">
-  <div class="sb-background" style="background: #FFFFFF;"></div>
   <div class="sb-container">
     <div class="s-header-type-1__wrapper js-wrapper s-header-type-1__wrapper_right-align-links s-header-type-1__wrapper_square-logo">
       <a class="sb-logotype-wrapper sb-logotype-wrapper_adaptive_size-xl_square" href="/" target="_self">
@@ -340,6 +380,7 @@ body {
   </div>
 </section>
 
+<!-- ABOUT -->
 <section class="s-about-type-2 sb-text-dark sb-padding-top_l sb-padding-bottom_l" data-type="about" id="about">
   <div class="sb-background" style="background: #FFFFFF;"></div>
   <div class="sb-container">
@@ -357,6 +398,7 @@ body {
   </div>
 </section>
 
+<!-- ADVANTAGES -->
 <section class="s-advantages-type-9 sb-text-dark sb-padding-top_l sb-padding-bottom_l" data-type="advantages" id="advantages">
   <div class="sb-background" style="background: #FFFFFF;"></div>
   <div class="sb-container sb-m-clear-bottom">
@@ -382,6 +424,7 @@ body {
   </div>
 </section>
 
+<!-- PRODUCT LIST -->
 <section class="s-product-list-type-1 s-product-list-type-1_bordered sb-text-dark sb-padding-top_l sb-padding-bottom_l" data-subtype="type-1" data-type="product-list" id="product-list">
   <div class="sb-background" style="background: #fff;"></div>
   <div class="sb-container sb-m-clear-bottom">
@@ -420,6 +463,7 @@ body {
   </div>
 </section>
 
+<!-- SERVICE PAGES -->
 <section class="sb-block sb-padding-top_l sb-padding-bottom_l" id="service-pages" style="background:#f7f8fa">
   <div class="sb-container">
     <h2 class="sb-font-h3 sb-font-title" data-i18n="services.detail.title">Подробнее об услугах бюро переводов</h2>
@@ -435,6 +479,7 @@ body {
   </div>
 </section>
 
+<!-- COOKIES -->
 <section class="s-footer-pinned-type-1 s-footer-pinned-type-1_published" data-banner-id="footer-pinned-1146476" data-type="footer-pinned" id="footer-pinned">
   <div class="s-footer-pinned-type-1__wrapper sb-text-white">
     <div class="sb-background" style="background: #111;"></div>
@@ -452,6 +497,7 @@ body {
   </div>
 </section>
 
+<!-- REVIEWS -->
 <section id="smartwidgets-reviews" data-type="script" aria-label="Отзывы клиентов в SmartWidgets">
   <span id="reviews"></span>
   <div class="sb-container sb-container_no-position">
@@ -462,6 +508,7 @@ body {
   </div>
 </section>
 
+<!-- FORM -->
 <section class="s-form-type-2 sb-block sb-block_fullscreen sb-text-white" data-type="form" id="form">
   <div class="sb-background-image sb-background" style="background-image: url(https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/patterns/2e0feee7-0cbb-492f-9624-6140cab9c283/2e0feee7-0cbb-492f-9624-6140cab9c283-320214.jpg);">
     <div class="sb-background-overlay" style="opacity: 0.3"></div>
@@ -470,7 +517,6 @@ body {
     <form accept-charset="UTF-8" name="littera-contact" action="https://bplittera.rf.gd/send.php" enctype="multipart/form-data" class="s-form-type-2__main sb-text-dark" method="POST">
       <input type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-10000px;">
       <input type="hidden" name="lang" value="ru" data-i18n-lang>
-      <div class="sb-background" style="background: #fff;"></div>
       
       <div class="sb-row s-form-type-2__form-content sb-m-clear-top">
         <h3 class="sb-col_12 sb-font-h3 sb-font-title sb-m-14-bottom" data-i18n="form.title">Задайте свой вопрос здесь</h3>
@@ -521,6 +567,7 @@ body {
   </div>
 </section>
 
+<!-- CONTACTS -->
 <section class="s-contacts-extensible-type-2 sb-text-dark sb-padding-top_l sb-padding-bottom_l" data-type="contacts-extensible" id="contacts-extensible">
   <div class="sb-background" style="background: #FFFFFF;"></div>
   <div class="sb-container">
@@ -533,46 +580,47 @@ body {
   </div>
 </section>
 
-<section class="s-call-to-action-type-1 sb-text-dark sb-padding-top_l sb-padding-bottom_l" data-type="call-to-action" id="call-to-action-4">
-  <div class="sb-background" style="background: #ffffff;"></div>
+<!-- CTA 1: WhatsApp / Telegram -->
+<section class="s-call-to-action-type-1 sb-text-dark" data-type="call-to-action" id="call-to-action-4">
   <div class="sb-container sb-m-clear-bottom">
-    <div class="s-call-to-action-type-1__buttons sb-m-clear-bottom">
-      <a class="sb-button-primary sb-button-primary_white s-call-to-action-type-1__button sb-m-20-bottom sb-button-scheme-white" href="https://api.whatsapp.com/send?phone=79246033487" style="background-color: #20BF6B;" target="_blank" data-i18n="cta.writeWhatsapp">Написать нам в WhatsApp</a>
-      <a class="sb-button-secondary sb-button-secondary_white s-call-to-action-type-1__button sb-m-20-bottom sb-button-type_bordered" href="https://t.me/bplittera" style="border-color: rgba(125, 201, 254, 1);" target="_blank" data-i18n="cta.writeTelegram">Написать нам в Telegram</a>
+    <div class="s-call-to-action-type-1__buttons">
+      <a class="sb-button-primary sb-button-primary_white s-call-to-action-type-1__button sb-button-scheme-white" href="https://api.whatsapp.com/send?phone=79246033487" style="background-color: #20BF6B;" target="_blank" data-i18n="cta.writeWhatsapp">Написать нам в WhatsApp</a>
+      <a class="sb-button-secondary sb-button-secondary_white s-call-to-action-type-1__button sb-button-type_bordered" href="https://t.me/bplittera" style="border-color: rgba(125, 201, 254, 1);" target="_blank" data-i18n="cta.writeTelegram">Написать нам в Telegram</a>
     </div>
   </div>
 </section>
 
-<section class="s-call-to-action-type-1 sb-text-dark sb-padding-top_l sb-padding-bottom_l" data-type="call-to-action" id="call-to-action-5">
-  <div class="sb-background" style="background: #ffffff;"></div>
+<!-- CTA 2: Max / Email -->
+<section class="s-call-to-action-type-1 sb-text-dark" data-type="call-to-action" id="call-to-action-5">
   <div class="sb-container sb-m-clear-bottom">
-    <div class="s-call-to-action-type-1__buttons sb-m-clear-bottom">
-      <a class="sb-button-primary sb-button-primary_white s-call-to-action-type-1__button sb-m-20-bottom sb-button-scheme-white" href="https://max.ru/u/f9LHodD0cOK2jtJ7Z84fDNEfv90saKnwfuygN4xUXvLGX0BVg1utsqWq-74?clckid=c0783a1a" style="background-color: rgba(196, 69, 105, 1);" target="_blank" data-i18n="cta.writeMax">Написать нам в Max</a>
-      <a class="sb-button-secondary sb-button-secondary_white s-call-to-action-type-1__button sb-m-20-bottom sb-button-type_bordered" href="mailto:perevod_littera@bk.ru" style="border-color: rgba(48, 57, 82, 1);" data-i18n="cta.writeEmail">Отправить письмо нам на почту</a>
+    <div class="s-call-to-action-type-1__buttons">
+      <a class="sb-button-primary sb-button-primary_white s-call-to-action-type-1__button sb-button-scheme-white" href="https://max.ru/u/f9LHodD0cOK2jtJ7Z84fDNEfv90saKnwfuygN4xUXvLGX0BVg1utsqWq-74?clckid=c0783a1a" style="background-color: rgba(196, 69, 105, 1);" target="_blank" data-i18n="cta.writeMax">Написать нам в Max</a>
+      <a class="sb-button-secondary sb-button-secondary_white s-call-to-action-type-1__button sb-button-type_bordered" href="mailto:perevod_littera@bk.ru" style="border-color: rgba(48, 57, 82, 1);" data-i18n="cta.writeEmail">Отправить письмо нам на почту</a>
     </div>
   </div>
 </section>
 
-<section class="s-call-to-action-type-1 sb-text-dark sb-padding-top_l sb-padding-bottom_l" data-type="call-to-action" id="call-to-action-3">
-  <div class="sb-background" style="background: #ffffff;"></div>
+<!-- CTA 3: Viber / WeChat -->
+<section class="s-call-to-action-type-1 sb-text-dark" data-type="call-to-action" id="call-to-action-3">
   <div class="sb-container sb-m-clear-bottom">
-    <div class="s-call-to-action-type-1__buttons sb-m-clear-bottom">
-      <a class="sb-button-primary sb-button-primary_white s-call-to-action-type-1__button sb-m-20-bottom sb-button-scheme-white" data-button-animation-enabled="buttonLink" href="viber://chat?number=%2B79246033487" style="background-color: rgba(144, 75, 144, 1);" target="_blank" data-i18n="cta.writeViber">Написать нам в Viber</a>
-      <a class="sb-button-secondary sb-button-secondary_white s-call-to-action-type-1__button sb-m-20-bottom sb-button-type_bordered" data-button-animation-enabled="buttonLink" href="weixin://dl/chat?wxid_7f12v4r3698l22" style="border-color: #20BF6B;" target="_blank" data-i18n="cta.writeWechat">Написать нам в WeChat</a>
+    <div class="s-call-to-action-type-1__buttons">
+      <a class="sb-button-primary sb-button-primary_white s-call-to-action-type-1__button sb-button-scheme-white" href="viber://chat?number=%2B79246033487" style="background-color: rgba(144, 75, 144, 1);" target="_blank" data-i18n="cta.writeViber">Написать нам в Viber</a>
+      <a class="sb-button-secondary sb-button-secondary_white s-call-to-action-type-1__button sb-button-type_bordered" href="weixin://dl/chat?wxid_7f12v4r3698l22" style="border-color: #20BF6B;" target="_blank" data-i18n="cta.writeWechat">Написать нам в WeChat</a>
     </div>
   </div>
 </section>
 
-<section class="s-call-to-action-type-1 sb-text-dark sb-padding-top_l sb-padding-bottom_l" data-type="call-to-action" id="call-to-action-6">
-  <div class="sb-background" style="background: #ffffff;"></div>
+<!-- CTA 4: Privacy / Pay -->
+<section class="s-call-to-action-type-1 sb-text-dark" data-type="call-to-action" id="call-to-action-6">
   <div class="sb-container sb-m-clear-bottom">
-    <div class="s-call-to-action-type-1__buttons sb-m-clear-bottom">
-      <button class="sb-button-primary sb-button-primary_white s-call-to-action-type-1__button sb-m-20-bottom sb-button-scheme-white" data-button-animation-enabled="buttonLink" data-popup-id="text" style="background-color: #111111;" type="button" data-i18n="privacy.button">Политика конфиденциальности</button>
-      <a class="sb-button-secondary sb-button-secondary_white s-call-to-action-type-1__button sb-m-20-bottom sb-button-type_bordered" data-button-animation-enabled="buttonLink" href="#script-2" style="border-color: rgba(17,17,17,0.16);" data-i18n="pay.button">Оплатить услуги картой прямо на сайте</a>
+    <div class="s-call-to-action-type-1__buttons">
+      <button class="sb-button-primary sb-button-primary_white s-call-to-action-type-1__button sb-button-scheme-white" data-popup-id="text" style="background-color: #111111;" type="button" data-i18n="privacy.button">Политика конфиденциальности</button>
+      <a class="sb-button-secondary sb-button-secondary_white s-call-to-action-type-1__button sb-button-type_bordered" href="#script-2" style="border-color: rgba(17,17,17,0.16);" data-i18n="pay.button">Оплатить услуги картой прямо на сайте</a>
     </div>
   </div>
 </section>
 
+<!-- COMPANY CARD -->
 <section class="s-company-card-type-2 sb-block sb-text-white sb-padding-top_l sb-padding-bottom_l" data-type="company-card" id="company-card" style="background:#111;">
   <div class="sb-container">
     <button aria-label="Скрыть реквизиты" class="requisites-hide-button" type="button" data-i18n="requisites.hideBtn" style="display: block; margin: 0 0 20px auto; padding: 10px 16px; border: 1px solid rgba(255,255,255,.75); border-radius: 18px; background: rgba(0,0,0,.18); color: #fff; cursor: pointer;">Скрыть реквизиты ×</button>
@@ -593,9 +641,9 @@ body {
   </div>
 </section>
 
+<!-- YOOKASSA -->
 <section data-type="script" id="script-2">
   <div class="sb-container sb-container_no-position">
-    <br>
     <form accept-charset="utf-8" action="https://yookassa.ru/integration/simplepay/payment" class="yoomoney-payment-form" method="post" target="_blank">
       <div class="ym-products ym-display-none">
         <div class="ym-block-title ym-products-title" data-i18n="pay.products">Товары</div>
@@ -631,12 +679,13 @@ body {
   </div>
 </section>
 
-<section class="s-footer-customer-type-3 sb-text-dark sb-padding-top_l" data-type="footer-customer" id="footer-customer">
-  <div class="sb-container" style="text-align:center; padding-bottom:40px;">
+<!-- FOOTER -->
+<section class="s-footer-customer-type-3" data-type="footer-customer" id="footer-customer">
+  <div class="sb-container" style="padding-bottom:40px;">
     <p><span data-i18n="about.lead">Бюро переводов</span> <span class="notranslate" data-brand="littera">Литтера</span></p>
     <p style="margin-top:10px;">
-      <a href="#about" style="margin:0 10px;" data-i18n="nav.about">О компании</a>
-      <a href="#form" style="margin:0 10px;" data-i18n="nav.contacts">Контакты</a>
+      <a href="#about" data-i18n="nav.about">О компании</a>
+      <a href="#form" data-i18n="nav.contacts">Контакты</a>
     </p>
   </div>
 </section>
