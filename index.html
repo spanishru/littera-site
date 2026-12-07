@@ -37,7 +37,7 @@
 /* === ИСПРАВЛЕНИЕ МАСШТАБА И СЕТКИ === */
 html { 
   scroll-behavior: smooth; 
-  overflow-x: hidden; /* Убираем горизонтальную прокрутку */
+  overflow-x: hidden; 
 }
 body { 
   background: #1b1b1b !important; 
@@ -198,6 +198,37 @@ body {
   white-space: nowrap !important; 
 }
 
+/* ИСПРАВЛЕНИЕ СЕТКИ ПРЕИМУЩЕСТВ */
+.s-advantages-type-9__list {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 30px !important;
+  margin-top: 30px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+.s-advantages-type-9__item {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-bottom: 0 !important;
+  box-sizing: border-box !important;
+  word-wrap: break-word !important; /* Перенос длинных слов */
+}
+@media (max-width: 768px) {
+  .s-advantages-type-9__list {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+}
+
+/* ОБЩЕЕ ИСПРАВЛЕНИЕ КОНТЕЙНЕРОВ */
+.sb-container, .sb-row, .sb-col_lg-10, .sb-col_md-12, .sb-col_sm-12, .sb-col_xs-12 {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.sb-row { margin-left: 0 !important; margin-right: 0 !important; }
+.sb-container { padding-left: 15px !important; padding-right: 15px !important; }
+
 /* Форма */
 .s-form-type-2__main {
   max-width: 900px !important;
@@ -215,7 +246,6 @@ body {
 }
 
 /* Остальные блоки */
-.s-advantages-type-9__item { margin-bottom: 0 !important; }
 #advantages ul, #advantages ol { list-style: none !important; padding-left: 0 !important; }
 #advantages li::marker { content: "" !important; }
 
