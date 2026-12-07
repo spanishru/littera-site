@@ -1,7 +1,3 @@
-/**
- * LitteraI18n — модуль локализации.
- * Исправлена ошибка с бесконечным редиректом на подстраницах.
- */
 (function () {
   'use strict';
 
@@ -164,7 +160,6 @@
     }
   };
 
-  // Заглушки для остальных языков (чтобы не было пустых переводов)
   ['fr','es','it','pt','nl','pl','cs','ro','hu','bg','el','tr','zh','ja','ko','ar','hr','de'].forEach(function(l) {
     if (!TRANSLATIONS[l]) TRANSLATIONS[l] = Object.assign({}, TRANSLATIONS.en);
   });
@@ -184,13 +179,11 @@
     return DEFAULT_LANG;
   }
 
-  // БЕЗОПАСНОЕ переключение языка (без перезагрузки страницы)
   function setLang(lang) {
     if (SUPPORTED_LANGS.indexOf(lang) === -1) return;
     currentLang = lang;
     try { localStorage.setItem('littera_lang', lang); } catch (e) {}
     
-    // Меняем только параметр lang в URL, не трогая путь (pathname)
     try {
       var url = new URL(window.location);
       url.searchParams.set('lang', lang);
@@ -216,7 +209,6 @@
       var key = el.getAttribute('data-i18n');
       var value = t(key);
       if (value) {
-        // Защита бренда
         if (el.querySelector('[data-brand="littera"]')) {
           var textNode = el.firstChild;
           if (textNode && textNode.nodeType === 3) {
@@ -278,7 +270,6 @@
 
     applyTranslations();
 
-    // Обработчик для подстраниц
     if (document.querySelector('.littera-subpage-language')) {
       document.querySelectorAll('.littera-subpage-language .littera-lang-dropdown a').forEach(function(link) {
         link.addEventListener('click', function(e) {
