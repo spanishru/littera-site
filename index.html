@@ -45,14 +45,12 @@ html, body {
 }
 * { box-sizing: border-box !important; }
 
-/* Ограничиваем все контейнеры шириной экрана */
-.sb-container, .sb-row, .sb-col_lg-10, .sb-col_md-12, .sb-col_sm-12, .sb-col_xs-12, .sb-col_12 {
+.sb-container {
   max-width: 100% !important;
-  box-sizing: border-box !important;
+  padding-left: 20px !important;
+  padding-right: 20px !important;
   margin-left: auto !important;
   margin-right: auto !important;
-  padding-left: 15px !important;
-  padding-right: 15px !important;
 }
 
 /* --- 1. HERO (Главный экран) --- */
@@ -94,7 +92,6 @@ html, body {
   margin-top: 30px !important;
   width: 100% !important;
 }
-/* Кнопки в Hero */
 .s-main-type-3__buttons a {
   display: inline-flex !important;
   align-items: center !important;
@@ -127,7 +124,7 @@ html, body {
 
 /* --- 2. ШАПКА (Header) И ЛОГОТИП --- */
 .s-header-type-1 { 
-  padding: 15px 0 !important; 
+  padding: 10px 0 !important; 
   background: #fff !important; 
   z-index: 100; 
   position: relative;
@@ -140,12 +137,13 @@ html, body {
   flex-wrap: wrap !important; 
   gap: 15px !important; 
 }
-/* ЛОГОТИП УВЕЛИЧЕН В 1.5 РАЗА */
 .sb-logotype-wrapper { 
   flex: 0 0 auto !important; 
   display: flex !important; 
   align-items: center !important;
+  justify-content: center !important;
   overflow: visible !important;
+  padding: 5px !important;
   margin-right: 20px !important;
 }
 .sb-logotype-wrapper__image { 
@@ -155,8 +153,10 @@ html, body {
   max-width: min(375px, 60vw) !important; 
   max-height: 150px !important; 
   object-fit: contain !important;
+  margin: 0 !important; 
 }
-/* Меню */
+
+/* МЕНЮ: ВЕРТИКАЛЬНЫЙ СПИСОК */
 .s-header-type-1__menu-wrapper { 
   flex: 1 1 auto !important; 
   display: flex !important; 
@@ -164,24 +164,32 @@ html, body {
 }
 .s-header-type-1__link-wrapper { 
   display: flex !important; 
-  flex-wrap: wrap !important; 
-  justify-content: center !important; 
-  gap: 15px 20px !important; 
+  flex-direction: column !important; /* ВОТ ЗДЕСЬ ВЕРТИКАЛЬНЫЙ СПИСОК */
+  gap: 10px !important; 
   list-style: none !important; 
   padding: 0 !important; 
   margin: 0 !important; 
+}
+.s-header-type-1__link-wrapper li {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 .s-header-type-1__link { 
   text-decoration: none !important; 
   white-space: nowrap !important; 
   color: #333 !important;
+  display: block !important;
 }
 
 /* --- 3. ЯЗЫКОВОЕ МЕНЮ --- */
 .littera-lang-wrapper {
   position: relative;
-  display: inline-block;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   z-index: 1000;
+  min-width: 130px !important;
 }
 .littera-lang-btn {
   background: #fff;
@@ -192,8 +200,10 @@ html, body {
   font-size: 15px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   white-space: nowrap;
+  width: 100% !important;
 }
 .littera-lang-dropdown {
   display: none;
@@ -296,15 +306,33 @@ html, body {
   .s-call-to-action-type-1__buttons { grid-template-columns: 1fr !important; }
 }
 
-/* --- 8. ФОРМА (Исправление двойных подписей и кнопки) --- */
+/* --- 8. ФОРМА --- */
+#form {
+  padding: 40px 20px !important;
+  background-image: url('https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/patterns/2e0feee7-0cbb-492f-9624-6140cab9c283/2e0feee7-0cbb-492f-9624-6140cab9c283-320214.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  position: relative !important;
+}
+#form::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4) !important;
+  z-index: 1;
+}
+#form .sb-container {
+  position: relative !important;
+  z-index: 2 !important;
+}
 .s-form-type-2__main {
   max-width: 600px !important;
-  margin: 40px auto !important;
+  margin: 0 auto !important;
   width: 100% !important;
   background: #fff !important;
   border-radius: 20px !important;
   padding: 30px !important;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.05) !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15) !important;
 }
 .s-form-type-2__form-content { padding: 0 !important; }
 .s-form-type-2__field { margin-bottom: 15px !important; }
@@ -314,7 +342,6 @@ html, body {
 .input-group label { position: absolute; top: 16px; left: 12px; font-size: 15px; color: #888; pointer-events: none; transition: .2s ease all; }
 .input-group input:focus ~ label, .input-group input:not(:placeholder-shown) ~ label, .input-group textarea:focus ~ label, .input-group textarea:not(:placeholder-shown) ~ label { top: 4px; font-size: 11px; color: #904B90; font-weight: 600; }
 .input-group input::placeholder, .input-group textarea::placeholder { color: transparent; }
-/* Кнопка Отправить */
 .s-form-type-2__submit {
   display: flex !important;
   flex-direction: column !important;
