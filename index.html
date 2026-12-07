@@ -43,14 +43,10 @@ html, body {
   background-color: #f7f8fa !important;
   scroll-behavior: smooth;
   font-family: 'Nunito', Arial, sans-serif !important;
-  font-size: 18px; /* Увеличен базовый шрифт */
+  font-size: 18px;
   line-height: 1.5;
 }
 * { box-sizing: border-box !important; }
-
-/* Убираем все разделители */
-section { border: none !important; }
-hr { display: none !important; }
 
 .container {
   max-width: 900px;
@@ -88,7 +84,7 @@ hr { display: none !important; }
 #main .hero-text {
   max-width: 800px;
   margin: 0 auto;
-  font-size: 18px; /* Читаемый текст */
+  font-size: 18px;
   font-weight: 500;
   color: #fff;
   text-shadow: 0 1px 3px rgba(0,0,0,0.9);
@@ -138,7 +134,6 @@ hr { display: none !important; }
   margin: 0 auto;
   padding: 0 20px;
 }
-/* Логотип исправлен */
 .sb-logotype-wrapper { 
   flex: 0 0 auto !important; 
   display: flex !important; 
@@ -146,7 +141,7 @@ hr { display: none !important; }
   justify-content: center !important;
   border-radius: 20px !important; 
   box-shadow: 0 4px 10px rgba(0,0,0,0.1) !important;
-  padding: 5px !important; /* Добавили отступ */
+  padding: 5px !important;
 }
 .sb-logotype-wrapper__image { 
   display: block !important;
@@ -242,9 +237,7 @@ hr { display: none !important; }
 }
 
 /* --- 3. ОБЩИЕ БЛОКИ --- */
-.section-padding {
-  padding: 60px 0;
-}
+.section-padding { padding: 60px 0; }
 .bg-white { background-color: #fff; }
 .bg-gray { background-color: #f7f8fa; }
 
@@ -259,7 +252,6 @@ h2 { font-size: 32px; margin-bottom: 20px; }
 h3 { font-size: 26px; margin-bottom: 15px; }
 h4 { font-size: 20px; margin-bottom: 10px; }
 
-/* О компании */
 .about-text {
   font-size: 18px;
   line-height: 1.6;
@@ -269,7 +261,6 @@ h4 { font-size: 20px; margin-bottom: 10px; }
   margin: 0 auto;
 }
 
-/* Преимущества (Сетка) */
 .advantages-grid {
   display: grid !important;
   grid-template-columns: repeat(3, 1fr) !important;
@@ -277,23 +268,11 @@ h4 { font-size: 20px; margin-bottom: 10px; }
   width: 100% !important;
   margin-top: 30px;
 }
-.advantage-item {
-  text-align: center;
-}
-.advantage-item h4 {
-  font-size: 20px;
-  margin-bottom: 10px;
-}
-.advantage-item p {
-  font-size: 16px;
-  color: #555;
-  line-height: 1.4;
-}
-@media (max-width: 768px) {
-  .advantages-grid { grid-template-columns: 1fr !important; }
-}
+.advantage-item { text-align: center; }
+.advantage-item h4 { font-size: 20px; margin-bottom: 10px; }
+.advantage-item p { font-size: 16px; color: #555; line-height: 1.4; }
+@media (max-width: 768px) { .advantages-grid { grid-template-columns: 1fr !important; } }
 
-/* Услуги (Список) */
 .service-item {
   display: flex !important;
   justify-content: space-between !important;
@@ -303,28 +282,11 @@ h4 { font-size: 20px; margin-bottom: 10px; }
   border-bottom: 1px solid #eee !important;
 }
 .service-item:last-child { border-bottom: none !important; }
-.service-info h4 {
-  text-align: left !important;
-  font-size: 18px;
-  margin-bottom: 10px;
-}
-.service-info p {
-  font-size: 16px;
-  color: #666;
-  margin: 0;
-}
-.service-price {
-  font-size: 22px !important;
-  font-weight: 800 !important;
-  white-space: nowrap !important;
-  color: #111;
-}
-@media (max-width: 600px) {
-  .service-item { flex-wrap: wrap !important; }
-  .service-price { text-align: left !important; margin-top: 10px !important; }
-}
+.service-info h4 { text-align: left !important; font-size: 18px; margin-bottom: 10px; }
+.service-info p { font-size: 16px; color: #666; margin: 0; }
+.service-price { font-size: 22px !important; font-weight: 800 !important; white-space: nowrap !important; color: #111; }
+@media (max-width: 600px) { .service-item { flex-wrap: wrap !important; } .service-price { text-align: left !important; margin-top: 10px !important; } }
 
-/* Ссылки на подуслуги */
 .links-grid {
   display: flex !important;
   flex-wrap: wrap !important;
@@ -347,12 +309,9 @@ h4 { font-size: 20px; margin-bottom: 10px; }
   box-shadow: 0 2px 5px rgba(0,0,0,0.05) !important;
   transition: all 0.2s ease !important;
 }
-.links-grid a:hover {
-  transform: translateY(-2px) !important;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1) !important;
-}
+.links-grid a:hover { transform: translateY(-2px) !important; box-shadow: 0 4px 10px rgba(0,0,0,0.1) !important; }
 
-/* Форма */
+/* ФОРМА */
 #form {
   background-image: url('https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/patterns/2e0feee7-0cbb-492f-9624-6140cab9c283/2e0feee7-0cbb-492f-9624-6140cab9c283-320214.jpg') !important;
   background-size: cover !important;
@@ -367,10 +326,7 @@ h4 { font-size: 20px; margin-bottom: 10px; }
   background: rgba(0,0,0,0.5) !important;
   z-index: 1;
 }
-#form .container {
-  position: relative !important;
-  z-index: 2 !important;
-}
+#form .container { position: relative !important; z-index: 2 !important; }
 .form-box {
   max-width: 600px !important;
   margin: 0 auto !important;
@@ -385,26 +341,10 @@ h4 { font-size: 20px; margin-bottom: 10px; }
 .input-group label { position: absolute; top: 16px; left: 12px; font-size: 16px; color: #888; pointer-events: none; transition: .2s ease all; }
 .input-group input:focus ~ label, .input-group input:not(:placeholder-shown) ~ label, .input-group textarea:focus ~ label, .input-group textarea:not(:placeholder-shown) ~ label { top: 4px; font-size: 12px; color: #904B90; font-weight: 600; }
 .input-group input::placeholder, .input-group textarea::placeholder { color: transparent; }
-.form-submit {
-  display: flex !important;
-  justify-content: center !important;
-  margin-top: 20px !important;
-}
-.form-submit button {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: 14px 40px !important;
-  border-radius: 30px !important;
-  background-color: #904B90 !important;
-  color: #fff !important;
-  font-size: 18px !important;
-  font-weight: 600 !important;
-  border: none !important;
-  cursor: pointer !important;
-}
+.form-submit { display: flex !important; justify-content: center !important; margin-top: 20px !important; }
+.form-submit button { display: inline-flex !important; align-items: center !important; justify-content: center !important; padding: 14px 40px !important; border-radius: 30px !important; background-color: #904B90 !important; color: #fff !important; font-size: 18px !important; font-weight: 600 !important; border: none !important; cursor: pointer !important; }
 
-/* Контакты и кнопки */
+/* КОНТАКТЫ И КНОПКИ */
 .contacts-block { text-align: center !important; }
 .contacts-block p { font-size: 18px; margin: 10px 0; }
 .contacts-block a { color: #904B90; text-decoration: none; font-weight: 600; }
@@ -430,26 +370,13 @@ h4 { font-size: 20px; margin-bottom: 10px; }
   border: none !important;
   cursor: pointer !important;
 }
-@media (max-width: 600px) {
-  .messenger-grid { grid-template-columns: 1fr !important; }
-}
+@media (max-width: 600px) { .messenger-grid { grid-template-columns: 1fr !important; } }
 
 /* ЮKassa */
-.yoomoney-payment-form {
-  max-width: 600px !important;
-  margin: 0 auto !important;
-  padding: 20px !important;
-  background: #fff !important;
-  border-radius: 20px !important;
-}
+.yoomoney-payment-form { max-width: 600px !important; margin: 0 auto !important; padding: 20px !important; background: #fff !important; border-radius: 20px !important; }
 
 /* Футер */
-.footer {
-  background-color: #f7f8fa !important;
-  color: #555 !important;
-  padding: 40px 0 !important;
-  text-align: center !important;
-}
+.footer { background-color: #f7f8fa !important; color: #555 !important; padding: 40px 0 !important; text-align: center !important; }
 .footer a { color: #904B90 !important; text-decoration: none !important; margin: 0 10px !important; font-weight: 600; }
 
 /* Кнопки прокрутки (ЖИРНЫЕ) */
@@ -472,8 +399,7 @@ h4 { font-size: 20px; margin-bottom: 10px; }
   font-weight: 900; /* Жирный */
   line-height: 56px;
   text-align: center;
-  /* Дополнительная толщина */
-  -webkit-text-stroke: 2px white !important;
+  -webkit-text-stroke: 2px white !important; /* Еще толще */
   text-shadow: 0 0 2px rgba(0,0,0,0.3) !important;
 }
 #scrollToTopBtn { bottom: 96px; }
@@ -557,7 +483,7 @@ h4 { font-size: 20px; margin-bottom: 10px; }
 <section class="section-padding bg-white" id="about">
   <div class="container">
     <h2 data-i18n="about.title">О компании</h2>
-    <h4><span data-i18n="about.lead">Бюро переводов</span> <span class="notranslate" data-brand="littera">Литтера</span> <span data-i18n="about.leadEnd">работает на рынке языковых услуг более 23 лет</span></h4>
+    <h4><span data-i18n="about.lead">Бюро переводов</span> <span class="notranslate" data-brand="littera">Littera</span> <span data-i18n="about.leadEnd">работает на рынке языковых услуг более 23 лет</span></h4>
     <p class="about-text" data-i18n="about.text">Напишите нам и мы подробно проконсультируем вас не только по переводу, но и по требованиям заверения и легализации ваших документов</p>
   </div>
 </section>
@@ -628,16 +554,15 @@ h4 { font-size: 20px; margin-bottom: 10px; }
 </section>
 
 <!-- COOKIES -->
-<section class="s-footer-pinned-type-1 s-footer-pinned-type-1_published" data-banner-id="footer-pinned-1146476" data-type="footer-pinned" id="footer-pinned" style="background:#111; color:#fff; padding: 20px;">
-  <div class="sb-container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; max-width:900px; margin:0 auto;">
+<section class="s-footer-pinned-type-1" id="footer-pinned" style="background:#111; color:#fff; padding: 20px;">
+  <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;">
     <div data-i18n="cookies.text" style="font-size:14px;">Мы используем cookies для улучшения работы сайта. Подробнее — в Политике. Продолжая пользоваться сайтом, вы даёте согласие на использование файлов cookies.</div>
     <a href="#call-to-action-6" class="sb-button" style="background:#fff; color:#111; padding:10px 20px; border-radius:20px; text-decoration:none; font-weight:600;" data-i18n="cookies.more">Подробнее</a>
   </div>
 </section>
 
 <!-- REVIEWS -->
-<section id="smartwidgets-reviews" data-type="script" aria-label="Отзывы клиентов в SmartWidgets" style="padding: 40px 0;">
-  <span id="reviews"></span>
+<section id="smartwidgets-reviews" style="padding: 40px 0;">
   <div class="container">
     <script src="https://res.smartwidgets.ru/app.js" async></script>
     <div class="sw-app" data-app="e4c924fb42697e2d0bd2d4d8a0d93964" data-sw-type="review_all"></div>
@@ -743,7 +668,7 @@ h4 { font-size: 20px; margin-bottom: 10px; }
     <div id="requisites-content">
       <h2 data-i18n="requisites.title" style="color:#fff;">Реквизиты</h2>
       <table style="width:100%; max-width:800px; margin:0 auto; color:#fff; border-collapse: collapse;">
-        <tr style="border-bottom: 1px solid #333;"><td style="padding:10px; font-weight:bold;" data-i18n="requisites.organization">Организация</td><td><span data-i18n="about.lead">Бюро переводов</span> <span class="notranslate" data-brand="littera">Литтера</span></td></tr>
+        <tr style="border-bottom: 1px solid #333;"><td style="padding:10px; font-weight:bold;" data-i18n="requisites.organization">Организация</td><td><span data-i18n="about.lead">Бюро переводов</span> <span class="notranslate" data-brand="littera">Littera</span></td></tr>
         <tr style="border-bottom: 1px solid #333;"><td style="padding:10px; font-weight:bold;" data-i18n="requisites.inn">ИНН</td><td>381108453254</td></tr>
         <tr style="border-bottom: 1px solid #333;"><td style="padding:10px; font-weight:bold;" data-i18n="requisites.ogrn">ОГРН/ОГРНИП</td><td>320385000014820</td></tr>
         <tr style="border-bottom: 1px solid #333;"><td style="padding:10px; font-weight:bold;" data-i18n="requisites.account">Счёт</td><td>40802810018350060234</td></tr>
@@ -759,7 +684,6 @@ h4 { font-size: 20px; margin-bottom: 10px; }
 <section class="section-padding bg-gray" id="script-2">
   <div class="container">
     <form action="https://yookassa.ru/integration/simplepay/payment" class="yoomoney-payment-form" method="post" target="_blank">
-      <!-- Упрощенная форма для видимости -->
       <div class="ym-customer-info">
         <h4 data-i18n="pay.buyer">О покупателе</h4>
         <input class="ym-input" name="cps_email" placeholder="Email" type="text" value="">
@@ -777,7 +701,7 @@ h4 { font-size: 20px; margin-bottom: 10px; }
 <!-- FOOTER -->
 <section class="footer" id="footer-customer">
   <div class="container">
-    <p><span data-i18n="about.lead">Бюро переводов</span> <span class="notranslate" data-brand="littera">Литтера</span></p>
+    <p><span data-i18n="about.lead">Бюро переводов</span> <span class="notranslate" data-brand="littera">Littera</span></p>
     <p style="margin-top:10px;">
       <a href="#about" data-i18n="nav.about">О компании</a>
       <a href="#form" data-i18n="nav.contacts">Контакты</a>
@@ -795,8 +719,8 @@ h4 { font-size: 20px; margin-bottom: 10px; }
       <div class="sb-background" style="background: #fff;"></div>
       <div class="s-text-type-5__container">
         <div class="s-text-type-5__content sb-m-clear-bottom">
-          <h4 class="sb-font-h4 sb-font-title sb-m-18-bottom"><span data-i18n="privacy.title">Политика конфиденциальности Бюро переводов</span> <span class="notranslate" data-brand="littera">Литтера</span></h4>
-          <div class="sb-font-p3"><span data-i18n="privacy.text">Я даю согласие Бюро переводов</span> <span class="notranslate" data-brand="littera">Литтера</span> <span data-i18n="privacy.textEnd">(далее — Компания) на обработку всех моих персональных данных...</span></div>
+          <h4 class="sb-font-h4 sb-font-title sb-m-18-bottom"><span data-i18n="privacy.title">Политика конфиденциальности Бюро переводов</span> <span class="notranslate" data-brand="littera">Littera</span></h4>
+          <div class="sb-font-p3"><span data-i18n="privacy.text">Я даю согласие Бюро переводов</span> <span class="notranslate" data-brand="littera">Littera</span> <span data-i18n="privacy.textEnd">(далее — Компания) на обработку всех моих персональных данных...</span></div>
         </div>
       </div>
     </div>
@@ -822,7 +746,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 2. Бренд
+  // 2. Бренд (обновляется скриптом i18n)
   function updateBrand() {
     var urlParams = new URLSearchParams(window.location.search);
     var lang = urlParams.get('lang') || 'ru';
