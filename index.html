@@ -51,6 +51,8 @@ html, body {
   box-sizing: border-box !important;
   margin-left: auto !important;
   margin-right: auto !important;
+  padding-left: 15px !important;
+  padding-right: 15px !important;
 }
 
 /* --- 1. HERO (Главный экран) --- */
@@ -117,7 +119,6 @@ html, body {
   text-shadow: 0 2px 4px rgba(0,0,0,0.8) !important;
   font-size: clamp(16px, 2vw, 20px);
   font-weight: 600 !important;
-  /* ОГРАНИЧЕНИЕ ШИРИНЫ ТЕКСТА, ЧТОБЫ НЕ ВЫЛЕЗАЛ */
   max-width: 900px; 
   margin: 0 auto;
   display: block;
@@ -139,7 +140,7 @@ html, body {
   flex-wrap: wrap !important; 
   gap: 15px !important; 
 }
-/* Убираем обрезку логотипа */
+/* ЛОГОТИП УВЕЛИЧЕН В 1.5 РАЗА */
 .sb-logotype-wrapper { 
   flex: 0 0 auto !important; 
   display: flex !important; 
@@ -151,8 +152,8 @@ html, body {
   display: block !important;
   width: auto !important;
   height: auto !important;
-  max-width: min(250px, 40vw) !important; 
-  max-height: 100px !important; 
+  max-width: min(375px, 60vw) !important; 
+  max-height: 150px !important; 
   object-fit: contain !important;
 }
 /* Меню */
@@ -176,7 +177,7 @@ html, body {
   color: #333 !important;
 }
 
-/* --- 3. ЯЗЫКОВОЕ МЕНЮ (Исправление кнопки) --- */
+/* --- 3. ЯЗЫКОВОЕ МЕНЮ --- */
 .littera-lang-wrapper {
   position: relative;
   display: inline-block;
@@ -208,7 +209,6 @@ html, body {
   overflow-y: auto;
   z-index: 1001;
 }
-/* Показываем меню при клике (класс is-active) */
 .littera-lang-wrapper.is-active .littera-lang-dropdown {
   display: block;
 }
@@ -296,22 +296,42 @@ html, body {
   .s-call-to-action-type-1__buttons { grid-template-columns: 1fr !important; }
 }
 
-/* --- 8. ФОРМА --- */
+/* --- 8. ФОРМА (Исправление двойных подписей и кнопки) --- */
 .s-form-type-2__main {
   max-width: 600px !important;
   margin: 40px auto !important;
   width: 100% !important;
   background: #fff !important;
   border-radius: 20px !important;
-  padding: 20px !important;
+  padding: 30px !important;
   box-shadow: 0 4px 20px rgba(0,0,0,0.05) !important;
 }
 .s-form-type-2__form-content { padding: 0 !important; }
+.s-form-type-2__field { margin-bottom: 15px !important; }
+.input-group { position: relative; margin-bottom: 20px; }
+.input-group input, .input-group textarea { width: 100%; padding: 22px 12px 6px; border: 1px solid #ccc; border-radius: 18px; font-size: 15px; font-family: inherit; background: #fff; outline: none; transition: border-color .2s; }
+.input-group input:focus, .input-group textarea:focus { border-color: #904B90; }
+.input-group label { position: absolute; top: 16px; left: 12px; font-size: 15px; color: #888; pointer-events: none; transition: .2s ease all; }
+.input-group input:focus ~ label, .input-group input:not(:placeholder-shown) ~ label, .input-group textarea:focus ~ label, .input-group textarea:not(:placeholder-shown) ~ label { top: 4px; font-size: 11px; color: #904B90; font-weight: 600; }
+.input-group input::placeholder, .input-group textarea::placeholder { color: transparent; }
+/* Кнопка Отправить */
 .s-form-type-2__submit {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
   margin-top: 20px !important;
+}
+.s-form-type-2__submit button,
+.s-form-type-2__button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  margin-inline: auto !important;
+  padding: 14px 30px !important;
+  min-width: 200px !important;
 }
 
 /* --- 9. ЮKASSA --- */
@@ -333,11 +353,6 @@ html, body {
   padding: 10px !important;
   border-radius: 8px !important;
 }
-.ym-sum-input {
-  background-color: #fff !important;
-  color: #333 !important;
-  border: 1px solid #ccc !important;
-}
 
 /* --- 10. ФУТЕР --- */
 .s-footer-customer-type-3 {
@@ -352,7 +367,6 @@ html, body {
   margin: 0 10px !important;
 }
 
-/* Запрет переноса бренда */
 [data-brand="littera"], .notranslate { white-space: nowrap; }
 </style>
 </head>
@@ -614,8 +628,8 @@ html, body {
           <div style="font-size:12px; color:#666; margin-top:5px;" data-i18n="form.fileLimit">До 5 файлов, не более 10 МБ каждый. Форматы: PDF, DOC, DOCX, JPG, JPEG, PNG.</div>
         </div>
 
-        <div class="sb-col_12 s-form-type-2__submit" style="text-align: center;">
-          <button type="submit" class="sb-button-secondary s-form-type-2__button" style="display:inline-flex; cursor:pointer; padding:14px 30px;" data-i18n="form.submit">Отправить</button>
+        <div class="sb-col_12 s-form-type-2__submit">
+          <button type="submit" class="sb-button-secondary s-form-type-2__button" data-i18n="form.submit">Отправить</button>
           <div class="sb-m-17-top sb-font-p3" data-status-success style="display: none; color: #0a7f3f; font-weight: 600;" data-i18n="form.success">Заявка успешно отправлена!</div>
           <div class="sb-m-17-top sb-font-p3" id="contact-error-message" style="display: none; color: #c62828; font-weight: 600;" data-i18n="form.error">Во время отправки произошла ошибка.</div>
         </div>
