@@ -237,8 +237,11 @@
     }
   };
 
+  // Заполняем остальные языки английским (или базовым), чтобы не было пустых мест
   ['fr','es','it','pt','nl','pl','cs','ro','hu','bg','el','tr','zh','ja','ko','ar','hr'].forEach(function(l) {
-    if (!TRANSLATIONS[l]) TRANSLATIONS[l] = Object.assign({}, TRANSLATIONS.en);
+    if (!TRANSLATIONS[l]) {
+      TRANSLATIONS[l] = Object.assign({}, TRANSLATIONS.en);
+    }
   });
 
   var currentLang = DEFAULT_LANG;
