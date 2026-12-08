@@ -271,6 +271,12 @@
     } catch (e) {}
 
     document.documentElement.lang = lang;
+    var langField = document.querySelector('input[name="lang"]');
+    if (langField) langField.value = lang;
+    document.querySelectorAll('.littera-lang-dropdown a[data-lang]').forEach(function(link) {
+      if (link.getAttribute('data-lang') === lang) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
     applyTranslations();
   }
 
@@ -338,6 +344,8 @@
   function init() {
     currentLang = getLang();
     document.documentElement.lang = currentLang;
+    var langField = document.querySelector('input[name="lang"]');
+    if (langField) langField.value = currentLang;
 
     var langLinks = document.querySelectorAll('.littera-lang-dropdown a[data-lang]');
     for (var i = 0; i < langLinks.length; i++) {
@@ -349,6 +357,16 @@
     }
 
     applyTranslations();
+
+    // Restore the server result after the regular HTML form POST/redirect.
+    var contactStatus = '';
+    try { contactStatus = new URLSearchParams(window.location.search).get('contact') || ''; } catch (e) {}
+    if (contactStatus === 'success' || contactStatus === 'error') {
+      var successNode = document.querySelector('[data-status-success]');
+      var errorNode = document.getElementById('contact-error-message');
+      if (successNode) successNode.style.display = contactStatus === 'success' ? 'block' : 'none';
+      if (errorNode) errorNode.style.display = contactStatus === 'error' ? 'block' : 'none';
+    }
 
     if (document.querySelector('.littera-subpage-language')) {
       document.querySelectorAll('.littera-subpage-language .littera-lang-dropdown a').forEach(function(link) {
