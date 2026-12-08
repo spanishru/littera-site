@@ -1,6 +1,10 @@
 /* assets/js/littera-i18n.js — Littera i18n engine (final, 25 languages)
  * Гибридный перевод: сначала по data-i18n-ключу, затем по исходному русскому тексту.
  * Без внешних API. Все переводы — локальные.
+ *
+ * Подключение в HTML (строго в этом порядке):
+ *   <script src="assets/js/littera-i18n-extra.js"></script>
+ *   <script src="assets/js/littera-i18n.js"></script>
  */
 (function () {
   'use strict';
@@ -273,7 +277,6 @@
       'Наверх': 'Nach oben'
     },
 
-    // ---- sk ----
     sk: {
       'Бюро переводов Литтера': 'Prekladateľská agentúra Littera',
       'Переводы с/на любые языки мира': 'Preklady do a zo všetkých jazykov sveta',
@@ -336,7 +339,6 @@
       'Наверх': 'Nahor'
     },
 
-    // ---- cs ----
     cs: {
       'Бюро переводов Литтера': 'Překladatelská agentura Littera',
       'Переводы с/на любые языки мира': 'Překlady do a ze všech jazyků světa',
@@ -399,7 +401,6 @@
       'Наверх': 'Nahoru'
     },
 
-    // ---- pl ----
     pl: {
       'Бюро переводов Литтера': 'Biuro Tłumaczeń Littera',
       'Переводы с/на любые языки мира': 'Tłumaczenia na wszystkie języki świata i z nich',
@@ -462,7 +463,6 @@
       'Наверх': 'Do góry'
     },
 
-    // ---- fr ----
     fr: {
       'Бюро переводов Литтера': 'Bureau de traduction Littera',
       'Переводы с/на любые языки мира': 'Traductions depuis et vers toutes les langues du monde',
@@ -525,7 +525,6 @@
       'Наверх': 'Haut de page'
     },
 
-    // ---- es ----
     es: {
       'Бюро переводов Литтера': 'Agencia de traducción Littera',
       'Переводы с/на любые языки мира': 'Traducciones desde y hacia cualquier idioma',
@@ -588,7 +587,6 @@
       'Наверх': 'Arriba'
     },
 
-    // ---- it ----
     it: {
       'Бюро переводов Литтера': 'Agenzia di traduzioni Littera',
       'Переводы с/на любые языки мира': 'Traduzioni da e verso tutte le lingue del mondo',
@@ -651,7 +649,6 @@
       'Наверх': 'Su'
     },
 
-    // ---- pt ----
     pt: {
       'Бюро переводов Литтера': 'Agência de Tradução Littera',
       'Переводы с/на любые языки мира': 'Traduções de e para qualquer idioma',
@@ -714,7 +711,6 @@
       'Наверх': 'Topo'
     },
 
-    // ---- nl ----
     nl: {
       'Бюро переводов Литтера': 'Vertaalbureau Littera',
       'Переводы с/на любые языки мира': 'Vertalingen van en naar alle talen van de wereld',
@@ -777,7 +773,6 @@
       'Наверх': 'Naar boven'
     },
 
-    // ---- ro ----
     ro: {
       'Бюро переводов Литтера': 'Biroul de traduceri Littera',
       'Переводы с/на любые языки мира': 'Traduceri din și în orice limbă a lumii',
@@ -840,7 +835,6 @@
       'Наверх': 'Sus'
     },
 
-    // ---- hu ----
     hu: {
       'Бюро переводов Литтера': 'Littera Fordítóiroda',
       'Переводы с/на любые языки мира': 'Fordítások a világ bármely nyelvéről és nyelvére',
@@ -903,7 +897,6 @@
       'Наверх': 'Fel'
     },
 
-    // ---- el ----
     el: {
       'Бюро переводов Литтера': 'Μεταφραστικό Γραφείο Littera',
       'Переводы с/на любые языки мира': 'Μεταφράσεις από και προς οποιαδήποτε γλώσσα του κόσμου',
@@ -966,7 +959,6 @@
       'Наверх': 'Πάνω'
     },
 
-    // ---- sv ----
     sv: {
       'Бюро переводов Литтера': 'Littera Översättningsbyrå',
       'Переводы с/на любые языки мира': 'Översättningar från och till alla världens språk',
@@ -1029,7 +1021,6 @@
       'Наверх': 'Upp'
     },
 
-    // ---- da ----
     da: {
       'Бюро переводов Литтера': 'Littera Oversættelsesbureau',
       'Переводы с/на любые языки мира': 'Oversættelser fra og til alle verdens sprog',
@@ -1092,7 +1083,6 @@
       'Наверх': 'Op'
     },
 
-    // ---- no ----
     no: {
       'Бюро переводов Литтера': 'Littera Oversettelsesbyrå',
       'Переводы с/на любые языки мира': 'Oversettelser fra og til alle verdens språk',
@@ -1155,7 +1145,6 @@
       'Наверх': 'Opp'
     },
 
-    // ---- fi ----
     fi: {
       'Бюро переводов Литтера': 'Littera Käännöstoimisto',
       'Переводы с/на любые языки мира': 'Käännöksiä maailman kaikille kielille ja niistä',
@@ -1218,7 +1207,6 @@
       'Наверх': 'Ylös'
     },
 
-    // ---- hr ----
     hr: {
       'Бюро переводов Литтера': 'Prevoditeljski biro Littera',
       'Переводы с/на любые языки мира': 'Prijevodi s i na sve jezike svijeta',
@@ -1245,18 +1233,18 @@
       'Перевод разворота паспорта с фото на основные европейские языки': 'Prijevod stranice putovnice s fotografijom na glavne europske jezike',
       'Одна отчетная страница перевода (1800 знаков с пробелами) на основные европейские языки': 'Jedna standardna stranica prijevoda (1.800 znakova s razmacima) na glavne europske jezike',
       'Перевод стандартных документов (свидетельство о рождении, заключении брака, разводе, смерти, перемене имени) на основные европейские языки': 'Prijevod standardnih dokumenata (rodni list, vjenčani list, rješenje o razvodu, smrtovnica, rješenje o promjeni imena) na glavne europske jezike',
-      'Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.': 'Javnobilježnička ovjera prijevoda: 1.000 RUB u Irkutsku i 1.300 RUB u Moskvi. Potvrda i pečat prevoditeljskog biroa na ciljnom jeziku su besplatni.',
+      'Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей. Удостоверительная надпись и печать бюро перевода на языке перевода бесплатно.': 'Javnobilježnička ovjera prijevoda: 1000 RUB u Irkutsku i 1300 RUB u Moskvi. Potvrdna klauzula i pečat prevoditeljskog biroa na ciljnom jeziku su besplatni.',
       'Подробнее об услугах бюро переводов': 'Više o uslugama prevoditeljskog biroa',
       'Условия, состав услуги и ориентиры по стоимости — на отдельных страницах.': 'Uvjeti, opseg usluga i okvirne cijene – na zasebnim stranicama.',
       'Перевод документов →': 'Prijevod dokumenata →',
       'Перевод паспорта →': 'Prijevod putovnice →',
-      'Перевод свидетельств →': 'Prijevod svjedodžbi →',
+      'Перевод свидетельств →': 'Prijevod potvrda →',
       'Нотариальное заверение →': 'Javnobilježnička ovjera →',
       'Расшифровка аудио- и видеоматериалов →': 'Transkripcija audio i video materijala →',
       'Реквизиты': 'Bankovni podaci',
-      'Живые отзывы о нас на различных площадках': 'Recenzije klijenata na raznim platformama',
-      'Мы используем cookies для улучшения работы сайта. Подробнее — в Политике.': 'Koristimo kolačiće za poboljšanje rada web stranice. Više informacija potražite u našim pravilima.',
-      'Продолжая пользоваться сайтом, вы даёте согласие на использование файлов cookies.': 'Nastavkom korištenja web stranice pristajete na korištenje kolačića.',
+      'Живые отзывы о нас на различных площадках': 'Recenzije klijenata na različitim platformama',
+      'Мы используем cookies для улучшения работы сайта. Подробнее — в Политике.': 'Koristimo kolačiće za poboljšanje web stranice. Pogledajte našu politiku za detalje.',
+      'Продолжая пользоваться сайтом, вы даёте согласие на использование файлов cookies.': 'Nastavkom korištenja ove web stranice pristajete na upotrebu kolačića.',
       'Подробнее': 'Više informacija',
       'Задайте свой вопрос здесь': 'Postavite svoje pitanje ovdje',
       'Имя': 'Ime',
@@ -1270,155 +1258,112 @@
       'Работаем для вас с': 'Radno vrijeme:',
       'каждый день,': 'svaki dan,',
       'но отвечаем и в нерабочее время. Пишите!': 'Odgovaramo i izvan radnog vremena. Pišite nam!',
-      '(вверху справа на вкладке Контакты, либо внизу страницы, вы можете выбрать нужный мессенджер и написать нам через него прямо с сайта)': '(U kartici Kontakt gore desno ili na dnu stranice možete odabrati messenger i pisati nam izravno sa web stranice.)',
+      '(вверху справа на вкладке Контакты, либо внизу страницы, вы можете выбрать нужный мессенджер и написать нам через него прямо с сайта)': '(U kartici Kontakt u gornjem desnom kutu ili na dnu stranice možete odabrati messenger i pisati nam izravno sa stranice.)',
       'Политика конфиденциальности': 'Politika privatnosti',
       'Оплатить услуги картой прямо на сайте': 'Platite usluge karticom izravno na web stranici',
       'Главная': 'Početna',
       'Каталог': 'Katalog',
       'Товары': 'Artikli',
-      'О покупателе': 'Podaci o klijentu',
+      'О покупателе': 'Podaci o kupcu',
       'Заплатить': 'Plati',
-      'Наверх': 'Gore'
+      'Наверх': 'Na vrh'
     }
+
+    // zh-CN, bg, tr, ja, ko, ar добавляются из littera-i18n-extra.js
   };
 
-  // ---------- Утилиты ----------
-  function getLangFromUrl() {
-    try {
-      var p = new URLSearchParams(window.location.search).get(PARAM);
-      return p && SUPPORTED.indexOf(p) !== -1 ? p : null;
-    } catch (e) { return null; }
-  }
-
-  function getStoredLang() {
-    try {
-      var s = localStorage.getItem(STORAGE_KEY);
-      return s && SUPPORTED.indexOf(s) !== -1 ? s : null;
-    } catch (e) { return null; }
-  }
-
-  function currentLang() {
-    return getLangFromUrl() || getStoredLang() || DEFAULT_LANG;
-  }
-
-  function t(key, lang) {
-    if (!key) return null;
-    var chain = [lang, 'en', 'ru'];
-    for (var i = 0; i < chain.length; i++) {
-      var l = chain[i];
-      if (DICT[l] && DICT[l][key] != null) return DICT[l][key];
-    }
-    return null;
-  }
-
-  function translateNode(root, lang) {
-    if (lang === 'ru') return;
-
-    var keyed = root.querySelectorAll('[data-i18n]');
-    for (var i = 0; i < keyed.length; i++) {
-      var el = keyed[i];
-      var val = t(el.getAttribute('data-i18n'), lang);
-      if (val != null) el.innerHTML = val;
-    }
-
-    var placeholders = root.querySelectorAll('[data-i18n-placeholder]');
-    for (var j = 0; j < placeholders.length; j++) {
-      var pEl = placeholders[j];
-      var pVal = t(pEl.getAttribute('data-i18n-placeholder'), lang);
-      if (pVal != null) pEl.setAttribute('placeholder', pVal);
-    }
-
-    var all = root.querySelectorAll('h1,h2,h3,h4,h5,p,span,a,button,label,div,td,th,li');
-    for (var k = 0; k < all.length; k++) {
-      var node = all[k];
-      if (node.hasAttribute('data-i18n')) continue;
-      if (node.children.length > 0 && !node.hasAttribute('data-goods-field')) continue;
-      var text = (node.textContent || '').trim();
-      if (!text) continue;
-      var tr = t(text, lang);
-      if (tr != null && tr !== text) node.textContent = tr;
-    }
-
-    var titleKey = 'Бюро переводов «Литтера» — переводы документов, апостиль';
-    var titleTr = t(titleKey, lang);
-    if (titleTr) document.title = titleTr;
-
-    var descKey = 'Бюро переводов «Литтера»: письменный и устный перевод документов с иностранных языков, нотариальное заверение, апостиль и легализация документов.';
-    var descTr = t(descKey, lang);
-    var metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc && descTr) metaDesc.setAttribute('content', descTr);
-  }
-
-  function setLang(lang) {
-    if (SUPPORTED.indexOf(lang) === -1) return;
-    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
-    try {
-      var url = new URL(window.location);
-      if (lang === DEFAULT_LANG) url.searchParams.delete(PARAM);
-      else url.searchParams.set(PARAM, lang);
-      window.history.replaceState({}, '', url);
-    } catch (e) {}
-    document.documentElement.lang = lang === 'zh-CN' ? 'zh-CN' : lang;
-    var hidden = document.querySelector('input[name="site_lang"], input[name="lang"]');
-    if (hidden) hidden.value = lang;
-    translateNode(document.body, lang);
-    var opts = document.querySelectorAll('#littera-free-language option');
-    for (var i = 0; i < opts.length; i++) opts[i].selected = opts[i].value === lang;
-    if (lang === 'ru') {
-      var url2 = new URL(window.location);
-      url2.searchParams.delete(PARAM);
-      window.location.href = url2.toString();
-    }
-  }
-
-  function init() {
-    var lang = currentLang();
-    document.documentElement.lang = lang === 'zh-CN' ? 'zh-CN' : lang;
-    var hidden = document.querySelector('input[name="site_lang"], input[name="lang"]');
-    if (hidden) hidden.value = lang;
-    translateNode(document.body, lang);
-
-    var sel = document.getElementById('littera-free-language');
-    if (sel) {
-      sel.value = lang;
-      sel.addEventListener('change', function () { setLang(this.value); });
-    }
-
-    var openBtn = document.getElementById('littera-language-open');
-    var wrap = document.getElementById('littera-language-switcher');
-    if (openBtn && wrap) {
-      openBtn.addEventListener('click', function () {
-        wrap.classList.toggle('is-open');
-        openBtn.setAttribute('aria-expanded', wrap.classList.contains('is-open') ? 'true' : 'false');
-      });
-    }
-     if (openBtn && wrap) {
-      openBtn.addEventListener('click', function () {
-        wrap.classList.toggle('is-open');
-        openBtn.setAttribute('aria-expanded', wrap.classList.contains('is-open') ? 'true' : 'false');
-      });
-    }
-  }
-
-  // Подключаем дополнительные языки, если загружен littera-i18n-extra.js
+  // ---- Слияние с дополнительным словарём ----
+  // littera-i18n-extra.js должен быть подключён ПЕРЕД этим файлом.
   if (window.LitteraExtraDict) {
     Object.keys(window.LitteraExtraDict).forEach(function (lang) {
-      DICT[lang] = window.LitteraExtraDict[lang];
+      if (!DICT[lang]) DICT[lang] = {};
+      Object.keys(window.LitteraExtraDict[lang]).forEach(function (key) {
+        DICT[lang][key] = window.LitteraExtraDict[lang][key];
+      });
     });
   }
 
-  window.LitteraI18n = {
-    t: function (key) { return t(key, currentLang()); },
-    refresh: function () { translateNode(document.body, currentLang()); },
-    getLang: currentLang,
-    setLang: setLang,
-    supportedLangs: SUPPORTED.slice(),
-    DEFAULT_LANG: DEFAULT_LANG
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
+  // ---- Движок ----
+  function getLang() {
+    var url = new URL(window.location.href);
+    var p = url.searchParams.get(PARAM);
+    if (p && SUPPORTED.indexOf(p) !== -1) return p;
+    try {
+      var s = localStorage.getItem(STORAGE_KEY);
+      if (s && SUPPORTED.indexOf(s) !== -1) return s;
+    } catch (e) {}
+    return DEFAULT_LANG;
   }
+
+  function setLang(lang) {
+    if (SUPPORTED.indexOf(lang) === -1) lang = DEFAULT_LANG;
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+    var url = new URL(window.location.href);
+    url.searchParams.set(PARAM, lang);
+    window.location.href = url.toString();
+  }
+
+  function translate(lang) {
+    var dict = DICT[lang] || {};
+    var fallback = DICT[DEFAULT_LANG] || {};
+
+    // 1) по data-i18n-ключу
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      var val = dict[key] || fallback[key];
+      if (val) el.textContent = val;
+    });
+
+    // 2) по исходному русскому тексту (для элементов без data-i18n)
+    if (lang !== DEFAULT_LANG) {
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      var nodes = [];
+      var n;
+      while ((n = walker.nextNode())) {
+        var t = n.nodeValue.trim();
+        if (t && dict[t]) nodes.push([n, dict[t]]);
+      }
+      nodes.forEach(function (pair) { pair[0].nodeValue = pair[1]; });
+    }
+
+    // обновить <html lang>
+    document.documentElement.lang = lang;
+
+    // обновить селект
+    var sel = document.querySelector('[data-lang-select]');
+    if (sel) sel.value = lang;
+  }
+
+  function initLangSwitcher() {
+    var sel = document.querySelector('[data-lang-select]');
+    if (!sel) return;
+    // заполнить опции, если их нет
+    if (!sel.options.length) {
+      SUPPORTED.forEach(function (code) {
+        var opt = document.createElement('option');
+        opt.value = code;
+        opt.textContent = code;
+        sel.appendChild(opt);
+      });
+    }
+    sel.value = getLang();
+    sel.addEventListener('change', function () {
+      setLang(this.value);
+    });
+  }
+
+  // ---- Инициализация ----
+  document.addEventListener('DOMContentLoaded', function () {
+    initLangSwitcher();
+    translate(getLang());
+  });
+
+  // Экспорт для отладки
+  window.LitteraI18n = {
+    SUPPORTED: SUPPORTED,
+    DICT: DICT,
+    getLang: getLang,
+    setLang: setLang,
+    translate: translate
+  };
 })();
