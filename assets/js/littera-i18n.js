@@ -2,7 +2,7 @@
   'use strict';
 
   var DEFAULT_LANG = 'ru';
-  var SUPPORTED_LANGS = ['ru','en','de','fr','es','it','pt','nl','pl','cs','ro','hu','bg','el','tr','zh','ja','ko','ar','hr'];
+  var SUPPORTED_LANGS = ['ru','en','de','sk','cs','pl','fr','es','it','zh','pt','nl','ro','hu','bg','el','tr','ja','ko','ar','sv','da','no','fi','hr'];
 
   var TRANSLATIONS = {
     ru: {
@@ -159,6 +159,31 @@
       "irkutsk.backHome": "Back to main page", "irkutsk.footer": "Littera Translation Bureau · Irkutsk"
     }
   };
+  Object.assign(TRANSLATIONS.en, {
+    "cert.title": "Certificate Translation — Littera Translation Bureau",
+    "cert.back": "← Back to home",
+    "cert.h1": "Certificate Translation",
+    "cert.p1": "Littera Translation Bureau translates birth, marriage, divorce, death and name-change certificates. Language, timing, price and formatting requirements are agreed individually.",
+    "cert.howToTitle": "How to order",
+    "cert.howToText": "Send a clear image or scan of the complete certificate, including the reverse side and any stamps. Specify the target language, country and organization where the document will be submitted, and whether notarization or an apostille is required.",
+    "cert.priceTitle": "Cost",
+    "cert.priceText": "The cost depends on the language, text volume, urgency and requirements of the receiving organization. Notarization and other additional services are calculated separately. We will confirm the final price and timing after reviewing the document.",
+    "cert.contactTitle": "Clarify requirements and cost",
+    "cert.contactText": "Contact us, attach an image of the certificate and specify the target language, country of submission and desired deadline. Agree on the final price, timing and delivery format before work begins.",
+    "cert.btnMax": "Message us on MAX",
+    "cert.btnEmail": "Email us",
+    "cert.muted": "Before ordering, check the requirements of the institution receiving the translation: format, certification, apostille and document completeness.",
+    "cert.otherServicesTitle": "Other translation services",
+    "cert.linkDocs": "Document translation",
+    "cert.linkPassport": "Passport translation",
+    "cert.linkCertificates": "Certificate translation",
+    "cert.linkNotary": "Notarization of translation",
+    "cert.linkTranscription": "Audio and video transcription",
+    "cert.otherServicesText": "Service terms, scope and indicative prices are provided on separate pages.",
+    "cert.linkRequisites": "Company details",
+    "cert.linkReviews": "Customer reviews"
+  });
+
   ['fr','es','it','pt','nl','pl','cs','ro','hu','bg','el','tr','zh','ja','ko','ar','hr','de'].forEach(function(l) {
     if (!TRANSLATIONS[l]) TRANSLATIONS[l] = Object.assign({}, TRANSLATIONS.en);
   });
@@ -211,6 +236,12 @@
       var sourcePhrase = el.getAttribute('data-i18n-source');
       if (!sourcePhrase) { sourcePhrase = (el.textContent || '').trim(); el.setAttribute('data-i18n-source', sourcePhrase); }
       if (extraDict[sourcePhrase]) value = extraDict[sourcePhrase];
+      else {
+        /* Resolve keyed elements through their Russian source phrase as well; this prevents
+           partial English fallback when a previous-version phrase dictionary is available. */
+        var russianPhrase = (TRANSLATIONS.ru && TRANSLATIONS.ru[key]) || '';
+        if (russianPhrase && extraDict[russianPhrase]) value = extraDict[russianPhrase];
+      }
       if (value) {
         if (el.querySelector('[data-brand="littera"]')) {
           var textNode = el.firstChild;
