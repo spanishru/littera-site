@@ -53,19 +53,6 @@ h2, h3, h4 { margin-bottom: 20px; }
 .s-contacts-extensible-type-2, #messenger-tiles, #call-to-action-6, #company-card,
 #payment, #footer-customer { text-align: center; }
 .s-about-type-2, .s-advantages-type-9, .s-product-list-type-1, #service-pages, .s-contacts-extensible-type-2 { background: #fff; padding: 60px 0; }
-/* Компактный переход от блока «О компании» к преимуществам */
-#about { padding: 34px 0 18px !important; }
-#about h2 { margin-bottom: 12px; }
-#about h4 { margin-bottom: 10px; }
-#about p { margin-bottom: 0; }
-#advantages { padding: 22px 0 42px !important; }
-#advantages h2 { margin-top: 0; margin-bottom: 22px; }
-@media (max-width: 640px) {
-  #about { padding: 26px 0 14px !important; }
-  #advantages { padding: 18px 0 30px !important; }
-  #advantages h2 { margin-bottom: 16px; }
-}
-
 
 .s-advantages-type-9__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; justify-items: center; }
 .s-product-list-type-1__item {
@@ -256,7 +243,7 @@ h2, h3, h4 { margin-bottom: 20px; }
 
 <section id="form" class="s-form-type-2">
   <div class="sb-container">
-    <form name="littera-contact" action="https://bplittera.rf.gd/send.php" enctype="multipart/form-data" method="POST" class="s-form-type-2__main">
+    <form name="littera-contact" action="/send.php" enctype="multipart/form-data" method="POST" class="s-form-type-2__main">
       <input type="hidden" name="lang" value="ru" data-i18n-lang>
       <div class="hp-field" aria-hidden="true"><label>Не заполняйте это поле<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <h3 data-i18n="form.title">Задайте свой вопрос здесь</h3>
@@ -421,42 +408,85 @@ h2, h3, h4 { margin-bottom: 20px; }
     });
   }
 
-  /* Отправка через обычную HTML-форму на InfinityFree.
-     Это намеренно НЕ fetch(): обычная отправка формы не требует CORS.
-     После обработки send.php возвращает посетителя на bplittera.ru. */
-  var form = document.querySelector('form[name="littera-contact"]');
-  if (form) {
-    form.action = 'https://bplittera.rf.gd/send.php';
-    form.addEventListener('submit', function () {
-      var langInput = form.querySelector('[data-i18n-lang]');
-      if (langInput && window.LitteraI18n && window.LitteraI18n.getLang) {
-        langInput.value = window.LitteraI18n.getLang();
-      }
-      var submitBtn = form.querySelector('button[type="submit"]');
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = (window.LitteraI18n && window.LitteraI18n.getLang && window.LitteraI18n.getLang() !== 'ru') ? 'Sending…' : 'Отправка...';
-      }
-    });
+  /* Локализованное объяснение HTTP 405: статический хостинг не принимает POST. */
+  function litteraHttp405Message() {
+    var lang = window.LitteraI18n ? window.LitteraI18n.getLang() : 'ru';
+    var messages = {
+      ru:'Сервер не принимает отправку формы (HTTP 405). На текущем статическом хостинге обработчик PHP не запускается. Для отправки заявок нужен подключённый сервис форм или PHP-хостинг. Пока свяжитесь с нами через мессенджер.',
+      en:'The server does not accept form submissions (HTTP 405). PHP handlers do not run on the current static hosting. A form service or PHP-enabled hosting is required. Please contact us via a messenger for now.',
+      de:'Der Server akzeptiert keine Formularübermittlung (HTTP 405). Auf dem aktuellen statischen Hosting werden PHP-Skripte nicht ausgeführt. Erforderlich ist ein Formulardienst oder PHP-Hosting. Bitte kontaktieren Sie uns vorerst über einen Messenger.',
+      sk:'Server neprijíma odosielanie formulára (HTTP 405). Na aktuálnom statickom hostingu sa PHP nespúšťa. Je potrebná služba formulárov alebo hosting s PHP. Zatiaľ nás kontaktujte cez messenger.',
+      cs:'Server nepřijímá odeslání formuláře (HTTP 405). Na současném statickém hostingu se PHP nespouští. Je nutná služba formulářů nebo hosting s PHP. Zatím nás kontaktujte přes messenger.',
+      pl:'Serwer nie przyjmuje formularza (HTTP 405). Na obecnym hostingu statycznym PHP nie jest uruchamiane. Potrzebna jest usługa formularzy lub hosting z PHP. Na razie prosimy o kontakt przez komunikator.',
+      fr:'Le serveur refuse l’envoi du formulaire (HTTP 405). L’hébergement statique actuel n’exécute pas PHP. Un service de formulaires ou un hébergement PHP est nécessaire. Contactez-nous provisoirement par messagerie.',
+      es:'El servidor no acepta el envío del formulario (HTTP 405). El alojamiento estático actual no ejecuta PHP. Se necesita un servicio de formularios o alojamiento con PHP. Mientras tanto, contáctenos por mensajería.',
+      it:'Il server non accetta l’invio del modulo (HTTP 405). L’hosting statico attuale non esegue PHP. È necessario un servizio per moduli o un hosting con PHP. Nel frattempo, contattaci tramite messaggistica.',
+      zh:'服务器不接受表单提交（HTTP 405）。当前静态主机不运行 PHP。需要接入表单服务或支持 PHP 的主机。请暂时通过即时通讯联系我们。',
+      pt:'O servidor não aceita o envio do formulário (HTTP 405). O alojamento estático atual não executa PHP. É necessário um serviço de formulários ou alojamento com PHP. Contacte-nos entretanto por mensagem.',
+      nl:'De server accepteert geen formulierinzendingen (HTTP 405). De huidige statische hosting voert geen PHP uit. Er is een formulierdienst of PHP-hosting nodig. Neem voorlopig contact met ons op via een messenger.',
+      ro:'Serverul nu acceptă trimiterea formularului (HTTP 405). Găzduirea statică actuală nu execută PHP. Este necesar un serviciu de formulare sau hosting cu PHP. Între timp, contactați-ne prin mesagerie.',
+      hu:'A szerver nem fogadja az űrlap elküldését (HTTP 405). A jelenlegi statikus tárhely nem futtat PHP-t. Űrlapszolgáltatásra vagy PHP-t támogató tárhelyre van szükség. Addig üzenetküldőn keressen minket.',
+      bg:'Сървърът не приема изпращане на формуляра (HTTP 405). Текущият статичен хостинг не изпълнява PHP. Необходима е услуга за формуляри или PHP хостинг. Засега се свържете с нас чрез месинджър.',
+      el:'Ο διακομιστής δεν δέχεται την υποβολή της φόρμας (HTTP 405). Η τρέχουσα στατική φιλοξενία δεν εκτελεί PHP. Απαιτείται υπηρεσία φορμών ή φιλοξενία με PHP. Προς το παρόν επικοινωνήστε μαζί μας μέσω μηνυμάτων.',
+      tr:'Sunucu form gönderimini kabul etmiyor (HTTP 405). Mevcut statik barındırma PHP çalıştırmıyor. Bir form hizmeti veya PHP destekli barındırma gerekiyor. Şimdilik bizimle mesajlaşma uygulaması üzerinden iletişime geçin.',
+      ja:'サーバーがフォーム送信を受け付けません（HTTP 405）。現在の静的ホスティングでは PHP は実行されません。フォームサービスまたは PHP 対応ホスティングが必要です。ひとまずメッセンジャーでご連絡ください。',
+      ko:'서버가 양식 제출을 허용하지 않습니다(HTTP 405). 현재 정적 호스팅에서는 PHP가 실행되지 않습니다. 양식 서비스 또는 PHP 호스팅이 필요합니다. 우선 메신저로 문의해 주세요.',
+      ar:'لا يقبل الخادم إرسال النموذج (HTTP 405). الاستضافة الثابتة الحالية لا تشغّل PHP. يلزم استخدام خدمة نماذج أو استضافة تدعم PHP. يُرجى التواصل معنا مؤقتًا عبر تطبيق المراسلة.',
+      sv:'Servern tar inte emot formulär (HTTP 405). Det nuvarande statiska webbhotellet kör inte PHP. En formulärtjänst eller PHP-hosting krävs. Kontakta oss tills vidare via en meddelandetjänst.',
+      da:'Serveren accepterer ikke formularafsendelse (HTTP 405). Den nuværende statiske hosting kører ikke PHP. Der kræves en formularservice eller PHP-hosting. Kontakt os indtil videre via en messenger.',
+      no:'Serveren godtar ikke skjemainnsending (HTTP 405). Den nåværende statiske hostingen kjører ikke PHP. En skjematjeneste eller PHP-hosting er nødvendig. Kontakt oss via en meldingstjeneste foreløpig.',
+      fi:'Palvelin ei hyväksy lomakkeen lähetystä (HTTP 405). Nykyinen staattinen hosting ei suorita PHP:tä. Tarvitaan lomakepalvelu tai PHP-hosting. Ota toistaiseksi yhteyttä viestisovelluksella.',
+      hr:'Poslužitelj ne prihvaća slanje obrasca (HTTP 405). Trenutačni statički hosting ne pokreće PHP. Potrebna je usluga obrazaca ili PHP hosting. Za sada nam se javite putem aplikacije za poruke.'
+    };
+    return messages[lang] || messages.en;
+  }
 
-    var params = new URLSearchParams(window.location.search);
-    var result = params.get('form');
+  /* Отправка формы: надёжная обработка ошибок */
+  var form = document.querySelector('form[name="littera-contact"]');
+  if (form && !form.dataset.ajaxBound) {
+    form.dataset.ajaxBound = '1';
     var successEl = form.querySelector('[data-status-success]');
     var errorEl = form.querySelector('#contact-error-message');
-    if (result === 'success' && successEl) {
-      successEl.style.display = 'block';
-      if (errorEl) errorEl.style.display = 'none';
-      if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, '', window.location.pathname + window.location.hash);
-      }
-    } else if (result === 'error' && errorEl) {
-      errorEl.textContent = 'Не удалось отправить заявку. Проверьте заполнение полей и попробуйте ещё раз или свяжитесь с нами через мессенджер.';
-      errorEl.style.display = 'block';
+    var submitBtn = form.querySelector('button[type="submit"]');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
       if (successEl) successEl.style.display = 'none';
-      if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, '', window.location.pathname + window.location.hash);
-      }
-    }
+      if (errorEl) errorEl.style.display = 'none';
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = (window.LitteraI18n && window.LitteraI18n.getLang() !== 'ru') ? 'Sending…' : 'Отправка...'; }
+
+      var fd = new FormData(form);
+      var langInput = form.querySelector('[data-i18n-lang]');
+      if (langInput && window.LitteraI18n) langInput.value = window.LitteraI18n.getLang();
+
+      fetch(form.action, {
+        method: 'POST',
+        body: fd,
+        headers: { 'Accept': 'application/json, text/plain, */*' }
+      })
+      .then(function (r) {
+        return r.text().then(function (txt) {
+          if (r.status === 405) throw new Error(litteraHttp405Message());
+          var data;
+          try { data = JSON.parse(txt); } catch (err) { throw new Error('Сервер вернул некорректный ответ (HTTP ' + r.status + ').'); }
+          if (!r.ok) throw new Error((data && data.message) || ('HTTP ' + r.status));
+          return data;
+        });
+      })
+      .then(function (res) {
+        if (!res || res.ok !== true) throw new Error((res && (res.message || res.error)) || 'Server error');
+        if (successEl) successEl.style.display = 'block';
+        form.reset();
+        if (fileDisplay) { fileDisplay.textContent = 'Файл не выбран'; fileDisplay.style.color = '#666'; }
+      })
+      .catch(function (err) {
+        console.error('[littera] form error:', err);
+        if (errorEl) { errorEl.textContent = (err && err.message) ? err.message : 'Во время отправки произошла ошибка. Попробуйте еще раз.'; errorEl.style.display = 'block'; }
+      })
+      .finally(function () {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = (window.LitteraI18n && window.LitteraI18n.t) ? window.LitteraI18n.t('form.submit') : 'Отправить'; }
+      });
+    });
   }
 
   /* Реквизиты */
