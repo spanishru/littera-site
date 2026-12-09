@@ -159,7 +159,6 @@
       "irkutsk.backHome": "Back to main page", "irkutsk.footer": "Littera Translation Bureau · Irkutsk"
     }
   };
-
   ['fr','es','it','pt','nl','pl','cs','ro','hu','bg','el','tr','zh','ja','ko','ar','hr','de'].forEach(function(l) {
     if (!TRANSLATIONS[l]) TRANSLATIONS[l] = Object.assign({}, TRANSLATIONS.en);
   });
@@ -183,13 +182,11 @@
     if (SUPPORTED_LANGS.indexOf(lang) === -1) return;
     currentLang = lang;
     try { localStorage.setItem('littera_lang', lang); } catch (e) {}
-    
     try {
       var url = new URL(window.location);
       url.searchParams.set('lang', lang);
       window.history.replaceState({}, '', url);
     } catch (e) {}
-
     document.documentElement.lang = lang;
     applyTranslations();
   }
@@ -203,7 +200,6 @@
   }
 
   function applyTranslations() {
-    // textContent
     var nodes = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
@@ -223,7 +219,6 @@
       el.setAttribute('translate', 'no');
     }
 
-    // placeholder
     var phNodes = document.querySelectorAll('[data-i18n-placeholder]');
     for (var j = 0; j < phNodes.length; j++) {
       var phEl = phNodes[j];
@@ -232,7 +227,6 @@
       if (phVal) phEl.setAttribute('placeholder', phVal);
     }
 
-    // aria-label
     var ariaNodes = document.querySelectorAll('[data-i18n-aria-label]');
     for (var k = 0; k < ariaNodes.length; k++) {
       var arEl = ariaNodes[k];
@@ -241,7 +235,6 @@
       if (arVal) arEl.setAttribute('aria-label', arVal);
     }
 
-    // ← ADDED: value (для input[type=submit], button)
     var valNodes = document.querySelectorAll('[data-i18n-value]');
     for (var m = 0; m < valNodes.length; m++) {
       var vEl = valNodes[m];
