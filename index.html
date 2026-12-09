@@ -1,7 +1,509 @@
-<script id="littera-local-language-script">
-(function(){
-'use strict';
-var dictionaries = {
-  "en": {"Бюро переводов Литтера":"Littera Translation Bureau","Переводы с/на любые языки мира":"Translations to and from any language","Более 23 лет предлагаем услуги качественных переводов с/на языки всех народов мира с возможностью нотариального заверения":"Over 23 years of providing quality translations to and from languages around the world, with notarization available","Написать нам в MAX":"Message us on MAX","Оставить заявку":"Submit a request","О компании":"About us","Преимущества":"Advantages","Отзывы":"Reviews","Контакты":"Contacts","Бюро переводов Литтера работает на рынке языковых услуг более 23 лет":"Littera Translation Bureau has been operating in the language services market for over 23 years","Напишите нам и мы подробно проконсультируем вас не только по переводу, но и по требованиям заверения и легализации ваших документов":"Contact us for detailed advice on translation, as well as the certification and legalization requirements for your documents","3 причины выбрать нас":"3 reasons to choose us","Оперативно":"Fast service","Переводы в течение нескольких часов":"Translations within a few hours","Ответим даже во сне":"We reply even while you sleep","Вы можете связаться с нами в любое время":"You can contact us at any time","Просто":"Simple","Отправьте нам фото документа на почту или в любой из мессенджеров, этого достаточно для перевода":"Send us a photo of the document by email or messenger; that is enough to prepare a translation","Список услуг":"Services","Перевод разворота паспорта с фото на основные европейские языки":"Translation of the passport photo and personal details page into major European languages","Одна отчетная страница перевода (1800 знаков с пробелами) на основные европейские языки":"One standard translation page (1,800 characters including spaces) into major European languages","Перевод стандартных документов на основные европейские языки":"Translation of standard documents into major European languages","Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей.":"Notarization of the translation: RUB 1,000 in Irkutsk and RUB 1,300 in Moscow.","Подробнее об услугах бюро переводов":"More about the services of the translation bureau","Перевод документов →":"Document translation →","Перевод паспорта →":"Passport translation →","Перевод свидетельств →":"Certificate translation →","Нотариальное заверение →":"Notarization →","Расшифровка аудио и видео →":"Audio and video transcription →","Офис в Москве →":"Moscow Office →","Офис в Иркутске →":"Irkutsk Office →","Задайте свой вопрос здесь":"Ask your question here","Имя":"Name","Телефон":"Phone","Email":"Email","Сообщение":"Message","Выбрать файлы":"Choose files","Файл не выбран":"No file selected","До 5 файлов, не более 10 МБ каждый. Форматы: PDF, DOC, DOCX, JPG, JPEG, PNG.":"Up to 5 files, no more than 10 MB each. Formats: PDF, DOC, DOCX, JPG, JPEG, PNG.","Отправить":"Send","Заявка успешно отправлена!":"The request was submitted successfully!","Во время отправки произошла ошибка.":"An error occurred while submitting.","Работаем для вас с 09:00 до 23:00 каждый день, но отвечаем и в нерабочее время. Пишите!":"Our hours: 09:00–23:00 every day, but we also reply outside business hours. Send us a message!","Телефон:":"Phone:","Политика конфиденциальности":"Privacy Policy","Оплатить услуги картой прямо на сайте":"Pay for services by card directly on the website","Реквизиты":"Requisites","Оплата услуг":"Payment for services","О покупателе":"Customer information","Заплатить":"Pay","Скрыть реквизиты ×":"Hide requisites ×","Показать реквизиты +":"Show requisites +","Офис в Москве":"Moscow Office","Офис в Иркутске":"Irkutsk Office","Услуги":"Services"},
-  "de": {"Бюро переводов Литтера":"Übersetzungsbüro Littera","Переводы с/на любые языки мира":"Übersetzungen in und aus allen Sprachen der Welt","Более 23 лет предлагаем услуги качественных переводов с/на языки всех народов мира с возможностью нотариального заверения":"Seit über 23 Jahren bieten wir hochwertige Übersetzungen aus und in Sprachen aus aller Welt, auf Wunsch mit notarieller Beglaubigung","Написать нам в MAX":"Schreiben Sie uns über MAX","Оставить заявку":"Anfrage senden","О компании":"Über uns","Преимущества":"Vorteile","Отзывы":"Bewertungen","Контакты":"Kontakt","Бюро переводов Литтера работает на рынке языковых услуг более 23 лет":"Das Übersetzungsbüro Littera ist seit über 23 Jahren auf dem Sprachdienstleistungsmarkt tätig","Напишите нам и мы подробно проконсультируем вас не только по переводу, но и по требованиям заверения и легализации ваших документов":"Kontaktieren Sie uns – wir beraten Sie ausführlich zu Übersetzungen sowie zu den Anforderungen an die Beglaubigung und Legalisierung Ihrer Dokumente","3 причины выбрать нас":"3 Gründe, sich für uns zu entscheiden","Оперативно":"Schnell","Переводы в течение нескольких часов":"Übersetzungen innerhalb weniger Stunden","Ответим даже во сне":"Wir antworten sogar im Schlaf","Вы можете связаться с нами в любое время":"Sie können uns jederzeit kontaktieren","Просто":"Einfach","Отправьте нам фото документа на почту или в любой из мессенджеров, этого достаточно для перевода":"Senden Sie uns ein Foto des Dokuments per E-Mail oder Messenger – das genügt für die Übersetzung","Список услуг":"Leistungen","Перевод разворота паспорта с фото на основные европейские языки":"Übersetzung der Passseite mit Foto und persönlichen Angaben in die wichtigsten europäischen Sprachen","Одна отчетная страница перевода (1800 знаков с пробелами) на основные европейские языки":"Eine Normseite Übersetzung (1.800 Zeichen einschließlich Leerzeichen) in die wichtigsten europäischen Sprachen","Перевод стандартных документов на основные европейские языки":"Übersetzung von Standarddokumenten in die wichtigsten europäischen Sprachen","Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей.":"Notarielle Beglaubigung der Übersetzung: 1.000 RUB in Irkutsk und 1.300 RUB in Moskau.","Подробнее об услугах бюро переводов":"Mehr über die Leistungen des Übersetzungsbüros","Перевод документов →":"Dokumentenübersetzung →","Перевод паспорта →":"Passübersetzung →","Перевод свидетельств →":"Urkundenübersetzung →","Нотариальное заверение →":"Notarielle Beglaubigung →","Расшифровка аудио и видео →":"Audio- und Videotranskription →","Офис в Москве →":"Büro Moskau →","Офис в Иркутске →":"Büro Irkutsk →","Задайте свой вопрос здесь":"Stellen Sie hier Ihre Frage","Имя":"Name","Телефон":"Telefon","Email":"E-Mail","Сообщение":"Nachricht","Выбрать файлы":"Dateien auswählen","Файл не выбран":"Keine Datei ausgewählt","До 5 файлов, не более 10 МБ каждый. Форматы: PDF, DOC, DOCX, JPG, JPEG, PNG.":"Bis zu 5 Dateien, jeweils maximal 10 MB. Formate: PDF, DOC, DOCX, JPG, JPEG, PNG.","Отправить":"Senden","Заявка успешно отправлена!":"Die Anfrage wurde erfolgreich gesendet!","Во время отправки произошла ошибка.":"Beim Senden ist ein Fehler aufgetreten.","Работаем для вас с 09:00 до 23:00 каждый день, но отвечаем и в нерабочее время. Пишите!":"Öffnungszeiten: täglich 09:00–23:00, wir antworten auch außerhalb der Geschäftszeiten. Schreiben Sie uns!","Телефон:":"Telefon:","Политика конфиденциальности":"Datenschutzrichtlinie","Оплатить услуги картой прямо на сайте":"Bezahlen Sie Dienstleistungen direkt auf der Website per Karte","Реквизиты":"Bankdaten","Оплата услуг":"Bezahlung der Leistungen","О покупателе":"Kundenangaben","Заплатить":"Bezahlen","Скрыть реквизиты ×":"Bankdaten ausblenden ×","Показать реквизиты +":"Bankdaten anzeigen +","Офис в Москве":"Büro Moskau","Офис в Иркутске":"Büro Irkutsk","Услуги":"Leistungen"},
-  "sk": {"Бюро переводов Литтера":"Prekladateľská agentúra Littera","Переводы с/на любые языки мира":"Preklady do a zo všetkých jazykov sveta","Более 23 лет предлагаем услуги качественных переводов с/на языки всех народов мира с возможностью нотариального заверения":"Už viac ako 23 rokov poskytujeme kvalitné preklady z/do jazykov celého sveta s možnosťou notárskeho overenia","Написать нам в MAX":"Napíšte nám cez MAX","Оставить заявку":"Odoslať žiadosť","О компании":"O nás","Преимущества":"Výhody","Отзывы":"Recenzie","Контакты":"Kontakty","Бюро переводов
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Бюро переводов «Литтера» — переводы документов, апостиль</title>
+<meta name="description" content="Бюро переводов «Литтера»: письменный и устный перевод документов с иностранных языков, нотариальное заверение, апостиль и легализация документов.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+html { scroll-behavior: smooth; }
+body { background: #1b1b1b !important; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; }
+
+/* ---------- Главный экран ---------- */
+#main {
+  margin: 0; padding: 0; width: 100%; min-height: 100vh;
+  background: url('https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/patterns/d527a55b-0150-48f8-a69c-3abd9f033950/d527a55b-0150-48f8-a69c-3abd9f033950-320201.jpg') center/cover no-repeat;
+  display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; position: relative;
+}
+#main .sb-container { width: 100%; max-width: 800px; padding: 40px 15px; }
+#main h1 { font-size: clamp(32px, 5vw, 56px); margin-bottom: 20px; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+#main p { font-size: clamp(16px, 2vw, 20px); text-shadow: 0 1px 5px rgba(0,0,0,0.8); }
+.s-main-type-3__buttons { display: flex; justify-content: center; gap: 16px; margin-top: 30px; flex-wrap: wrap; }
+.s-main-type-3__buttons a { padding: 14px 32px; border-radius: 30px; font-weight: 600; text-decoration: none; font-size: 16px; background: #904B90; color: #fff; border: 2px solid #904B90; }
+.s-main-type-3__buttons a:nth-child(2) { background: transparent; border-color: rgba(255,255,255,0.56); }
+.step-scroll { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); cursor: pointer; }
+.step-scroll-arrow { border: solid #fff; border-width: 0 3px 3px 0; display: inline-block; padding: 5px; transform: rotate(45deg); }
+
+/* ---------- Шапка ---------- */
+.s-header-type-1 { background: #fff; padding: 14px 0; position: relative; z-index: 10; }
+.s-header-type-1__wrapper { display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding: 0 15px; gap: 20px; }
+
+/* Логотип в 2 раза больше, отдельный контейнер, не налезает на фон */
+.sb-logotype-wrapper { display: flex; align-items: center; flex-shrink: 0; max-width: 220px; }
+.sb-logotype-wrapper img { display: block; height: 160px; width: auto; max-width: 100%; object-fit: contain; }
+
+.s-header-type-1__link-wrapper { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; justify-content: center; }
+.s-header-type-1__link { text-decoration: none; color: #333; white-space: nowrap; }
+.littera-lang-wrapper { position: relative; }
+.littera-lang-btn { background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 8px 16px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.littera-lang-dropdown { display: none; position: absolute; top: 100%; right: 0; background: #fff; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.15); z-index: 100; min-width: 160px; max-height: 300px; overflow-y: auto; }
+.littera-lang-wrapper.is-active .littera-lang-dropdown { display: block; }
+.littera-lang-dropdown a { display: block; padding: 10px 16px; color: #333; text-decoration: none; }
+.littera-lang-dropdown a:hover { background: #f0f0f0; }
+
+/* ---------- Общие секции ---------- */
+.sb-container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+h2, h3, h4 { margin-bottom: 20px; }
+
+/* Центрируем всё содержимое секций */
+.s-about-type-2, .s-advantages-type-9, .s-product-list-type-1, #service-pages,
+.s-contacts-extensible-type-2, #messenger-tiles, #call-to-action-6, #company-card,
+#payment, #footer-customer { text-align: center; }
+.s-about-type-2, .s-advantages-type-9, .s-product-list-type-1, #service-pages, .s-contacts-extensible-type-2 { background: #fff; padding: 60px 0; }
+
+.s-advantages-type-9__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; justify-items: center; }
+.s-product-list-type-1__item {
+  border-bottom: 1px solid #eee; padding: 20px 0;
+  display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+}
+.s-product-list-type-1__price { font-weight: bold; white-space: nowrap; }
+#service-pages a { display: block; padding: 18px; background: #f9f9f9; border-radius: 10px; text-decoration: none; color: #333; margin-bottom: 10px; }
+
+/* ---------- Форма ---------- */
+.s-form-type-2 { padding: 60px 0; background: url('https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/patterns/2e0feee7-0cbb-492f-9624-6140cab9c283/2e0feee7-0cbb-492f-9624-6140cab9c283-320214.jpg') center/cover no-repeat; }
+.s-form-type-2__main { background: #fff; max-width: 800px; margin: 0 auto; padding: 40px; border-radius: 18px; }
+.input-group { position: relative; margin-bottom: 20px; }
+.input-group input, .input-group textarea { width: 100%; padding: 24px 12px 8px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; outline: none; box-sizing: border-box; background: transparent; }
+.input-group label { position: absolute; top: 16px; left: 12px; color: #888; transition: 0.2s; pointer-events: none; }
+.input-group input:focus ~ label, .input-group input:not(:placeholder-shown) ~ label, .input-group textarea:focus ~ label, .input-group textarea:not(:placeholder-shown) ~ label { top: 4px; font-size: 11px; color: #904B90; font-weight: 600; }
+.input-group input::placeholder, .input-group textarea::placeholder { color: transparent !important; }
+.file-input-wrapper { position: relative; margin-bottom: 10px; }
+.file-input-btn { display: block; padding: 12px; background: #f4f4f4; border: 1px dashed #ccc; border-radius: 8px; text-align: center; cursor: pointer; }
+.file-input-wrapper input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+
+/* ---------- Кнопки вверх/вниз (жирные, скруглённые «таблетки», как «Оставить заявку») ---------- */
+#scrollToTopBtn, #scrollToBottomBtn {
+  display: none; position: fixed; right: 26px;
+  width: auto; min-width: 72px; height: 48px; padding: 0 18px;
+  background: #904B90; color: #fff; border: none; border-radius: 24px;
+  cursor: pointer; font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 800;
+  letter-spacing: 1px; z-index: 999; box-shadow: 0 4px 10px rgba(0,0,0,.3);
+  display: flex; align-items: center; justify-content: center;
+}
+#scrollToTopBtn { bottom: 88px; }
+#scrollToBottomBtn { bottom: 26px; }
+#scrollToTopBtn:hover, #scrollToBottomBtn:hover { background: #7a3e7a; }
+
+/* ---------- Плитки мессенджеров (компактные, с цветной заливкой) ---------- */
+.messenger-card {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; border-radius: 10px;
+  text-decoration: none; color: #fff !important;
+  border: none; font-size: 14px; font-weight: 700;
+  transition: transform .2s, box-shadow .2s, filter .2s;
+}
+.messenger-card:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 8px 20px rgba(0,0,0,.15); }
+.messenger-card .ico { font-size: 20px; line-height: 1; }
+.messenger-card .sub { font-size: 11px; font-weight: 500; opacity: .85; }
+.messenger-card.wa { background: #25D366; }
+.messenger-card.tg { background: #229ED9; }
+.messenger-card.vb { background: #7360F2; }
+.messenger-card.mx { background: #904B90; }
+.messenger-card.wc { background: #07C160; }
+.messenger-card.em { background: #c62828; }
+</style>
+</head>
+<body>
+<div class="site-wrapper">
+
+<section id="main">
+  <div class="sb-container">
+    <h1><span data-i18n="hero.title">Бюро переводов</span> <span class="notranslate" data-brand="littera">Литтера</span><br><span data-i18n="hero.subtitle">Переводы с/на любые языки мира</span></h1>
+    <p><b data-i18n="hero.text">Более 23 лет предлагаем услуги качественных переводов с/на языки всех народов мира с возможностью нотариального заверения</b></p>
+    <div class="s-main-type-3__buttons">
+      <a href="https://max.ru/u/f9LHodD0cOK2jtJ7Z84fDNEfv90saKnwfuygN4xUXvLGX0BVg1utsqWq-74?clckid=c0783a1a" target="_blank" data-i18n="cta.writeMax">Написать нам в MAX</a>
+      <a href="#form" data-i18n="cta.leaveRequest">Оставить заявку</a>
+    </div>
+  </div>
+  <div class="step-scroll" role="button" tabindex="0" aria-label="Scroll down" data-i18n-aria-label="scroll.down"><div class="step-scroll-arrow"></div></div>
+</section>
+
+<section class="s-header-type-1" id="header">
+  <div class="s-header-type-1__wrapper">
+    <a href="/" class="sb-logotype-wrapper">
+      <img src="assets/img/9519cc02-0c9f-421a-9c71-c1e3c606edcf-5414711.jpeg" alt="Литтера">
+    </a>
+    <div class="s-header-type-1__menu-wrapper">
+      <ul class="s-header-type-1__link-wrapper">
+        <li><a href="#about" data-i18n="nav.about">О компании</a></li>
+        <li><a href="#advantages" data-i18n="nav.advantages">Преимущества</a></li>
+        <li><a href="#product-list" data-i18n="nav.transcription">Услуги</a></li>
+        <li><a href="/moskva/" data-i18n="nav.officeMoscow">Офис в Москве</a></li>
+        <li><a href="/irkutsk/" data-i18n="nav.officeIrkutsk">Офис в Иркутске</a></li>
+        <li><a href="#company-card" data-i18n="nav.requisites">Реквизиты</a></li>
+        <li><a href="#contacts-extensible" data-i18n="nav.contacts">Контакты</a></li>
+      </ul>
+    </div>
+    <div class="littera-lang-wrapper">
+      <button class="littera-lang-btn" type="button"><span>🌐</span> <span data-i18n="lang.label">Язык</span></button>
+      <div class="littera-lang-dropdown">
+        <a href="?lang=ru" data-lang="ru">🇷🇺 Русский</a>
+        <a href="?lang=en" data-lang="en">🇬🇧 English</a>
+        <a href="?lang=de" data-lang="de">🇩🇪 Deutsch</a>
+        <a href="?lang=fr" data-lang="fr">🇫🇷 Français</a>
+        <a href="?lang=es" data-lang="es">🇪🇸 Español</a>
+        <a href="?lang=it" data-lang="it">🇮🇹 Italiano</a>
+        <a href="?lang=pt" data-lang="pt">🇵🇹 Português</a>
+        <a href="?lang=nl" data-lang="nl">🇳🇱 Nederlands</a>
+        <a href="?lang=pl" data-lang="pl">🇵🇱 Polski</a>
+        <a href="?lang=cs" data-lang="cs">🇨🇿 Čeština</a>
+        <a href="?lang=ro" data-lang="ro">🇷🇴 Română</a>
+        <a href="?lang=hu" data-lang="hu">🇭🇺 Magyar</a>
+        <a href="?lang=bg" data-lang="bg">🇧🇬 Български</a>
+        <a href="?lang=el" data-lang="el">🇬🇷 Ελληνικά</a>
+        <a href="?lang=tr" data-lang="tr">🇹🇷 Türkçe</a>
+        <a href="?lang=zh" data-lang="zh">🇨🇳 中文</a>
+        <a href="?lang=ja" data-lang="ja">🇯🇵 日本語</a>
+        <a href="?lang=ko" data-lang="ko">🇰🇷 한국어</a>
+        <a href="?lang=ar" data-lang="ar">🇸🇦 العربية</a>
+        <a href="?lang=hr" data-lang="hr">🇭🇷 Hrvatski</a>
+      </div>
+    </div>
+    <a href="#form" data-i18n="cta.leaveRequest">Оставить заявку</a>
+  </div>
+</section>
+
+<section class="s-about-type-2" id="about">
+  <div class="sb-container">
+    <h2 data-i18n="about.title">О компании</h2>
+    <h4><span data-i18n="about.lead">Бюро переводов</span> <span class="notranslate" data-brand="littera">Литтера</span> <span data-i18n="about.leadEnd">работает на рынке языковых услуг более 23 лет</span></h4>
+    <p data-i18n="about.text">Напишите нам и мы подробно проконсультируем вас не только по переводу, но и по требованиям заверения и легализации ваших документов</p>
+  </div>
+</section>
+
+<section class="s-advantages-type-9" id="advantages">
+  <div class="sb-container">
+    <h2 data-i18n="adv.title">3 причины выбрать нас</h2>
+    <div class="s-advantages-type-9__list">
+      <div><h4 data-i18n="adv.1.title">Оперативно</h4><p data-i18n="adv.1.text">Переводы в течение нескольких часов</p></div>
+      <div><h4 data-i18n="adv.2.title">Ответим даже во сне</h4><p data-i18n="adv.2.text">Вы можете связаться с нами в любое время</p></div>
+      <div><h4 data-i18n="adv.3.title">Просто</h4><p data-i18n="adv.3.text">Отправьте нам фото документа на почту или в любой из мессенджеров, этого достаточно для перевода</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s-product-list-type-1" id="product-list">
+  <div class="sb-container">
+    <h3 data-i18n="services.title">Список услуг</h3>
+    <div class="s-product-list-type-1__list">
+      <div class="s-product-list-type-1__item">
+        <div><h4 data-i18n="service.passport.title">Перевод разворота паспорта с фото на основные европейские языки</h4><p data-i18n="service.passport.desc">Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей.</p></div>
+        <div class="s-product-list-type-1__price" data-i18n="price.700">700 ₽</div>
+      </div>
+      <div class="s-product-list-type-1__item">
+        <div><h4 data-i18n="service.page.title">Одна отчетная страница перевода (1800 знаков с пробелами) на основные европейские языки</h4><p data-i18n="service.page.desc">Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей.</p></div>
+        <div class="s-product-list-type-1__price" data-i18n="price.700">700 ₽</div>
+      </div>
+      <div class="s-product-list-type-1__item">
+        <div><h4 data-i18n="service.standard.title">Перевод стандартных документов на основные европейские языки</h4><p data-i18n="service.standard.desc">Нотариальное заверение перевода в Иркутске 1000 рублей, в Москве 1300 рублей.</p></div>
+        <div class="s-product-list-type-1__price" data-i18n="price.700">700 ₽</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="service-pages">
+  <div class="sb-container">
+    <h2 data-i18n="services.detail.title">Подробнее об услугах бюро переводов</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 20px;">
+      <a href="/perevod-dokumentov/" data-i18n="service.link.docs">Перевод документов →</a>
+      <a href="/perevod-pasporta/" data-i18n="service.link.passport">Перевод паспорта →</a>
+      <a href="/perevod-svidetelstv/" data-i18n="service.link.certificates">Перевод свидетельств →</a>
+      <a href="/notarialnoe-zaverenie/" data-i18n="service.link.notary">Нотариальное заверение →</a>
+      <a href="/rasshifrovka-audio/" data-i18n="service.link.transcription">Расшифровка аудио и видео →</a>
+      <a href="/moskva/" data-i18n="service.link.officeMoscow">Офис в Москве →</a>
+      <a href="/irkutsk/" data-i18n="service.link.officeIrkutsk">Офис в Иркутске →</a>
+    </div>
+  </div>
+</section>
+
+<section id="form" class="s-form-type-2">
+  <div class="sb-container">
+    <form name="littera-contact" action="https://bplittera.rf.gd/send.php" enctype="multipart/form-data" method="POST" class="s-form-type-2__main">
+      <input type="hidden" name="lang" value="ru" data-i18n-lang>
+      <h3 data-i18n="form.title">Задайте свой вопрос здесь</h3>
+
+      <div class="input-group"><input type="text" name="name" placeholder=" " data-i18n-placeholder="form.name"><label data-i18n="form.name">Имя</label></div>
+      <div class="input-group"><input type="tel" name="phone" required placeholder=" " data-i18n-placeholder="form.phone"><label data-i18n="form.phone">Телефон</label></div>
+      <div class="input-group"><input type="email" name="email" placeholder=" " data-i18n-placeholder="form.email"><label data-i18n="form.email">Email</label></div>
+      <div class="input-group"><textarea name="message" rows="4" placeholder=" " data-i18n-placeholder="form.message"></textarea><label data-i18n="form.message">Сообщение</label></div>
+
+      <div class="file-input-wrapper">
+        <input id="form-attachments" name="attachments[]" type="file" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+        <div class="file-input-btn">
+          <span data-i18n="form.fileSelect">Выбрать файлы</span><br>
+          <span id="file-name-display" style="font-size: 12px; color: #666;" data-i18n="form.fileNotSelected">Файл не выбран</span>
+        </div>
+      </div>
+      <div style="font-size: 12px; color: #666; margin-bottom: 20px;" data-i18n="form.fileLimit">До 5 файлов, не более 10 МБ каждый. Форматы: PDF, DOC, DOCX, JPG, JPEG, PNG.</div>
+
+      <div style="text-align: center;">
+        <button type="submit" style="padding: 14px 30px; background: #904B90; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 16px;" data-i18n="form.submit">Отправить</button>
+        <div data-status-success style="display: none; color: green; margin-top: 10px;" data-i18n="form.success">Заявка успешно отправлена!</div>
+        <div id="contact-error-message" style="display: none; color: red; margin-top: 10px;" data-i18n="form.error">Во время отправки произошла ошибка.</div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="s-contacts-extensible-type-2" id="contacts-extensible">
+  <div class="sb-container">
+    <h2 data-i18n="contacts.title">Контакты</h2>
+    <p data-i18n="contacts.text">Работаем для вас с 09:00 до 23:00 каждый день, но отвечаем и в нерабочее время. Пишите!</p>
+    <p><b data-i18n="contacts.phone">Телефон:</b> <a href="tel:+79246033487">+7 924 603-34-87</a> | Email: <a href="mailto:perevod_littera@bk.ru">perevod_littera@bk.ru</a></p>
+  </div>
+</section>
+
+<!-- ПЛИТКИ МЕССЕНДЖЕРОВ: компактные, с цветной заливкой -->
+<section id="messenger-tiles" style="background: #f7f8fa; padding: 50px 0;">
+  <div class="sb-container">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+      <a href="https://api.whatsapp.com/send?phone=79246033487" target="_blank" class="messenger-card wa">
+        <span class="ico">💬</span>
+        <span><div data-i18n="cta.writeWhatsapp">Написать в WhatsApp</div><div class="sub">+7 924 603-34-87</div></span>
+      </a>
+      <a href="https://t.me/bplittera" target="_blank" class="messenger-card tg">
+        <span class="ico">✈️</span>
+        <span><div data-i18n="cta.writeTelegram">Написать в Telegram</div><div class="sub">@bplittera</div></span>
+      </a>
+      <a href="viber://chat?number=%2B79246033487" target="_blank" class="messenger-card vb">
+        <span class="ico">📞</span>
+        <span><div data-i18n="cta.writeViber">Написать в Viber</div><div class="sub">+7 924 603-34-87</div></span>
+      </a>
+      <a href="https://max.ru/u/f9LHodD0cOK2jtJ7Z84fDNEfv90saKnwfuygN4xUXvLGX0BVg1utsqWq-74?clckid=c0783a1a" target="_blank" class="messenger-card mx">
+        <span class="ico">🟣</span>
+        <span><div data-i18n="cta.writeMax">Написать в MAX</div><div class="sub">Официальный чат</div></span>
+      </a>
+      <a href="weixin://dl/chat?wxid_7f12v4r3698l22" target="_blank" class="messenger-card wc">
+        <span class="ico">🟢</span>
+        <span><div data-i18n="cta.writeWechat">Написать в WeChat</div><div class="sub">WeChat ID: 7f12v4r</div></span>
+      </a>
+      <a href="mailto:perevod_littera@bk.ru" class="messenger-card em">
+        <span class="ico">✉️</span>
+        <span><div data-i18n="cta.writeEmail">Отправить письмо нам на почту</div><div class="sub">perevod_littera@bk.ru</div></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA: Политика + Оплата -->
+<section class="s-call-to-action-type-1" id="call-to-action-6" style="background: #fff; padding: 50px 0;">
+  <div class="sb-container" style="text-align: center;">
+    <button class="privacy-btn" type="button" style="padding: 14px 30px; background: #111; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; margin: 10px;" data-i18n="privacy.button">Политика конфиденциальности</button>
+    <a href="#payment" style="padding: 14px 30px; background: transparent; border: 1px solid #111; color: #111; border-radius: 8px; cursor: pointer; font-size: 16px; margin: 10px; text-decoration: none; display: inline-block;" data-i18n="pay.button">Оплатить услуги картой прямо на сайте</a>
+  </div>
+</section>
+
+<!-- РЕКВИЗИТЫ (полные) -->
+<section id="company-card" style="background: #111; color: #fff; padding: 60px 0;">
+  <div class="sb-container" style="text-align: center;">
+    <button class="requisites-hide-button" type="button" style="padding: 10px 16px; background: transparent; border: 1px solid #fff; color: #fff; border-radius: 8px; cursor: pointer; margin-bottom: 20px;">Скрыть реквизиты ×</button>
+    <div id="requisites-content" style="display: none;">
+      <h2 data-i18n="requisites.title">Реквизиты</h2>
+      <table style="width: 100%; border-collapse: collapse; text-align: left; margin: 0 auto;">
+        <tr><td style="padding: 8px; border-bottom: 1px solid #333;">Юридический адрес организации</td><td style="padding: 8px; border-bottom: 1px solid #333;">664013, РОССИЯ, ИРКУТСКАЯ ОБЛ, Г ИРКУТСК, УЛИЦА МИЧУРИНА, 7/2</td></tr>
+        <tr><td style="padding: 8px; border-bottom: 1px solid #333;" data-i18n="requisites.inn">ИНН</td><td style="padding: 8px; border-bottom: 1px solid #333;">381108453254</td></tr>
+        <tr><td style="padding: 8px; border-bottom: 1px solid #333;" data-i18n="requisites.ogrn">ОГРН/ОГРНИП</td><td style="padding: 8px; border-bottom: 1px solid #333;">320385000014820</td></tr>
+        <tr><td style="padding: 8px; border-bottom: 1px solid #333;">КПП</td><td style="padding: 8px; border-bottom: 1px solid #333;">—</td></tr>
+        <tr><td style="padding: 8px; border-bottom: 1px solid #333;" data-i18n="requisites.account">Расчётный счёт</td><td style="padding: 8px; border-bottom: 1px solid #333;">40802810018350060234</td></tr>
+        <tr><td style="padding: 8px; border-bottom: 1px solid #333;" data-i18n="requisites.bankName">Банк</td><td style="padding: 8px; border-bottom: 1px solid #333;" data-i18n="requisites.bankNameValue">БАЙКАЛЬСКИЙ БАНК ПАО СБЕРБАНК</td></tr>
+        <tr><td style="padding: 8px; border-bottom: 1px solid #333;">Юридический адрес банка</td><td style="padding: 8px; border-bottom: 1px solid #333;">Россия, Москва, 117312, ул. Вавилова, д.19</td></tr>
+        <tr><td style="padding: 8px; border-bottom: 1px solid #333;" data-i18n="requisites.ks">Корр. счёт банка</td><td style="padding: 8px; border-bottom: 1px solid #333;">30101810900000000607</td></tr>
+        <tr><td style="padding: 8px; border-bottom: 1px solid #333;">ИНН банка</td><td style="padding: 8px; border-bottom: 1px solid #333;">7707083893</td></tr>
+        <tr><td style="padding: 8px; border-bottom: 1px solid #333;" data-i18n="requisites.bik">БИК банка</td><td style="padding: 8px; border-bottom: 1px solid #333;">042520607</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ОПЛАТА ЮKASSA (исправленная форма) -->
+<section id="payment" style="background: #f7f8fa; padding: 60px 0;">
+  <div class="sb-container">
+    <h2 style="text-align: center; margin-bottom: 20px;" data-i18n="pay.title">Оплата услуг</h2>
+    <div style="max-width: 500px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+      <form accept-charset="utf-8" action="https://yookassa.ru/integration/simplepay/payment" class="yoomoney-payment-form" method="post" target="_blank">
+        <div class="ym-customer-info">
+          <label style="display: block; margin-bottom: 5px; font-size: 14px;">О покупателе</label>
+          <input class="ym-input" name="cps_email" placeholder="Email" type="email" value="" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+          <input class="ym-input" name="cps_phone" placeholder="Телефон" type="tel" value="" style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+        </div>
+        <input name="sumEqualPrice" type="hidden" value="true">
+        <div class="ym-payment-btn-block" style="display: flex; gap: 10px; align-items: center;">
+          <input class="ym-input ym-sum-input" name="sum" placeholder="Сумма" step="0.01" min="1" type="number" required style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 6px;">
+          <button type="submit" class="ym-btn-pay" style="background: #904B90; color: #fff; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-weight: 600;">
+            <span data-i18n="pay.pay">Заплатить</span>
+          </button>
+        </div>
+        <div style="margin-top: 15px; text-align: center;">
+          <img alt="ЮKassa" height="27" src="https://yookassa.ru/integration/simplepay/img/iokassa-gray.svg?v=1.23.0" width="114">
+        </div>
+        <input name="shopId" type="hidden" value="1537158">
+      </form>
+    </div>
+  </div>
+</section>
+<script src="https://yookassa.ru/integration/simplepay/js/yookassa_construct_form.js?v=1.23.0"></script>
+
+<section id="footer-customer" style="background: #fff; padding: 30px 0; text-align: center;">
+  <div class="sb-container">
+    <p><span data-i18n="about.lead">Бюро переводов</span> <span class="notranslate" data-brand="littera">Литтера</span></p>
+  </div>
+</section>
+
+</div>
+
+<button id="scrollToTopBtn" type="button" title="Наверх">↑</button>
+<button id="scrollToBottomBtn" type="button" title="Вниз">↓</button>
+
+<!-- ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ (полный текст) -->
+<div id="privacy-popup" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 10000; align-items: center; justify-content: center;">
+  <div style="background: #fff; max-width: 800px; width: 90%; max-height: 80vh; overflow-y: auto; padding: 30px; border-radius: 12px; position: relative;">
+    <button id="close-privacy" style="position: absolute; top: 15px; right: 15px; font-size: 24px; background: none; border: none; cursor: pointer; color: #333;">✕</button>
+    <h3 data-i18n="privacy.title" style="margin-top: 0;">Политика конфиденциальности Бюро переводов Литтера</h3>
+    <p style="font-size: 15px; line-height: 1.6;">Я даю согласие Бюро переводов Литтера (далее — Компания) на обработку всех моих персональных данных, указанных мной при оформлении заказа, любыми способами, в том числе третьими лицами, в том числе воспроизведение, электронное копирование, обезличивание, блокирование, уничтожение, а также вышеуказанную обработку иных моих персональных данных, полученных в результате их обработки, в любых целях, прямо или косвенно связанных с предложением иных продуктов Компании, и направления мне информации о новых продуктах и услугах Компании и/или его контрагентов.</p>
+    <p style="font-size: 15px; line-height: 1.6;">Указанное согласие дано на срок 5 лет, а в случае его отзыва обработка моих персональных данных должна быть прекращена Компанией и/или третьими лицами и данные уничтожены при условии расторжения Договора, но в любом случае не позднее 1 (одного) года с даты прекращения действия Договора.</p>
+    <p style="font-size: 15px; line-height: 1.6;">Я даю согласие на получение мной рекламы, рассылки, в том числе по сети подвижной радиотелефонной связи, от Компании, его контрагентов и аффилированных лиц.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  /* Переключатель языков */
+  var langWrapper = document.querySelector('.littera-lang-wrapper');
+  if (langWrapper) {
+    document.addEventListener('click', function (e) {
+      if (!langWrapper.contains(e.target)) langWrapper.classList.remove('is-active');
+    });
+    var langBtn = langWrapper.querySelector('.littera-lang-btn');
+    if (langBtn) {
+      langBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        langWrapper.classList.toggle('is-active');
+      });
+    }
+  }
+
+  /* Счётчик выбранных файлов */
+  var fileInput = document.getElementById('form-attachments');
+  var fileDisplay = document.getElementById('file-name-display');
+  if (fileInput && fileDisplay) {
+    fileInput.addEventListener('change', function () {
+      if (this.files && this.files.length > 0) {
+        var label = (window.LitteraI18n && window.LitteraI18n.formatFileCount) ? window.LitteraI18n.formatFileCount(this.files.length) : (this.files.length + ' файл(ов)');
+        fileDisplay.textContent = label;
+        fileDisplay.style.color = '#0a7f3f';
+      } else {
+        fileDisplay.textContent = 'Файл не выбран';
+        fileDisplay.style.color = '#666';
+      }
+    });
+  }
+
+  /* Отправка формы: надёжная обработка ошибок */
+  var form = document.querySelector('form[name="littera-contact"]');
+  if (form && !form.dataset.ajaxBound) {
+    form.dataset.ajaxBound = '1';
+    var successEl = form.querySelector('[data-status-success]');
+    var errorEl = form.querySelector('#contact-error-message');
+    var submitBtn = form.querySelector('button[type="submit"]');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (successEl) successEl.style.display = 'none';
+      if (errorEl) errorEl.style.display = 'none';
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Отправка...'; }
+
+      var fd = new FormData(form);
+      var langInput = form.querySelector('[data-i18n-lang]');
+      if (langInput && window.LitteraI18n) langInput.value = window.LitteraI18n.getLang();
+
+      fetch(form.action, {
+        method: 'POST',
+        body: fd,
+        headers: { 'Accept': 'application/json, text/plain, */*' }
+      })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text().then(function (txt) {
+          try { return JSON.parse(txt); } catch (err) { return { ok: true, raw: txt }; }
+        });
+      })
+      .then(function (res) {
+        if (res && res.ok === false) throw new Error((res && res.error) || 'Server error');
+        if (successEl) successEl.style.display = 'block';
+        form.reset();
+        if (fileDisplay) { fileDisplay.textContent = 'Файл не выбран'; fileDisplay.style.color = '#666'; }
+      })
+      .catch(function (err) {
+        console.error('[littera] form error:', err);
+        if (errorEl) errorEl.style.display = 'block';
+      })
+      .finally(function () {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Отправить'; }
+      });
+    });
+  }
+
+  /* Реквизиты */
+  var hideBtn = document.querySelector('.requisites-hide-button');
+  var reqContent = document.getElementById('requisites-content');
+  if (hideBtn && reqContent) {
+    reqContent.style.display = 'none';
+    hideBtn.textContent = 'Показать реквизиты +';
+    hideBtn.addEventListener('click', function () {
+      var isHidden = reqContent.style.display === 'none';
+      reqContent.style.display = isHidden ? 'block' : 'none';
+      hideBtn.textContent = isHidden ? 'Скрыть реквизиты ×' : 'Показать реквизиты +';
+    });
+  }
+
+  /* Кнопки вверх/вниз */
+  var topBtn = document.getElementById('scrollToTopBtn');
+  var bottomBtn = document.getElementById('scrollToBottomBtn');
+  function updateScrollButtons() {
+    var y = window.pageYOffset;
+    var max = document.body.scrollHeight - window.innerHeight;
+    if (topBtn) topBtn.style.display = y > 250 ? 'flex' : 'none';
+    if (bottomBtn) bottomBtn.style.display = (max - y) > 250 ? 'flex' : 'none';
+  }
+  window.addEventListener('scroll', updateScrollButtons);
+  updateScrollButtons();
+  if (topBtn) topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  if (bottomBtn) bottomBtn.addEventListener('click', function () { window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); });
+
+  /* Стрелка вниз на главном экране */
+  var downControl = document.querySelector('.step-scroll');
+  if (downControl) {
+    downControl.addEventListener('click', function () {
+      var next = document.getElementById('header');
+      if (next) next.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  /* Модалка политики */
+  var privacyBtn = document.querySelector('.privacy-btn');
+  var privacyPopup = document.getElementById('privacy-popup');
+  var closePrivacy = document.getElementById('close-privacy');
+  if (privacyBtn && privacyPopup) {
+    privacyBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      privacyPopup.style.display = 'flex';
+    });
+  }
+  if (closePrivacy) {
+    closePrivacy.addEventListener('click', function () {
+      privacyPopup.style.display = 'none';
+    });
+  }
+  if (privacyPopup) {
+    privacyPopup.addEventListener('click', function (e) {
+      if (e.target === privacyPopup) privacyPopup.style.display = 'none';
+    });
+  }
+})();
+</script>
+<script src="/assets/js/littera-i18n.js"></script>
+</body>
+</html>
