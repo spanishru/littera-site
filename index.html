@@ -32,7 +32,7 @@ body { background: #1b1b1b !important; margin: 0; padding: 0; font-family: 'Nuni
 .s-header-type-1__wrapper { display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding: 0 15px; gap: 20px; }
 
 /* Логотип в 2 раза больше, отдельный контейнер, не налезает на фон */
-.sb-logotype-wrapper { display: flex; align-items: center; justify-content:center; flex-shrink: 0; width:220px; min-height:160px; max-width:220px; padding:8px; box-sizing:border-box; background:#fff; border-radius:12px; overflow:visible; }
+.sb-logotype-wrapper { display: flex; align-items: center; justify-content:center; flex-shrink: 0; width:220px; min-height:160px; max-width:220px; padding:8px; box-sizing:border-box; background:#fff; border-radius:50%; overflow:hidden; }
 .sb-logotype-wrapper img { display: block; height: 160px; width: auto; max-width: 100%; object-fit: contain; }
 
 .s-header-type-1__link-wrapper { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; justify-content: center; }
@@ -80,7 +80,7 @@ h2, h3, h4 { margin-bottom: 20px; }
   display: none; position: fixed; right: 26px;
   width: auto; min-width: 72px; height: 48px; padding: 0 18px;
   background: #904B90; color: #fff; border: none; border-radius: 24px;
-  cursor: pointer; font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 800;
+  cursor: pointer; font-family: 'Nunito', sans-serif; font-size: 22px; font-weight: 900; -webkit-text-stroke: 1.2px currentColor;
   letter-spacing: 1px; z-index: 999; box-shadow: 0 4px 10px rgba(0,0,0,.3);
   display: flex; align-items: center; justify-content: center;
 }
@@ -109,6 +109,18 @@ h2, h3, h4 { margin-bottom: 20px; }
 @media (max-width: 640px) { .s-header-type-1__link-wrapper { gap:10px; } .s-header-type-1__link-wrapper a { font-size:13px; } .s-form-type-2__main { padding:24px 18px; } #scrollToTopBtn,#scrollToBottomBtn { right:12px; min-width:58px; height:42px; } }
 .s-form-type-2__main button[type="submit"] { font-weight:800; padding:14px 30px; border-radius:28px !important; transition:background .2s,transform .2s; }
 .s-form-type-2__main button[type="submit"]:hover { background:#753875 !important; transform:translateY(-1px); }
+
+/* ЮKassa: раздельные поля и понятная адаптивная раскладка */
+#payment .yoomoney-payment-form{display:flex;flex-direction:column;gap:18px;width:100%;max-width:560px;margin:0 auto;text-align:left;box-sizing:border-box}
+#payment .ym-products{display:none!important}
+#payment .ym-customer-info{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;box-sizing:border-box}
+#payment .ym-block-title{grid-column:1/-1;font-weight:800;margin:0 0 2px}
+#payment .ym-input{display:block;width:100%;min-width:0;box-sizing:border-box;padding:13px 14px!important;border:1px solid #d5d9df!important;border-radius:9px!important;background:#fff!important;font:inherit!important;margin:0!important}
+#payment .ym-payment-btn-block{display:grid;grid-template-columns:minmax(120px,1fr) auto;align-items:center;gap:12px;width:100%;box-sizing:border-box}
+#payment .ym-input-icon-rub{min-width:0;width:100%}
+#payment .ym-btn-pay{min-height:48px;padding:12px 22px!important;border:0!important;border-radius:24px!important;background:#904B90!important;color:#fff!important;font-weight:800!important;white-space:nowrap}
+#payment .ym-logo{grid-column:1/-1;display:block;margin:4px auto 0;max-width:114px;height:auto}
+@media(max-width:560px){#payment .ym-customer-info{grid-template-columns:1fr}#payment .ym-payment-btn-block{grid-template-columns:1fr}#payment .ym-btn-pay{width:100%}}
 </style>
 </head>
 <body>
@@ -135,7 +147,11 @@ h2, h3, h4 { margin-bottom: 20px; }
       <ul class="s-header-type-1__link-wrapper">
         <li><a href="#about" data-i18n="nav.about">О компании</a></li>
         <li><a href="#advantages" data-i18n="nav.advantages">Преимущества</a></li>
-        <li><a href="#product-list" data-i18n="nav.transcription">Услуги</a></li>
+        <li><a href="/rasshifrovka-audio/" data-i18n="nav.transcription">Расшифровка аудио</a></li>
+        <li><a href="/perevod-dokumentov/" data-i18n="service.link.docs">Перевод документов</a></li>
+        <li><a href="/perevod-pasporta/" data-i18n="service.link.passport">Перевод паспорта</a></li>
+        <li><a href="/perevod-svidetelstv/" data-i18n="service.link.certificates">Перевод свидетельств</a></li>
+        <li><a href="/notarialnoe-zaverenie/" data-i18n="service.link.notary">Нотариальное заверение</a></li>
         <li><a href="/moskva/" data-i18n="nav.officeMoscow">Офис в Москве</a></li>
         <li><a href="/irkutsk/" data-i18n="nav.officeIrkutsk">Офис в Иркутске</a></li>
         <li><a href="#company-card" data-i18n="nav.requisites">Реквизиты</a></li>
@@ -144,28 +160,7 @@ h2, h3, h4 { margin-bottom: 20px; }
     </div>
     <div class="littera-lang-wrapper">
       <button class="littera-lang-btn" type="button"><span>🌐</span> <span data-i18n="lang.label">Язык</span></button>
-      <div class="littera-lang-dropdown">
-        <a href="?lang=ru" data-lang="ru">🇷🇺 Русский</a>
-        <a href="?lang=en" data-lang="en">🇬🇧 English</a>
-        <a href="?lang=de" data-lang="de">🇩🇪 Deutsch</a>
-        <a href="?lang=fr" data-lang="fr">🇫🇷 Français</a>
-        <a href="?lang=es" data-lang="es">🇪🇸 Español</a>
-        <a href="?lang=it" data-lang="it">🇮🇹 Italiano</a>
-        <a href="?lang=pt" data-lang="pt">🇵🇹 Português</a>
-        <a href="?lang=nl" data-lang="nl">🇳🇱 Nederlands</a>
-        <a href="?lang=pl" data-lang="pl">🇵🇱 Polski</a>
-        <a href="?lang=cs" data-lang="cs">🇨🇿 Čeština</a>
-        <a href="?lang=ro" data-lang="ro">🇷🇴 Română</a>
-        <a href="?lang=hu" data-lang="hu">🇭🇺 Magyar</a>
-        <a href="?lang=bg" data-lang="bg">🇧🇬 Български</a>
-        <a href="?lang=el" data-lang="el">🇬🇷 Ελληνικά</a>
-        <a href="?lang=tr" data-lang="tr">🇹🇷 Türkçe</a>
-        <a href="?lang=zh" data-lang="zh">🇨🇳 中文</a>
-        <a href="?lang=ja" data-lang="ja">🇯🇵 日本語</a>
-        <a href="?lang=ko" data-lang="ko">🇰🇷 한국어</a>
-        <a href="?lang=ar" data-lang="ar">🇸🇦 العربية</a>
-        <a href="?lang=hr" data-lang="hr">🇭🇷 Hrvatski</a>
-      </div>
+      <div class="littera-lang-dropdown"><a href="?lang=ru" data-lang="ru">🇷🇺 Русский</a><a href="?lang=en" data-lang="en">🇬🇧 English</a><a href="?lang=de" data-lang="de">🇩🇪 Deutsch</a><a href="?lang=sk" data-lang="sk">🇸🇰 Slovenčina</a><a href="?lang=cs" data-lang="cs">🇨🇿 Čeština</a><a href="?lang=pl" data-lang="pl">🇵🇱 Polski</a><a href="?lang=fr" data-lang="fr">🇫🇷 Français</a><a href="?lang=es" data-lang="es">🇪🇸 Español</a><a href="?lang=it" data-lang="it">🇮🇹 Italiano</a><a href="?lang=zh" data-lang="zh">🇨🇳 中文</a><a href="?lang=pt" data-lang="pt">🇵🇹 Português</a><a href="?lang=nl" data-lang="nl">🇳🇱 Nederlands</a><a href="?lang=ro" data-lang="ro">🇷🇴 Română</a><a href="?lang=hu" data-lang="hu">🇭🇺 Magyar</a><a href="?lang=bg" data-lang="bg">🇧🇬 Български</a><a href="?lang=el" data-lang="el">🇬🇷 Ελληνικά</a><a href="?lang=tr" data-lang="tr">🇹🇷 Türkçe</a><a href="?lang=ja" data-lang="ja">🇯🇵 日本語</a><a href="?lang=ko" data-lang="ko">🇰🇷 한국어</a><a href="?lang=ar" data-lang="ar">🇸🇦 العربية</a><a href="?lang=sv" data-lang="sv">🇸🇪 Svenska</a><a href="?lang=da" data-lang="da">🇩🇰 Dansk</a><a href="?lang=no" data-lang="no">🇳🇴 Norsk</a><a href="?lang=fi" data-lang="fi">🇫🇮 Suomi</a><a href="?lang=hr" data-lang="hr">🇭🇷 Hrvatski</a></div>
     </div>
     <a href="#form" data-i18n="cta.leaveRequest">Оставить заявку</a>
   </div>
