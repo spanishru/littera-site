@@ -1,124 +1,69 @@
 <?php
-/**
- * send.php — обработчик формы Бюро переводов «Литтера».
- * Хостинг: InfinityFree (bplittera.rf.gd). Сайт: https://bplittera.ru
- */
-
 declare(strict_types=1);
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
 
-use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\Exception;
-
-// ВАЖНО: Теперь мы указываем, что файлы лежат в папке PHPMailer
-require __DIR__ . '/PHPMailer/PHPMailer.php';
-require __DIR__ . '/PHPMailer/SMTP.php';
-require __DIR__ . '/PHPMailer/Exception.php';
-require __DIR__ . '/smtp-config.php';
-
-const SITE_ORIGIN  = 'https://bplittera.ru';
-const LANG_DEFAULT = 'ru';
-const LANG_ALLOWED = ['ru','en','de','fr','es','it','pt','nl','pl','cs','ro','hu','bg','el','tr','zh','ja','ko','ar','hr'];
-
-function back_url(string $status, string $lang): string {
-    $base = SITE_ORIGIN . '/';
-    $q = ['contact' => $status];
-    if ($lang !== LANG_DEFAULT) $q['lang'] = $lang;
-    return $base . '?' . http_build_query($q) . '#form';
-}
-
-function detect_lang(): string {
-    $raw = $_POST['lang'] ?? $_GET['lang'] ?? '';
-    if (is_string($raw) && in_array($raw, LANG_ALLOWED, true)) return $raw;
-
-    if (isset($_SERVER['HTTP_REFERER'])) {
-        $q = parse_url($_SERVER['HTTP_REFERER'], PHP_URL_QUERY);
-        if ($q) {
-            parse_str($q, $params);
-            if (!empty($params['lang']) && in_array($params['lang'], LANG_ALLOWED, true)) {
-                return $params['lang'];
-            }
-        }
-    }
-    return LANG_DEFAULT;
-}
-
-$lang = detect_lang();
-
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: ' . back_url('error', $lang));
+function respond(int $status, bool $ok, string $message): void {
+    http_response_code($status);
+    echo json_encode(['ok' => $ok, 'message' => $message], JSON_UNESCAPED_UNICODE);
     exit;
 }
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') respond(405, false, 'Method not allowed');
+if (!empty($_POST['website'] ?? '')) respond(200, true, 'OK');
 
-// Honeypot (скрытое поле)
-if (!empty($_POST['website'])) {
-    header('Location: ' . back_url('success', $lang));
-    exit;
-}
-
-$name    = trim((string)($_POST['name']    ?? ''));
-$phone   = trim((string)($_POST['phone']   ?? ''));
-$email   = trim((string)($_POST['email']   ?? ''));
+$name = trim((string)($_POST['name'] ?? ''));
+$phone = trim((string)($_POST['phone'] ?? ''));
+$email = trim((string)($_POST['email'] ?? ''));
 $message = trim((string)($_POST['message'] ?? ''));
+$lang = preg_replace('/[^a-z-]/i', '', (string)($_POST['lang'] ?? 'ru')) ?: 'ru';
+if ($name === '' || $phone === '') respond(422, false, 'Укажите имя и телефон.');
+if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) respond(422, false, 'Некорректный адрес электронной почты.');
+if (preg_match_all('/./us', $name) > 200 || preg_match_all('/./us', $phone) > 80 || preg_match_all('/./us', $email) > 254 || preg_match_all('/./us', $message) > 12000) respond(422, false, 'Слишком большой объём данных.');
 
-// Обязательные: имя и телефон
-if ($name === '' || $phone === '') {
-    header('Location: ' . back_url('error', $lang));
-    exit;
-}
+$to = 'perevod_littera@bk.ru';
+$from = 'no-reply@bplittera.ru';
+$subject = '=?UTF-8?B?' . base64_encode('Заявка с сайта Литтера [' . $lang . ']') . '?=';
+$body = "Имя: {$name}\r\nТелефон: {$phone}\r\n";
+if ($email !== '') $body .= "Email: {$email}\r\n";
+$body .= "Язык интерфейса: {$lang}\r\n";
+if ($message !== '') $body .= "\r\nСообщение:\r\n{$message}\r\n";
 
-// Email необязателен, но если указан — должен быть валидным
-if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    header('Location: ' . back_url('error', $lang));
-    exit;
-}
-
-$mail = new PHPMailer(true);
-try {
-    $mail->isSMTP();
-    $mail->Host       = $SMTP['host'];
-    $mail->SMTPAuth   = true;
-    $mail->Username   = $SMTP['user'];
-    $mail->Password   = $SMTP['pass'];
-    $mail->SMTPSecure = $SMTP['secure'] ?? PHPMailer::ENCRYPTION_STARTTLS;
-    $mail->Port       = (int)($SMTP['port'] ?? 587);
-    $mail->CharSet    = 'UTF-8';
-
-    $mail->setFrom($SMTP['from'], 'Сайт Литтера');
-    $mail->addAddress($SMTP['to']);
-    $mail->addReplyTo('perevod_littera@bk.ru', 'Литтера');
-
-    // Если клиент указал email — ставим его в Reply-To
-    if ($email !== '') {
-        $mail->addReplyTo($email, $name);
+$attachments = [];
+if (isset($_FILES['attachments']) && is_array($_FILES['attachments']['tmp_name'] ?? null)) {
+    $names = $_FILES['attachments']['name'] ?? [];
+    $sizes = $_FILES['attachments']['size'] ?? [];
+    $errors = $_FILES['attachments']['error'] ?? [];
+    $allowed = ['pdf','doc','docx','jpg','jpeg','png'];
+    foreach ($_FILES['attachments']['tmp_name'] as $i => $tmp) {
+        if (($errors[$i] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) continue;
+        if (($errors[$i] ?? UPLOAD_ERR_OK) !== UPLOAD_ERR_OK || !is_uploaded_file($tmp)) respond(400, false, 'Не удалось загрузить вложение.');
+        if (count($attachments) >= 5 || ($sizes[$i] ?? 0) > 10 * 1024 * 1024) respond(413, false, 'Можно приложить до 5 файлов размером не более 10 МБ каждый.');
+        $filename = basename((string)($names[$i] ?? 'file'));
+        $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+        if (!in_array($ext, $allowed, true)) respond(415, false, 'Недопустимый формат вложения.');
+        $attachments[] = ['path' => $tmp, 'name' => preg_replace('/[^\pL\pN._-]/u', '_', $filename) ?: 'file.' . $ext];
     }
-
-    $mail->Subject = 'Заявка с сайта Литтера [' . $lang . ']';
-
-    $body  = "Имя: {$name}\n";
-    $body .= "Телефон: {$phone}\n";
-    if ($email !== '')   $body .= "Email: {$email}\n";
-    $body .= "Язык интерфейса: {$lang}\n";
-    if ($message !== '') $body .= "\nСообщение:\n{$message}\n";
-    $mail->Body = $body;
-
-    // Вложения: до 5 файлов
-    if (!empty($_FILES['attachments']['tmp_name']) && is_array($_FILES['attachments']['tmp_name'])) {
-        $max = 5;
-        $count = 0;
-        foreach ($_FILES['attachments']['tmp_name'] as $i => $tmp) {
-            if ($count >= $max) break;
-            if (!is_uploaded_file($tmp)) continue;
-            $orig = $_FILES['attachments']['name'][$i] ?? ('file' . $i);
-            $mail->addAttachment($tmp, $orig);
-            $count++;
-        }
-    }
-
-    $mail->send();
-    header('Location: ' . back_url('success', $lang));
-    exit;
-} catch (Exception $e) {
-    error_log('Littera send.php: ' . $e->getMessage());
-    header('Location: ' . back_url('error', $lang));
-    exit;
 }
+
+$boundary = '=_Littera_' . bin2hex(random_bytes(16));
+$headers = [
+    'From: Littera website <' . $from . '>',
+    'MIME-Version: 1.0',
+    'Content-Type: multipart/mixed; boundary="' . $boundary . '"'
+];
+if ($email !== '') $headers[] = 'Reply-To: ' . $email;
+$payload = "--{$boundary}\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n" . $body . "\r\n";
+foreach ($attachments as $file) {
+    $data = file_get_contents($file['path']);
+    if ($data === false) respond(500, false, 'Не удалось прочитать вложение.');
+    $payload .= "--{$boundary}\r\nContent-Type: application/octet-stream; name=\"{$file['name']}\"\r\nContent-Transfer-Encoding: base64\r\nContent-Disposition: attachment; filename=\"{$file['name']}\"\r\n\r\n" . chunk_split(base64_encode($data)) . "\r\n";
+}
+$payload .= "--{$boundary}--\r\n";
+
+// PHP mail() must be enabled by the hosting provider. If disabled, configure the host's mail transport.
+$sent = @mail($to, $subject, $payload, implode("\r\n", $headers));
+if (!$sent) {
+    error_log('Littera send.php: PHP mail() returned false; configure mail transport on hosting.');
+    respond(503, false, 'Почтовая отправка не настроена на сервере. Обратитесь к администратору хостинга.');
+}
+respond(200, true, 'Заявка принята.');
