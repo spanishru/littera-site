@@ -205,6 +205,12 @@
       var el = nodes[i];
       var key = el.getAttribute('data-i18n');
       var value = t(key);
+      var extra = window.LitteraExtraDict || {};
+      var extraLang = currentLang === 'zh' ? 'zh-CN' : currentLang;
+      var extraDict = extra[extraLang] || {};
+      var sourcePhrase = el.getAttribute('data-i18n-source');
+      if (!sourcePhrase) { sourcePhrase = (el.textContent || '').trim(); el.setAttribute('data-i18n-source', sourcePhrase); }
+      if (extraDict[sourcePhrase]) value = extraDict[sourcePhrase];
       if (value) {
         if (el.querySelector('[data-brand="littera"]')) {
           var textNode = el.firstChild;
@@ -217,6 +223,17 @@
       }
       el.classList.add('notranslate');
       el.setAttribute('translate', 'no');
+    }
+
+    var phraseNodes = document.querySelectorAll('[data-i18n-phrase]');
+    var phraseDicts = window.LitteraExtraDict || {};
+    var phraseLang = currentLang === 'zh' ? 'zh-CN' : currentLang;
+    var phraseDict = phraseDicts[phraseLang] || {};
+    for (var p = 0; p < phraseNodes.length; p++) {
+      var phraseEl = phraseNodes[p];
+      var originalPhrase = phraseEl.getAttribute('data-i18n-source') || phraseEl.textContent.trim();
+      if (!phraseEl.hasAttribute('data-i18n-source')) phraseEl.setAttribute('data-i18n-source', originalPhrase);
+      if (phraseDict[originalPhrase]) phraseEl.textContent = phraseDict[originalPhrase];
     }
 
     var phNodes = document.querySelectorAll('[data-i18n-placeholder]');
