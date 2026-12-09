@@ -5,10 +5,10 @@
 <title>Бюро переводов «Литтера» — переводы документов, апостиль</title>
 <meta name="description" content="Бюро переводов «Литтера»: письменный и устный перевод документов с иностранных языков, нотариальное заверение, апостиль и легализация документов.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 html { scroll-behavior: smooth; }
-body { background: #1b1b1b !important; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; }
+body { background: #1b1b1b !important; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
 
 /* ---------- Главный экран ---------- */
 #main {
@@ -32,8 +32,8 @@ body { background: #1b1b1b !important; margin: 0; padding: 0; font-family: 'Nuni
 .s-header-type-1__wrapper { display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding: 0 15px; gap: 20px; }
 
 /* Логотип в 2 раза больше, отдельный контейнер, не налезает на фон */
-.sb-logotype-wrapper { display: flex; align-items: center; justify-content:center; flex-shrink: 0; width:220px; min-height:160px; max-width:220px; padding:8px; box-sizing:border-box; background:#fff; border-radius:50%; overflow:hidden; }
-.sb-logotype-wrapper img { display: block; height: 160px; width: auto; max-width: 100%; object-fit: contain; }
+.sb-logotype-wrapper { display:flex; align-items:center; justify-content:center; flex:0 0 168px; width:168px; height:168px; aspect-ratio:1/1; padding:0; box-sizing:border-box; background:#fff; border-radius:50%; overflow:hidden; }
+.sb-logotype-wrapper img { display:block; width:100%; height:100%; max-width:none; object-fit:cover; border-radius:50%; }
 
 .s-header-type-1__link-wrapper { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; justify-content: center; }
 .s-header-type-1__link { text-decoration: none; color: #333; white-space: nowrap; }
@@ -64,7 +64,7 @@ h2, h3, h4 { margin-bottom: 20px; }
 
 /* ---------- Форма ---------- */
 .s-form-type-2 { padding: 60px 0; background: url('https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/patterns/2e0feee7-0cbb-492f-9624-6140cab9c283/2e0feee7-0cbb-492f-9624-6140cab9c283-320214.jpg') center/cover no-repeat; }
-.s-form-type-2__main { background: #fff; width:100%; max-width: 640px; box-sizing:border-box; margin: 0 auto; padding: 40px; border-radius: 18px; }
+.s-form-type-2__main { background: #fff; width:100%; max-width: 520px; box-sizing:border-box; margin: 0 auto; padding: 40px; border-radius: 18px; }
 .input-group { position: relative; margin-bottom: 20px; }
 .hp-field { position:absolute !important; left:-10000px !important; width:1px !important; height:1px !important; overflow:hidden !important; }
 .input-group input, .input-group textarea { width: 100%; padding: 24px 12px 8px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; outline: none; box-sizing: border-box; background: transparent; }
@@ -80,7 +80,7 @@ h2, h3, h4 { margin-bottom: 20px; }
   display: none; position: fixed; right: 26px;
   width: auto; min-width: 72px; height: 48px; padding: 0 18px;
   background: #904B90; color: #fff; border: none; border-radius: 24px;
-  cursor: pointer; font-family: 'Nunito', sans-serif; font-size: 22px; font-weight: 900; -webkit-text-stroke: 1.2px currentColor;
+  cursor: pointer; font-family: 'Inter', sans-serif; font-size: 22px; font-weight: 900; -webkit-text-stroke: 1.2px currentColor;
   letter-spacing: 1px; z-index: 999; box-shadow: 0 4px 10px rgba(0,0,0,.3);
   display: flex; align-items: center; justify-content: center;
 }
@@ -90,14 +90,14 @@ h2, h3, h4 { margin-bottom: 20px; }
 
 /* ---------- Плитки мессенджеров (компактные, с цветной заливкой) ---------- */
 .messenger-card {
-  display: flex; align-items: center; gap: 12px;
-  padding: 12px 14px; border-radius: 10px;
+  display:flex; align-items:center; gap:10px; min-height:58px;
+  padding:10px 12px; border-radius:12px;
   text-decoration: none; color: #fff !important;
   border: none; font-size: 14px; font-weight: 700;
   transition: transform .2s, box-shadow .2s, filter .2s;
 }
 .messenger-card:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 8px 20px rgba(0,0,0,.15); }
-.messenger-card .ico { font-size: 20px; line-height: 1; }
+.messenger-card .ico { font-size:22px; line-height:1; flex:0 0 26px; text-align:center; }
 .messenger-card .sub { font-size: 11px; font-weight: 500; opacity: .85; }
 .messenger-card.wa { background: #25D366; }
 .messenger-card.tg { background: #229ED9; }
@@ -105,8 +105,8 @@ h2, h3, h4 { margin-bottom: 20px; }
 .messenger-card.mx { background: #904B90; }
 .messenger-card.wc { background: #07C160; }
 .messenger-card.em { background: #c62828; }
-@media (max-width: 900px) { .s-header-type-1__wrapper { flex-wrap:wrap; justify-content:center; } .s-header-type-1__menu-wrapper { order:3; width:100%; } .s-header-type-1__link-wrapper { gap:12px; } .sb-logotype-wrapper { width:170px; min-height:120px; } .sb-logotype-wrapper img { height:120px; } }
-@media (max-width: 640px) { .s-header-type-1__link-wrapper { gap:10px; } .s-header-type-1__link-wrapper a { font-size:13px; } .s-form-type-2__main { padding:24px 18px; } #scrollToTopBtn,#scrollToBottomBtn { right:12px; min-width:58px; height:42px; } }
+@media (max-width: 900px) { .s-header-type-1__wrapper { flex-wrap:wrap; justify-content:center; } .s-header-type-1__menu-wrapper { order:3; width:100%; } .s-header-type-1__link-wrapper { gap:10px 14px; } .sb-logotype-wrapper { flex-basis:144px; width:144px; height:144px; } }
+@media (max-width: 640px) { .s-header-type-1__link-wrapper { gap:8px 12px; } .s-header-type-1__link-wrapper a { font-size:15px; } .s-form-type-2__main { padding:24px 18px; } #scrollToTopBtn,#scrollToBottomBtn { right:12px; min-width:58px; height:42px; } .messenger-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:9px !important; } .messenger-card { min-height:56px; padding:9px; font-size:12px; } .messenger-card .sub { font-size:10px; } }
 .s-form-type-2__main button[type="submit"] { font-weight:800; padding:14px 30px; border-radius:28px !important; transition:background .2s,transform .2s; }
 .s-form-type-2__main button[type="submit"]:hover { background:#753875 !important; transform:translateY(-1px); }
 
@@ -121,12 +121,33 @@ h2, h3, h4 { margin-bottom: 20px; }
 #payment .ym-btn-pay{min-height:48px;padding:12px 22px!important;border:0!important;border-radius:24px!important;background:#904B90!important;color:#fff!important;font-weight:800!important;white-space:nowrap}
 #payment .ym-logo{grid-column:1/-1;display:block;margin:4px auto 0;max-width:114px;height:auto}
 @media(max-width:560px){#payment .ym-customer-info{grid-template-columns:1fr}#payment .ym-payment-btn-block{grid-template-columns:1fr}#payment .ym-btn-pay{width:100%}}
+
+/* Стили навигации и карточек в духе прежней версии bp-littera.tb.ru */
+.s-header-type-1__link-wrapper { gap:8px 14px; align-items:center; }
+.s-header-type-1__link-wrapper a, .s-header-type-1__link { font-family:'Inter',Arial,sans-serif; font-size:16px; font-weight:700; line-height:1.35; }
+.s-header-type-1__wrapper > a[data-i18n="cta.leaveRequest"] { font-family:'Inter',Arial,sans-serif; font-size:15px; }
+.messenger-grid { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px !important; max-width:900px; margin:0 auto; }
+#messenger-tiles { padding:36px 0 !important; }
+.s-form-type-2__main { max-width:520px; padding:30px; }
+#footer-customer p { font-family:'Inter',Arial,sans-serif; font-size:15px; font-weight:700; }
+/* Декоративная новогодняя гирлянда: лёгкая линия с разноцветными лампочками */
+.holiday-garland { position:absolute; z-index:3; top:0; left:0; right:0; height:58px; display:flex; justify-content:space-around; align-items:flex-start; padding:0 2.5%; pointer-events:none; }
+.holiday-garland:before { content:""; position:absolute; left:0; right:0; top:8px; height:26px; border-top:2px solid rgba(255,255,255,.82); border-radius:0 0 50% 50%; transform:rotate(1deg); }
+.holiday-garland span { position:relative; z-index:1; display:block; width:11px; height:15px; margin-top:23px; border-radius:50% 50% 45% 45%; background:#ffd166; box-shadow:0 0 9px 3px rgba(255,209,102,.72); }
+.holiday-garland span:nth-child(3n) { margin-top:31px; background:#ff5d73; box-shadow:0 0 9px 3px rgba(255,93,115,.65); }
+.holiday-garland span:nth-child(3n+1) { margin-top:27px; background:#8be28b; box-shadow:0 0 9px 3px rgba(139,226,139,.65); }
+.holiday-garland span:nth-child(4n) { background:#80d8ff; box-shadow:0 0 9px 3px rgba(128,216,255,.65); }
+#main { overflow:hidden; }
+#main .sb-container { padding-top:76px; }
+@media(max-width:640px){ .holiday-garland{height:44px;padding:0 1%;} .holiday-garland span{width:8px;height:11px;margin-top:20px;} .holiday-garland span:nth-child(3n){margin-top:25px;} #main .sb-container{padding-top:62px;} .s-form-type-2__main{padding:24px 18px;} }
+
 </style>
 </head>
 <body>
 <div class="site-wrapper">
 
 <section id="main">
+  <div class="holiday-garland" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <div class="sb-container">
     <h1><span data-i18n="hero.title">Бюро переводов</span> <span class="notranslate" data-brand="littera">Литтера</span><br><span data-i18n="hero.subtitle">Переводы с/на любые языки мира</span></h1>
     <p><b data-i18n="hero.text">Более 23 лет предлагаем услуги качественных переводов с/на языки всех народов мира с возможностью нотариального заверения</b></p>
@@ -261,7 +282,7 @@ h2, h3, h4 { margin-bottom: 20px; }
 <!-- ПЛИТКИ МЕССЕНДЖЕРОВ: компактные, с цветной заливкой -->
 <section id="messenger-tiles" style="background: #f7f8fa; padding: 50px 0;">
   <div class="sb-container">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+    <div class="messenger-grid">
       <a href="https://api.whatsapp.com/send?phone=79246033487" target="_blank" class="messenger-card wa">
         <span class="ico">💬</span>
         <span><div data-i18n="cta.writeWhatsapp">Написать в WhatsApp</div><div class="sub">+7 924 603-34-87</div></span>
@@ -333,7 +354,7 @@ h2, h3, h4 { margin-bottom: 20px; }
 
 <section id="footer-customer" style="background: #fff; padding: 30px 0; text-align: center;">
   <div class="sb-container">
-    <p><span data-i18n="about.lead">Бюро переводов</span> <span class="notranslate" data-brand="littera">Литтера</span></p>
+    <p><span data-i18n="about.lead">Бюро переводов</span> <span class="notranslate" data-brand="littera">Литтера</span> · 2026</p>
   </div>
 </section>
 
@@ -387,6 +408,39 @@ h2, h3, h4 { margin-bottom: 20px; }
     });
   }
 
+  /* Локализованное объяснение HTTP 405: статический хостинг не принимает POST. */
+  function litteraHttp405Message() {
+    var lang = window.LitteraI18n ? window.LitteraI18n.getLang() : 'ru';
+    var messages = {
+      ru:'Сервер не принимает отправку формы (HTTP 405). На текущем статическом хостинге обработчик PHP не запускается. Для отправки заявок нужен подключённый сервис форм или PHP-хостинг. Пока свяжитесь с нами через мессенджер.',
+      en:'The server does not accept form submissions (HTTP 405). PHP handlers do not run on the current static hosting. A form service or PHP-enabled hosting is required. Please contact us via a messenger for now.',
+      de:'Der Server akzeptiert keine Formularübermittlung (HTTP 405). Auf dem aktuellen statischen Hosting werden PHP-Skripte nicht ausgeführt. Erforderlich ist ein Formulardienst oder PHP-Hosting. Bitte kontaktieren Sie uns vorerst über einen Messenger.',
+      sk:'Server neprijíma odosielanie formulára (HTTP 405). Na aktuálnom statickom hostingu sa PHP nespúšťa. Je potrebná služba formulárov alebo hosting s PHP. Zatiaľ nás kontaktujte cez messenger.',
+      cs:'Server nepřijímá odeslání formuláře (HTTP 405). Na současném statickém hostingu se PHP nespouští. Je nutná služba formulářů nebo hosting s PHP. Zatím nás kontaktujte přes messenger.',
+      pl:'Serwer nie przyjmuje formularza (HTTP 405). Na obecnym hostingu statycznym PHP nie jest uruchamiane. Potrzebna jest usługa formularzy lub hosting z PHP. Na razie prosimy o kontakt przez komunikator.',
+      fr:'Le serveur refuse l’envoi du formulaire (HTTP 405). L’hébergement statique actuel n’exécute pas PHP. Un service de formulaires ou un hébergement PHP est nécessaire. Contactez-nous provisoirement par messagerie.',
+      es:'El servidor no acepta el envío del formulario (HTTP 405). El alojamiento estático actual no ejecuta PHP. Se necesita un servicio de formularios o alojamiento con PHP. Mientras tanto, contáctenos por mensajería.',
+      it:'Il server non accetta l’invio del modulo (HTTP 405). L’hosting statico attuale non esegue PHP. È necessario un servizio per moduli o un hosting con PHP. Nel frattempo, contattaci tramite messaggistica.',
+      zh:'服务器不接受表单提交（HTTP 405）。当前静态主机不运行 PHP。需要接入表单服务或支持 PHP 的主机。请暂时通过即时通讯联系我们。',
+      pt:'O servidor não aceita o envio do formulário (HTTP 405). O alojamento estático atual não executa PHP. É necessário um serviço de formulários ou alojamento com PHP. Contacte-nos entretanto por mensagem.',
+      nl:'De server accepteert geen formulierinzendingen (HTTP 405). De huidige statische hosting voert geen PHP uit. Er is een formulierdienst of PHP-hosting nodig. Neem voorlopig contact met ons op via een messenger.',
+      ro:'Serverul nu acceptă trimiterea formularului (HTTP 405). Găzduirea statică actuală nu execută PHP. Este necesar un serviciu de formulare sau hosting cu PHP. Între timp, contactați-ne prin mesagerie.',
+      hu:'A szerver nem fogadja az űrlap elküldését (HTTP 405). A jelenlegi statikus tárhely nem futtat PHP-t. Űrlapszolgáltatásra vagy PHP-t támogató tárhelyre van szükség. Addig üzenetküldőn keressen minket.',
+      bg:'Сървърът не приема изпращане на формуляра (HTTP 405). Текущият статичен хостинг не изпълнява PHP. Необходима е услуга за формуляри или PHP хостинг. Засега се свържете с нас чрез месинджър.',
+      el:'Ο διακομιστής δεν δέχεται την υποβολή της φόρμας (HTTP 405). Η τρέχουσα στατική φιλοξενία δεν εκτελεί PHP. Απαιτείται υπηρεσία φορμών ή φιλοξενία με PHP. Προς το παρόν επικοινωνήστε μαζί μας μέσω μηνυμάτων.',
+      tr:'Sunucu form gönderimini kabul etmiyor (HTTP 405). Mevcut statik barındırma PHP çalıştırmıyor. Bir form hizmeti veya PHP destekli barındırma gerekiyor. Şimdilik bizimle mesajlaşma uygulaması üzerinden iletişime geçin.',
+      ja:'サーバーがフォーム送信を受け付けません（HTTP 405）。現在の静的ホスティングでは PHP は実行されません。フォームサービスまたは PHP 対応ホスティングが必要です。ひとまずメッセンジャーでご連絡ください。',
+      ko:'서버가 양식 제출을 허용하지 않습니다(HTTP 405). 현재 정적 호스팅에서는 PHP가 실행되지 않습니다. 양식 서비스 또는 PHP 호스팅이 필요합니다. 우선 메신저로 문의해 주세요.',
+      ar:'لا يقبل الخادم إرسال النموذج (HTTP 405). الاستضافة الثابتة الحالية لا تشغّل PHP. يلزم استخدام خدمة نماذج أو استضافة تدعم PHP. يُرجى التواصل معنا مؤقتًا عبر تطبيق المراسلة.',
+      sv:'Servern tar inte emot formulär (HTTP 405). Det nuvarande statiska webbhotellet kör inte PHP. En formulärtjänst eller PHP-hosting krävs. Kontakta oss tills vidare via en meddelandetjänst.',
+      da:'Serveren accepterer ikke formularafsendelse (HTTP 405). Den nuværende statiske hosting kører ikke PHP. Der kræves en formularservice eller PHP-hosting. Kontakt os indtil videre via en messenger.',
+      no:'Serveren godtar ikke skjemainnsending (HTTP 405). Den nåværende statiske hostingen kjører ikke PHP. En skjematjeneste eller PHP-hosting er nødvendig. Kontakt oss via en meldingstjeneste foreløpig.',
+      fi:'Palvelin ei hyväksy lomakkeen lähetystä (HTTP 405). Nykyinen staattinen hosting ei suorita PHP:tä. Tarvitaan lomakepalvelu tai PHP-hosting. Ota toistaiseksi yhteyttä viestisovelluksella.',
+      hr:'Poslužitelj ne prihvaća slanje obrasca (HTTP 405). Trenutačni statički hosting ne pokreće PHP. Potrebna je usluga obrazaca ili PHP hosting. Za sada nam se javite putem aplikacije za poruke.'
+    };
+    return messages[lang] || messages.en;
+  }
+
   /* Отправка формы: надёжная обработка ошибок */
   var form = document.querySelector('form[name="littera-contact"]');
   if (form && !form.dataset.ajaxBound) {
@@ -399,7 +453,7 @@ h2, h3, h4 { margin-bottom: 20px; }
       e.preventDefault();
       if (successEl) successEl.style.display = 'none';
       if (errorEl) errorEl.style.display = 'none';
-      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Отправка...'; }
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = (window.LitteraI18n && window.LitteraI18n.getLang() !== 'ru') ? 'Sending…' : 'Отправка...'; }
 
       var fd = new FormData(form);
       var langInput = form.querySelector('[data-i18n-lang]');
@@ -412,6 +466,7 @@ h2, h3, h4 { margin-bottom: 20px; }
       })
       .then(function (r) {
         return r.text().then(function (txt) {
+          if (r.status === 405) throw new Error(litteraHttp405Message());
           var data;
           try { data = JSON.parse(txt); } catch (err) { throw new Error('Сервер вернул некорректный ответ (HTTP ' + r.status + ').'); }
           if (!r.ok) throw new Error((data && data.message) || ('HTTP ' + r.status));
@@ -429,7 +484,7 @@ h2, h3, h4 { margin-bottom: 20px; }
         if (errorEl) { errorEl.textContent = (err && err.message) ? err.message : 'Во время отправки произошла ошибка. Попробуйте еще раз.'; errorEl.style.display = 'block'; }
       })
       .finally(function () {
-        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Отправить'; }
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = (window.LitteraI18n && window.LitteraI18n.t) ? window.LitteraI18n.t('form.submit') : 'Отправить'; }
       });
     });
   }
