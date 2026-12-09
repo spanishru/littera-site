@@ -9,7 +9,13 @@
 <style>
 html { scroll-behavior: smooth; }
 body { background: #1b1b1b !important; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; }
-#main { margin: 0; padding: 0; width: 100%; min-height: 100vh; background: url('https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/patterns/d527a55b-0150-48f8-a69c-3abd9f033950/d527a55b-0150-48f8-a69c-3abd9f033950-320201.jpg') center/cover no-repeat; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; position: relative; }
+
+/* ---------- Главный экран ---------- */
+#main {
+  margin: 0; padding: 0; width: 100%; min-height: 100vh;
+  background: url('https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/patterns/d527a55b-0150-48f8-a69c-3abd9f033950/d527a55b-0150-48f8-a69c-3abd9f033950-320201.jpg') center/cover no-repeat;
+  display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; position: relative;
+}
 #main .sb-container { width: 100%; max-width: 800px; padding: 40px 15px; }
 #main h1 { font-size: clamp(32px, 5vw, 56px); margin-bottom: 20px; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
 #main p { font-size: clamp(16px, 2vw, 20px); text-shadow: 0 1px 5px rgba(0,0,0,0.8); }
@@ -18,9 +24,15 @@ body { background: #1b1b1b !important; margin: 0; padding: 0; font-family: 'Nuni
 .s-main-type-3__buttons a:nth-child(2) { background: transparent; border-color: rgba(255,255,255,0.56); }
 .step-scroll { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); cursor: pointer; }
 .step-scroll-arrow { border: solid #fff; border-width: 0 3px 3px 0; display: inline-block; padding: 5px; transform: rotate(45deg); }
-.s-header-type-1 { background: #fff; padding: 10px 0; position: relative; z-index: 10; }
+
+/* ---------- Шапка ---------- */
+.s-header-type-1 { background: #fff; padding: 14px 0; position: relative; z-index: 10; }
 .s-header-type-1__wrapper { display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding: 0 15px; gap: 20px; }
-.sb-logotype-wrapper img { max-height: 80px; }
+
+/* Логотип в 2 раза больше, отдельный контейнер, не налезает на фон */
+.sb-logotype-wrapper { display: flex; align-items: center; flex-shrink: 0; max-width: 220px; }
+.sb-logotype-wrapper img { display: block; height: 160px; width: auto; max-width: 100%; object-fit: contain; }
+
 .s-header-type-1__link-wrapper { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; justify-content: center; }
 .s-header-type-1__link { text-decoration: none; color: #333; white-space: nowrap; }
 .littera-lang-wrapper { position: relative; }
@@ -29,13 +41,26 @@ body { background: #1b1b1b !important; margin: 0; padding: 0; font-family: 'Nuni
 .littera-lang-wrapper.is-active .littera-lang-dropdown { display: block; }
 .littera-lang-dropdown a { display: block; padding: 10px 16px; color: #333; text-decoration: none; }
 .littera-lang-dropdown a:hover { background: #f0f0f0; }
-.s-about-type-2, .s-advantages-type-9, .s-product-list-type-1, #service-pages, .s-contacts-extensible-type-2 { background: #fff; padding: 60px 0; }
+
+/* ---------- Общие секции ---------- */
 .sb-container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
 h2, h3, h4 { margin-bottom: 20px; }
-.s-advantages-type-9__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-.s-product-list-type-1__item { border-bottom: 1px solid #eee; padding: 20px 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+
+/* Центрируем всё содержимое секций */
+.s-about-type-2, .s-advantages-type-9, .s-product-list-type-1, #service-pages,
+.s-contacts-extensible-type-2, #messenger-tiles, #call-to-action-6, #company-card,
+#payment, #footer-customer { text-align: center; }
+.s-about-type-2, .s-advantages-type-9, .s-product-list-type-1, #service-pages, .s-contacts-extensible-type-2 { background: #fff; padding: 60px 0; }
+
+.s-advantages-type-9__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; justify-items: center; }
+.s-product-list-type-1__item {
+  border-bottom: 1px solid #eee; padding: 20px 0;
+  display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+}
 .s-product-list-type-1__price { font-weight: bold; white-space: nowrap; }
 #service-pages a { display: block; padding: 18px; background: #f9f9f9; border-radius: 10px; text-decoration: none; color: #333; margin-bottom: 10px; }
+
+/* ---------- Форма ---------- */
 .s-form-type-2 { padding: 60px 0; background: url('https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/patterns/2e0feee7-0cbb-492f-9624-6140cab9c283/2e0feee7-0cbb-492f-9624-6140cab9c283-320214.jpg') center/cover no-repeat; }
 .s-form-type-2__main { background: #fff; max-width: 800px; margin: 0 auto; padding: 40px; border-radius: 18px; }
 .input-group { position: relative; margin-bottom: 20px; }
@@ -46,19 +71,37 @@ h2, h3, h4 { margin-bottom: 20px; }
 .file-input-wrapper { position: relative; margin-bottom: 10px; }
 .file-input-btn { display: block; padding: 12px; background: #f4f4f4; border: 1px dashed #ccc; border-radius: 8px; text-align: center; cursor: pointer; }
 .file-input-wrapper input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
-#scrollToTopBtn, #scrollToBottomBtn { display: none; position: fixed; right: 26px; width: 52px; height: 52px; background: #904B90; color: #fff; border: none; border-radius: 50%; cursor: pointer; font-size: 24px; z-index: 999; box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+
+/* ---------- Кнопки вверх/вниз (жирные, скруглённые «таблетки», как «Оставить заявку») ---------- */
+#scrollToTopBtn, #scrollToBottomBtn {
+  display: none; position: fixed; right: 26px;
+  width: auto; min-width: 72px; height: 48px; padding: 0 18px;
+  background: #904B90; color: #fff; border: none; border-radius: 24px;
+  cursor: pointer; font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 800;
+  letter-spacing: 1px; z-index: 999; box-shadow: 0 4px 10px rgba(0,0,0,.3);
+  display: flex; align-items: center; justify-content: center;
+}
 #scrollToTopBtn { bottom: 88px; }
 #scrollToBottomBtn { bottom: 26px; }
+#scrollToTopBtn:hover, #scrollToBottomBtn:hover { background: #7a3e7a; }
 
-/* Стили для плиток мессенджеров */
-.messenger-card:hover {
-  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-  border-color: #904B90 !important;
-  transform: translateY(-2px);
-}
+/* ---------- Плитки мессенджеров (компактные, с цветной заливкой) ---------- */
 .messenger-card {
-  transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s !important;
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; border-radius: 10px;
+  text-decoration: none; color: #fff !important;
+  border: none; font-size: 14px; font-weight: 700;
+  transition: transform .2s, box-shadow .2s, filter .2s;
 }
+.messenger-card:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 8px 20px rgba(0,0,0,.15); }
+.messenger-card .ico { font-size: 20px; line-height: 1; }
+.messenger-card .sub { font-size: 11px; font-weight: 500; opacity: .85; }
+.messenger-card.wa { background: #25D366; }
+.messenger-card.tg { background: #229ED9; }
+.messenger-card.vb { background: #7360F2; }
+.messenger-card.mx { background: #904B90; }
+.messenger-card.wc { background: #07C160; }
+.messenger-card.em { background: #c62828; }
 </style>
 </head>
 <body>
@@ -180,7 +223,7 @@ h2, h3, h4 { margin-bottom: 20px; }
     <form name="littera-contact" action="https://bplittera.rf.gd/send.php" enctype="multipart/form-data" method="POST" class="s-form-type-2__main">
       <input type="hidden" name="lang" value="ru" data-i18n-lang>
       <h3 data-i18n="form.title">Задайте свой вопрос здесь</h3>
-      
+
       <div class="input-group"><input type="text" name="name" placeholder=" " data-i18n-placeholder="form.name"><label data-i18n="form.name">Имя</label></div>
       <div class="input-group"><input type="tel" name="phone" required placeholder=" " data-i18n-placeholder="form.phone"><label data-i18n="form.phone">Телефон</label></div>
       <div class="input-group"><input type="email" name="email" placeholder=" " data-i18n-placeholder="form.email"><label data-i18n="form.email">Email</label></div>
@@ -212,82 +255,69 @@ h2, h3, h4 { margin-bottom: 20px; }
   </div>
 </section>
 
-<!-- БЛОК ПЛИТОК МЕССЕНДЖЕРОВ -->
-<section id="messenger-tiles" style="background: #f7f8fa; padding: 60px 0;">
+<!-- ПЛИТКИ МЕССЕНДЖЕРОВ: компактные, с цветной заливкой -->
+<section id="messenger-tiles" style="background: #f7f8fa; padding: 50px 0;">
   <div class="sb-container">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
-      <a href="https://api.whatsapp.com/send?phone=79246033487" target="_blank" class="messenger-card" style="display: flex; align-items: center; gap: 16px; padding: 20px; background: #fff; border-radius: 12px; text-decoration: none; color: #333; border: 1px solid #e5e7eb;">
-        <div style="font-size: 28px; color: #25D366;">💬</div>
-        <div>
-          <div style="font-weight: 600; font-size: 16px;" data-i18n="cta.writeWhatsapp">Написать в WhatsApp</div>
-          <div style="font-size: 13px; color: #888;">+7 924 603-34-87</div>
-        </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+      <a href="https://api.whatsapp.com/send?phone=79246033487" target="_blank" class="messenger-card wa">
+        <span class="ico">💬</span>
+        <span><div data-i18n="cta.writeWhatsapp">Написать в WhatsApp</div><div class="sub">+7 924 603-34-87</div></span>
       </a>
-      <a href="https://t.me/bplittera" target="_blank" class="messenger-card" style="display: flex; align-items: center; gap: 16px; padding: 20px; background: #fff; border-radius: 12px; text-decoration: none; color: #333; border: 1px solid #e5e7eb;">
-        <div style="font-size: 28px; color: #0088cc;">✈️</div>
-        <div>
-          <div style="font-weight: 600; font-size: 16px;" data-i18n="cta.writeTelegram">Написать в Telegram</div>
-          <div style="font-size: 13px; color: #888;">@bplittera</div>
-        </div>
+      <a href="https://t.me/bplittera" target="_blank" class="messenger-card tg">
+        <span class="ico">✈️</span>
+        <span><div data-i18n="cta.writeTelegram">Написать в Telegram</div><div class="sub">@bplittera</div></span>
       </a>
-      <a href="viber://chat?number=%2B79246033487" target="_blank" class="messenger-card" style="display: flex; align-items: center; gap: 16px; padding: 20px; background: #fff; border-radius: 12px; text-decoration: none; color: #333; border: 1px solid #e5e7eb;">
-        <div style="font-size: 28px; color: #7360F2;">📞</div>
-        <div>
-          <div style="font-weight: 600; font-size: 16px;" data-i18n="cta.writeViber">Написать в Viber</div>
-          <div style="font-size: 13px; color: #888;">+7 924 603-34-87</div>
-        </div>
+      <a href="viber://chat?number=%2B79246033487" target="_blank" class="messenger-card vb">
+        <span class="ico">📞</span>
+        <span><div data-i18n="cta.writeViber">Написать в Viber</div><div class="sub">+7 924 603-34-87</div></span>
       </a>
-      <a href="https://max.ru/u/f9LHodD0cOK2jtJ7Z84fDNEfv90saKnwfuygN4xUXvLGX0BVg1utsqWq-74?clckid=c0783a1a" target="_blank" class="messenger-card" style="display: flex; align-items: center; gap: 16px; padding: 20px; background: #fff; border-radius: 12px; text-decoration: none; color: #333; border: 1px solid #e5e7eb;">
-        <div style="font-size: 28px; color: #904B90;">🟣</div>
-        <div>
-          <div style="font-weight: 600; font-size: 16px;" data-i18n="cta.writeMax">Написать в MAX</div>
-          <div style="font-size: 13px; color: #888;">Официальный чат</div>
-        </div>
+      <a href="https://max.ru/u/f9LHodD0cOK2jtJ7Z84fDNEfv90saKnwfuygN4xUXvLGX0BVg1utsqWq-74?clckid=c0783a1a" target="_blank" class="messenger-card mx">
+        <span class="ico">🟣</span>
+        <span><div data-i18n="cta.writeMax">Написать в MAX</div><div class="sub">Официальный чат</div></span>
       </a>
-      <a href="weixin://dl/chat?wxid_7f12v4r3698l22" target="_blank" class="messenger-card" style="display: flex; align-items: center; gap: 16px; padding: 20px; background: #fff; border-radius: 12px; text-decoration: none; color: #333; border: 1px solid #e5e7eb;">
-        <div style="font-size: 28px; color: #07C160;">🟢</div>
-        <div>
-          <div style="font-weight: 600; font-size: 16px;" data-i18n="cta.writeWechat">Написать в WeChat</div>
-          <div style="font-size: 13px; color: #888;">WeChat ID: 7f12v4r</div>
-        </div>
+      <a href="weixin://dl/chat?wxid_7f12v4r3698l22" target="_blank" class="messenger-card wc">
+        <span class="ico">🟢</span>
+        <span><div data-i18n="cta.writeWechat">Написать в WeChat</div><div class="sub">WeChat ID: 7f12v4r</div></span>
       </a>
-      <a href="mailto:perevod_littera@bk.ru" class="messenger-card" style="display: flex; align-items: center; gap: 16px; padding: 20px; background: #fff; border-radius: 12px; text-decoration: none; color: #333; border: 1px solid #e5e7eb;">
-        <div style="font-size: 28px; color: #c62828;">✉️</div>
-        <div>
-          <div style="font-weight: 600; font-size: 16px;" data-i18n="cta.writeEmail">Отправить письмо нам на почту</div>
-          <div style="font-size: 13px; color: #888;">perevod_littera@bk.ru</div>
-        </div>
+      <a href="mailto:perevod_littera@bk.ru" class="messenger-card em">
+        <span class="ico">✉️</span>
+        <span><div data-i18n="cta.writeEmail">Отправить письмо нам на почту</div><div class="sub">perevod_littera@bk.ru</div></span>
       </a>
     </div>
   </div>
 </section>
 
-<!-- БЛОК КНОПОК CTA (Политика + Оплата) -->
-<section class="s-call-to-action-type-1" id="call-to-action-6" style="background: #fff; padding: 60px 0;">
+<!-- CTA: Политика + Оплата -->
+<section class="s-call-to-action-type-1" id="call-to-action-6" style="background: #fff; padding: 50px 0;">
   <div class="sb-container" style="text-align: center;">
     <button class="privacy-btn" type="button" style="padding: 14px 30px; background: #111; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; margin: 10px;" data-i18n="privacy.button">Политика конфиденциальности</button>
     <a href="#payment" style="padding: 14px 30px; background: transparent; border: 1px solid #111; color: #111; border-radius: 8px; cursor: pointer; font-size: 16px; margin: 10px; text-decoration: none; display: inline-block;" data-i18n="pay.button">Оплатить услуги картой прямо на сайте</a>
   </div>
 </section>
+
+<!-- РЕКВИЗИТЫ (полные) -->
 <section id="company-card" style="background: #111; color: #fff; padding: 60px 0;">
-  <div class="sb-container">
+  <div class="sb-container" style="text-align: center;">
     <button class="requisites-hide-button" type="button" style="padding: 10px 16px; background: transparent; border: 1px solid #fff; color: #fff; border-radius: 8px; cursor: pointer; margin-bottom: 20px;">Скрыть реквизиты ×</button>
     <div id="requisites-content" style="display: none;">
       <h2 data-i18n="requisites.title">Реквизиты</h2>
-      <table style="width: 100%; border-collapse: collapse;">
-        <tr><td style="padding: 8px; border-bottom: 1px solid #333;" data-i18n="requisites.organization">Организация</td><td style="padding: 8px; border-bottom: 1px solid #333;">Бюро переводов Литтера</td></tr>
+      <table style="width: 100%; border-collapse: collapse; text-align: left; margin: 0 auto;">
+        <tr><td style="padding: 8px; border-bottom: 1px solid #333;">Юридический адрес организации</td><td style="padding: 8px; border-bottom: 1px solid #333;">664013, РОССИЯ, ИРКУТСКАЯ ОБЛ, Г ИРКУТСК, УЛИЦА МИЧУРИНА, 7/2</td></tr>
         <tr><td style="padding: 8px; border-bottom: 1px solid #333;" data-i18n="requisites.inn">ИНН</td><td style="padding: 8px; border-bottom: 1px solid #333;">381108453254</td></tr>
         <tr><td style="padding: 8px; border-bottom: 1px solid #333;" data-i18n="requisites.ogrn">ОГРН/ОГРНИП</td><td style="padding: 8px; border-bottom: 1px solid #333;">320385000014820</td></tr>
-        <tr><td style="padding: 8px; border-bottom: 1px solid #333;" data-i18n="requisites.account">Счёт</td><td style="padding: 8px; border-bottom: 1px solid #333;">40802810018350060234</td></tr>
-        <tr><td style="padding: 8px; border-bottom: 1px solid #333;" data-i18n="requisites.bik">БИК</td><td style="padding: 8px; border-bottom: 1px solid #333;">042520607</td></tr>
-        <tr><td style="padding: 8px; border-bottom: 1px solid #333;" data-i18n="requisites.bankName">Наименование Банка</td><td style="padding: 8px; border-bottom: 1px solid #333;" data-i18n="requisites.bankNameValue">БАЙКАЛЬСКИЙ БАНК ПАО СБЕРБАНК</td></tr>
-        <tr><td style="padding: 8px; border-bottom: 1px solid #333;" data-i18n="requisites.ks">К/С</td><td style="padding: 8px; border-bottom: 1px solid #333;">30101810900000000607</td></tr>
+        <tr><td style="padding: 8px; border-bottom: 1px solid #333;">КПП</td><td style="padding: 8px; border-bottom: 1px solid #333;">—</td></tr>
+        <tr><td style="padding: 8px; border-bottom: 1px solid #333;" data-i18n="requisites.account">Расчётный счёт</td><td style="padding: 8px; border-bottom: 1px solid #333;">40802810018350060234</td></tr>
+        <tr><td style="padding: 8px; border-bottom: 1px solid #333;" data-i18n="requisites.bankName">Банк</td><td style="padding: 8px; border-bottom: 1px solid #333;" data-i18n="requisites.bankNameValue">БАЙКАЛЬСКИЙ БАНК ПАО СБЕРБАНК</td></tr>
+        <tr><td style="padding: 8px; border-bottom: 1px solid #333;">Юридический адрес банка</td><td style="padding: 8px; border-bottom: 1px solid #333;">Россия, Москва, 117312, ул. Вавилова, д.19</td></tr>
+        <tr><td style="padding: 8px; border-bottom: 1px solid #333;" data-i18n="requisites.ks">Корр. счёт банка</td><td style="padding: 8px; border-bottom: 1px solid #333;">30101810900000000607</td></tr>
+        <tr><td style="padding: 8px; border-bottom: 1px solid #333;">ИНН банка</td><td style="padding: 8px; border-bottom: 1px solid #333;">7707083893</td></tr>
+        <tr><td style="padding: 8px; border-bottom: 1px solid #333;" data-i18n="requisites.bik">БИК банка</td><td style="padding: 8px; border-bottom: 1px solid #333;">042520607</td></tr>
       </table>
     </div>
   </div>
 </section>
 
-<!-- БЛОК ОПЛАТЫ ЮKASSA -->
+<!-- ОПЛАТА ЮKASSA (исправленная форма) -->
 <section id="payment" style="background: #f7f8fa; padding: 60px 0;">
   <div class="sb-container">
     <h2 style="text-align: center; margin-bottom: 20px;" data-i18n="pay.title">Оплата услуг</h2>
@@ -295,12 +325,12 @@ h2, h3, h4 { margin-bottom: 20px; }
       <form accept-charset="utf-8" action="https://yookassa.ru/integration/simplepay/payment" class="yoomoney-payment-form" method="post" target="_blank">
         <div class="ym-customer-info">
           <label style="display: block; margin-bottom: 5px; font-size: 14px;">О покупателе</label>
-          <input class="ym-input" name="cps_email" placeholder="Email" type="text" value="" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
-          <input class="ym-input" name="cps_phone" placeholder="Телефон" type="text" value="" style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+          <input class="ym-input" name="cps_email" placeholder="Email" type="email" value="" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+          <input class="ym-input" name="cps_phone" placeholder="Телефон" type="tel" value="" style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
         </div>
         <input name="sumEqualPrice" type="hidden" value="true">
         <div class="ym-payment-btn-block" style="display: flex; gap: 10px; align-items: center;">
-          <input class="ym-input ym-sum-input" name="sum" placeholder="Сумма" step="any" type="number" required style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 6px;">
+          <input class="ym-input ym-sum-input" name="sum" placeholder="Сумма" step="0.01" min="1" type="number" required style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 6px;">
           <button type="submit" class="ym-btn-pay" style="background: #904B90; color: #fff; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-weight: 600;">
             <span data-i18n="pay.pay">Заплатить</span>
           </button>
@@ -326,17 +356,20 @@ h2, h3, h4 { margin-bottom: 20px; }
 <button id="scrollToTopBtn" type="button" title="Наверх">↑</button>
 <button id="scrollToBottomBtn" type="button" title="Вниз">↓</button>
 
-<!-- МОДАЛЬНОЕ ОКНО (Политика конфиденциальности) -->
+<!-- ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ (полный текст) -->
 <div id="privacy-popup" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 10000; align-items: center; justify-content: center;">
   <div style="background: #fff; max-width: 800px; width: 90%; max-height: 80vh; overflow-y: auto; padding: 30px; border-radius: 12px; position: relative;">
     <button id="close-privacy" style="position: absolute; top: 15px; right: 15px; font-size: 24px; background: none; border: none; cursor: pointer; color: #333;">✕</button>
     <h3 data-i18n="privacy.title" style="margin-top: 0;">Политика конфиденциальности Бюро переводов Литтера</h3>
-    <p data-i18n="privacy.text">Я даю согласие Бюро переводов Литтера (далее — Компания) на обработку всех моих персональных данных...</p>
+    <p style="font-size: 15px; line-height: 1.6;">Я даю согласие Бюро переводов Литтера (далее — Компания) на обработку всех моих персональных данных, указанных мной при оформлении заказа, любыми способами, в том числе третьими лицами, в том числе воспроизведение, электронное копирование, обезличивание, блокирование, уничтожение, а также вышеуказанную обработку иных моих персональных данных, полученных в результате их обработки, в любых целях, прямо или косвенно связанных с предложением иных продуктов Компании, и направления мне информации о новых продуктах и услугах Компании и/или его контрагентов.</p>
+    <p style="font-size: 15px; line-height: 1.6;">Указанное согласие дано на срок 5 лет, а в случае его отзыва обработка моих персональных данных должна быть прекращена Компанией и/или третьими лицами и данные уничтожены при условии расторжения Договора, но в любом случае не позднее 1 (одного) года с даты прекращения действия Договора.</p>
+    <p style="font-size: 15px; line-height: 1.6;">Я даю согласие на получение мной рекламы, рассылки, в том числе по сети подвижной радиотелефонной связи, от Компании, его контрагентов и аффилированных лиц.</p>
   </div>
 </div>
 
 <script>
 (function () {
+  /* Переключатель языков */
   var langWrapper = document.querySelector('.littera-lang-wrapper');
   if (langWrapper) {
     document.addEventListener('click', function (e) {
@@ -352,12 +385,13 @@ h2, h3, h4 { margin-bottom: 20px; }
     }
   }
 
+  /* Счётчик выбранных файлов */
   var fileInput = document.getElementById('form-attachments');
   var fileDisplay = document.getElementById('file-name-display');
   if (fileInput && fileDisplay) {
     fileInput.addEventListener('change', function () {
       if (this.files && this.files.length > 0) {
-        var label = (window.LitteraI18n && window.LitteraI18n.formatFileCount) ? window.LitteraI18n.formatFileCount(this.files.length) : (this.files.length + ' file(s)');
+        var label = (window.LitteraI18n && window.LitteraI18n.formatFileCount) ? window.LitteraI18n.formatFileCount(this.files.length) : (this.files.length + ' файл(ов)');
         fileDisplay.textContent = label;
         fileDisplay.style.color = '#0a7f3f';
       } else {
@@ -367,6 +401,7 @@ h2, h3, h4 { margin-bottom: 20px; }
     });
   }
 
+  /* Отправка формы: надёжная обработка ошибок */
   var form = document.querySelector('form[name="littera-contact"]');
   if (form && !form.dataset.ajaxBound) {
     form.dataset.ajaxBound = '1';
@@ -378,24 +413,25 @@ h2, h3, h4 { margin-bottom: 20px; }
       e.preventDefault();
       if (successEl) successEl.style.display = 'none';
       if (errorEl) errorEl.style.display = 'none';
-      if (submitBtn) submitBtn.disabled = true;
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Отправка...'; }
 
       var fd = new FormData(form);
       var langInput = form.querySelector('[data-i18n-lang]');
       if (langInput && window.LitteraI18n) langInput.value = window.LitteraI18n.getLang();
 
-      fetch(form.action || '/send.php', {
+      fetch(form.action, {
         method: 'POST',
         body: fd,
-        headers: { 'Accept': 'application/json' }
+        headers: { 'Accept': 'application/json, text/plain, */*' }
       })
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
-        var ct = r.headers.get('content-type') || '';
-        return ct.indexOf('application/json') !== -1 ? r.json() : { ok: true };
+        return r.text().then(function (txt) {
+          try { return JSON.parse(txt); } catch (err) { return { ok: true, raw: txt }; }
+        });
       })
       .then(function (res) {
-        if (res && res.ok === false) throw new Error('Server error');
+        if (res && res.ok === false) throw new Error((res && res.error) || 'Server error');
         if (successEl) successEl.style.display = 'block';
         form.reset();
         if (fileDisplay) { fileDisplay.textContent = 'Файл не выбран'; fileDisplay.style.color = '#666'; }
@@ -405,11 +441,12 @@ h2, h3, h4 { margin-bottom: 20px; }
         if (errorEl) errorEl.style.display = 'block';
       })
       .finally(function () {
-        if (submitBtn) submitBtn.disabled = false;
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Отправить'; }
       });
     });
   }
 
+  /* Реквизиты */
   var hideBtn = document.querySelector('.requisites-hide-button');
   var reqContent = document.getElementById('requisites-content');
   if (hideBtn && reqContent) {
@@ -422,19 +459,21 @@ h2, h3, h4 { margin-bottom: 20px; }
     });
   }
 
+  /* Кнопки вверх/вниз */
   var topBtn = document.getElementById('scrollToTopBtn');
   var bottomBtn = document.getElementById('scrollToBottomBtn');
   function updateScrollButtons() {
     var y = window.pageYOffset;
     var max = document.body.scrollHeight - window.innerHeight;
-    if (topBtn) topBtn.style.display = y > 250 ? 'block' : 'none';
-    if (bottomBtn) bottomBtn.style.display = (max - y) > 250 ? 'block' : 'none';
+    if (topBtn) topBtn.style.display = y > 250 ? 'flex' : 'none';
+    if (bottomBtn) bottomBtn.style.display = (max - y) > 250 ? 'flex' : 'none';
   }
   window.addEventListener('scroll', updateScrollButtons);
   updateScrollButtons();
   if (topBtn) topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
   if (bottomBtn) bottomBtn.addEventListener('click', function () { window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); });
 
+  /* Стрелка вниз на главном экране */
   var downControl = document.querySelector('.step-scroll');
   if (downControl) {
     downControl.addEventListener('click', function () {
@@ -442,28 +481,28 @@ h2, h3, h4 { margin-bottom: 20px; }
       if (next) next.scrollIntoView({ behavior: 'smooth' });
     });
   }
-})();
-// Логика для всплывающего окна политики
-var privacyBtn = document.querySelector('.privacy-btn');
-var privacyPopup = document.getElementById('privacy-popup');
-var closePrivacy = document.getElementById('close-privacy');
 
-if (privacyBtn && privacyPopup) {
-  privacyBtn.addEventListener('click', function (e) {
-    e.preventDefault();
-    privacyPopup.style.display = 'flex';
-  });
-}
-if (closePrivacy) {
-  closePrivacy.addEventListener('click', function () {
-    privacyPopup.style.display = 'none';
-  });
-}
-if (privacyPopup) {
-  privacyPopup.addEventListener('click', function (e) {
-    if (e.target === privacyPopup) privacyPopup.style.display = 'none';
-  });
-}
+  /* Модалка политики */
+  var privacyBtn = document.querySelector('.privacy-btn');
+  var privacyPopup = document.getElementById('privacy-popup');
+  var closePrivacy = document.getElementById('close-privacy');
+  if (privacyBtn && privacyPopup) {
+    privacyBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      privacyPopup.style.display = 'flex';
+    });
+  }
+  if (closePrivacy) {
+    closePrivacy.addEventListener('click', function () {
+      privacyPopup.style.display = 'none';
+    });
+  }
+  if (privacyPopup) {
+    privacyPopup.addEventListener('click', function (e) {
+      if (e.target === privacyPopup) privacyPopup.style.display = 'none';
+    });
+  }
+})();
 </script>
 <script src="/assets/js/littera-i18n.js"></script>
 </body>
