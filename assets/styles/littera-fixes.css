@@ -1,0 +1,98 @@
+/* Littera: homepage polish */
+#main { overflow: hidden; }
+#main .sb-container { position: relative; z-index: 2; max-width: 960px; }
+#main h1 {
+  font-size: clamp(38px, 5.2vw, 66px);
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  margin: 0 0 16px;
+}
+#main p {
+  max-width: 850px;
+  margin: 0 auto;
+  font-size: clamp(19px, 2.15vw, 25px);
+  line-height: 1.45;
+  font-weight: 500;
+}
+#about h4 { font-size: clamp(21px, 2.1vw, 27px); line-height: 1.35; }
+#about p, #advantages p, #contacts-extensible p {
+  font-size: 17px;
+  line-height: 1.55;
+}
+#about .sb-container, #advantages .sb-container { max-width: 1050px; }
+#about p { max-width: 900px; margin-left: auto; margin-right: auto; }
+#advantages .s-advantages-type-9__list { gap: 14px; }
+#advantages .s-advantages-type-9__list p { font-size: 17px; }
+.s-product-list-type-1__item { border: 0 !important; padding: 14px 0; }
+#company-card table td { border-bottom: 0 !important; }
+#company-card table tr + tr td { border-top: 0 !important; }
+
+/* Festive garland */
+.holiday-garland {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 82px;
+  pointer-events: none;
+}
+.holiday-garland::before {
+  content: "";
+  position: absolute;
+  left: -2%;
+  top: -25px;
+  width: 104%;
+  height: 82px;
+  border-bottom: 2px solid rgba(255,255,255,.82);
+  border-radius: 0 0 50% 50%;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.28));
+}
+.holiday-garland span {
+  position: absolute;
+  display: block;
+  width: 10px;
+  height: 15px;
+  top: 27px;
+  border-radius: 50% 50% 45% 45%;
+  background: #f7d45c;
+  box-shadow: 0 0 7px 2px currentColor, 0 0 17px 3px currentColor;
+  color: #f7d45c;
+  transform-origin: 50% -8px;
+  animation: littera-garland-glow 2.2s ease-in-out infinite alternate;
+}
+.holiday-garland span:nth-child(1) {left:2%;top:30px;color:#ffdc62;background:#ffdc62}
+.holiday-garland span:nth-child(2) {left:6.5%;top:38px;color:#ff6b6b;background:#ff6b6b;animation-delay:.2s}
+.holiday-garland span:nth-child(3) {left:11%;top:44px;color:#75e69a;background:#75e69a;animation-delay:.5s}
+.holiday-garland span:nth-child(4) {left:15.5%;top:48px;color:#75c7ff;background:#75c7ff;animation-delay:.8s}
+.holiday-garland span:nth-child(5) {left:20%;top:51px;color:#ffdc62;background:#ffdc62;animation-delay:.3s}
+.holiday-garland span:nth-child(6) {left:24.5%;top:54px;color:#ff6b6b;background:#ff6b6b;animation-delay:.7s}
+.holiday-garland span:nth-child(7) {left:29%;top:56px;color:#75e69a;background:#75e69a;animation-delay:.1s}
+.holiday-garland span:nth-child(8) {left:33.5%;top:57px;color:#75c7ff;background:#75c7ff;animation-delay:.6s}
+.holiday-garland span:nth-child(9) {left:38%;top:58px;color:#ffdc62;background:#ffdc62;animation-delay:.4s}
+.holiday-garland span:nth-child(10) {left:42.5%;top:59px;color:#ff6b6b;background:#ff6b6b;animation-delay:.9s}
+.holiday-garland span:nth-child(11) {left:47%;top:59px;color:#75e69a;background:#75e69a;animation-delay:.2s}
+.holiday-garland span:nth-child(12) {left:51.5%;top:59px;color:#75c7ff;background:#75c7ff;animation-delay:.5s}
+.holiday-garland span:nth-child(13) {left:56%;top:58px;color:#ffdc62;background:#ffdc62;animation-delay:.8s}
+.holiday-garland span:nth-child(14) {left:60.5%;top:57px;color:#ff6b6b;background:#ff6b6b;animation-delay:.3s}
+.holiday-garland span:nth-child(15) {left:65%;top:56px;color:#75e69a;background:#75e69a;animation-delay:.7s}
+.holiday-garland span:nth-child(16) {left:69.5%;top:54px;color:#75c7ff;background:#75c7ff;animation-delay:.1s}
+.holiday-garland span:nth-child(17) {left:74%;top:51px;color:#ffdc62;background:#ffdc62;animation-delay:.6s}
+.holiday-garland span:nth-child(18) {left:78.5%;top:48px;color:#ff6b6b;background:#ff6b6b;animation-delay:.4s}
+.holiday-garland span:nth-child(19) {left:83%;top:44px;color:#75e69a;background:#75e69a;animation-delay:.9s}
+.holiday-garland span:nth-child(20) {left:87.5%;top:38px;color:#75c7ff;background:#75c7ff;animation-delay:.2s}
+.holiday-garland span:nth-child(21) {left:92%;top:33px;color:#ffdc62;background:#ffdc62;animation-delay:.5s}
+.holiday-garland span:nth-child(22) {left:96.5%;top:28px;color:#ff6b6b;background:#ff6b6b;animation-delay:.8s}
+@keyframes littera-garland-glow {
+  from { opacity: .78; filter: brightness(.9); }
+  to { opacity: 1; filter: brightness(1.25); }
+}
+@media (max-width: 640px) {
+  .holiday-garland { height: 66px; transform: scale(.88); transform-origin: top center; }
+  #main h1 { font-size: clamp(34px, 9vw, 48px); }
+  #main p { font-size: 18px; line-height: 1.42; }
+  #about p, #advantages p, #contacts-extensible p { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holiday-garland span { animation: none; }
+}
