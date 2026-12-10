@@ -184,6 +184,79 @@
     "cert.linkReviews": "Customer reviews"
   });
 
+  Object.assign(TRANSLATIONS.en, {
+    "docs.title": "Document Translation — Littera Translation Bureau",
+    "docs.back": "← Back to home",
+    "docs.h1": "Document Translation",
+    "docs.p1": "Littera Translation Bureau provides translations of documents from foreign languages. The website lists translation into major European languages; for other languages, document volume, deadlines and formatting requirements, the price is agreed individually.",
+    "docs.howToTitle": "How to order",
+    "docs.howToText": "For an initial estimate, send a photo or scan of the document. A photograph is sufficient for a preliminary assessment. Also specify the target language and whether notarization or any other formalisation is required.",
+    "docs.priceTitle": "Cost",
+    "docs.priceText": "The website lists an indicative rate of RUB 700 per standard translation page (1,800 characters including spaces) into major European languages. The final price depends on the language, document, volume and additional requirements. Confirm the price before work begins.",
+    "docs.contactTitle": "Confirm requirements and cost",
+    "docs.contactText": "Contact us, attach an image of the document and specify the target language. Agree on the final price, turnaround time and delivery format before work begins.",
+    "docs.btnMax": "Message us on MAX",
+    "docs.btnEmail": "Email us",
+    "docs.muted": "The information and prices are based on the website's main page at the time of preparation. Please confirm the current terms before ordering.",
+    "docs.otherServicesTitle": "Other translation services",
+    "docs.linkDocs": "Document translation",
+    "docs.linkPassport": "Passport translation",
+    "docs.linkCertificates": "Certificate translation",
+    "docs.linkNotary": "Notarization of translation",
+    "docs.linkTranscription": "Audio and video transcription",
+    "docs.otherServicesText": "Service terms, scope and indicative prices are provided on separate pages.",
+    "docs.linkRequisites": "Company details",
+    "docs.linkReviews": "Customer reviews",
+
+    "notary.title": "Notarization of Translation — Littera Translation Bureau",
+    "notary.back": "← Back to home",
+    "notary.h1": "Notarization of Translation",
+    "notary.p1": "Littera Translation Bureau offers notarization of translations. Whether notarization is required and which form it must take depend on the requirements of the organisation receiving the document and the country where it will be used.",
+    "notary.howToTitle": "How to order",
+    "notary.howToText": "Before placing an order, tell us where the document will be submitted and what certification requirements you have been given. Notarization is not required in every case, so please check the requirements in advance to choose the appropriate service.",
+    "notary.priceTitle": "Cost",
+    "notary.priceText": "The website lists notarization rates of RUB 1,000 in Irkutsk and RUB 1,300 in Moscow. The certification statement and the translation bureau's stamp in the target language are listed as free of charge. Confirm the current price before payment.",
+    "notary.contactTitle": "Confirm requirements and cost",
+    "notary.contactText": "Contact us, attach an image of the document and specify the target language. Agree on the final price, turnaround time and delivery format before work begins.",
+    "notary.btnMax": "Message us on MAX",
+    "notary.btnEmail": "Email us",
+    "notary.muted": "The information and prices are based on the website's main page at the time of preparation. Please confirm the current terms before ordering.",
+    "notary.otherServicesTitle": "Other translation services",
+    "notary.linkDocs": "Document translation",
+    "notary.linkPassport": "Passport translation",
+    "notary.linkCertificates": "Certificate translation",
+    "notary.linkNotary": "Notarization of translation",
+    "notary.linkTranscription": "Audio and video transcription",
+    "notary.otherServicesText": "Service terms, scope and indicative prices are provided on separate pages.",
+    "notary.linkRequisites": "Company details",
+    "notary.linkReviews": "Customer reviews"
+  });
+
+  Object.assign(TRANSLATIONS.en, {
+    "passport.title": "Passport Translation — Littera Translation Bureau",
+    "passport.back": "← Back to home",
+    "passport.h1": "Passport Translation",
+    "passport.p1": "Littera Translation Bureau translates the passport page containing the photograph and personal details into major European languages. Before placing an order, we confirm the target language, the receiving organisation's requirements, turnaround time and document format.",
+    "passport.howToTitle": "How to order",
+    "passport.howToText": "For an initial estimate, send a clear photo or scan of the passport page showing the photograph and personal details. Make sure all fields, the photograph, numbers, notes and stamps are fully visible. Specify the target language and the country or organisation where the translation will be submitted.",
+    "passport.priceTitle": "Cost",
+    "passport.priceText": "The website lists an indicative price of RUB 700 for passport translation. The final cost depends on the language, formatting requirements and any additional services. Confirm the price and turnaround time after the document has been reviewed.",
+    "passport.contactTitle": "Confirm requirements and cost",
+    "passport.contactText": "Contact us, attach an image of the passport page and specify the target language, country of submission and desired deadline. Agree on the final price, turnaround time and delivery format before work begins.",
+    "passport.btnMax": "Message us on MAX",
+    "passport.btnEmail": "Email us",
+    "passport.muted": "Before sending, make sure the photograph, personal details, numbers and notes are legible. Confirm translation and certification requirements with the organisation receiving the document.",
+    "passport.otherServicesTitle": "Other translation services",
+    "passport.linkDocs": "Document translation",
+    "passport.linkPassport": "Passport translation",
+    "passport.linkCertificates": "Certificate translation",
+    "passport.linkNotary": "Notarization of translation",
+    "passport.linkTranscription": "Audio and video transcription",
+    "passport.otherServicesText": "Service terms, scope and indicative prices are provided on separate pages.",
+    "passport.linkRequisites": "Company details",
+    "passport.linkReviews": "Customer reviews"
+  });
+
   ['fr','es','it','pt','nl','pl','cs','ro','hu','bg','el','tr','zh','ja','ko','ar','hr','de'].forEach(function(l) {
     if (!TRANSLATIONS[l]) TRANSLATIONS[l] = Object.assign({}, TRANSLATIONS.en);
   });
