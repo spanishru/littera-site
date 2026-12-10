@@ -3,6 +3,33 @@
 
   var DEFAULT_LANG = 'ru';
   var SUPPORTED_LANGS = ['ru','en','de','sk','cs','pl','fr','es','it','zh','pt','nl','ro','hu','bg','el','tr','ja','ko','ar','sv','da','no','fi','hr'];
+  var FORM_MESSAGES = {
+    ru: {sending:"Отправка…", success:"Заявка успешно отправлена!", error:"Не удалось отправить заявку. Проверьте данные и попробуйте ещё раз.", fileCount:"Выберите не более 5 файлов.", fileSize:"Размер каждого файла не должен превышать 10 МБ.", required:"Это поле обязательно для заполнения."},
+    en: {sending:"Sending…", success:"Your request has been sent successfully!", error:"We could not send your request. Check the details and try again.", fileCount:"Please select no more than 5 files.", fileSize:"Each file must be no larger than 10 MB.", required:"This field is required."},
+    de: {sending:"Wird gesendet…", success:"Ihre Anfrage wurde erfolgreich gesendet!", error:"Ihre Anfrage konnte nicht gesendet werden. Bitte prüfen Sie Ihre Angaben und versuchen Sie es erneut.", fileCount:"Bitte wählen Sie höchstens 5 Dateien aus.", fileSize:"Jede Datei darf höchstens 10 MB groß sein.", required:"Dieses Feld ist erforderlich."},
+    sk: {sending:"Odosiela sa…", success:"Vaša žiadosť bola úspešne odoslaná!", error:"Žiadosť sa nepodarilo odoslať. Skontrolujte údaje a skúste to znova.", fileCount:"Vyberte najviac 5 súborov.", fileSize:"Každý súbor môže mať najviac 10 MB.", required:"Toto pole je povinné."},
+    cs: {sending:"Odesílání…", success:"Vaše žádost byla úspěšně odeslána!", error:"Žádost se nepodařilo odeslat. Zkontrolujte údaje a zkuste to znovu.", fileCount:"Vyberte nejvýše 5 souborů.", fileSize:"Každý soubor může mít maximálně 10 MB.", required:"Toto pole je povinné."},
+    pl: {sending:"Wysyłanie…", success:"Zgłoszenie zostało wysłane pomyślnie!", error:"Nie udało się wysłać zgłoszenia. Sprawdź dane i spróbuj ponownie.", fileCount:"Wybierz maksymalnie 5 plików.", fileSize:"Każdy plik może mieć maksymalnie 10 MB.", required:"To pole jest wymagane."},
+    fr: {sending:"Envoi en cours…", success:"Votre demande a bien été envoyée !", error:"Impossible d’envoyer votre demande. Vérifiez les informations et réessayez.", fileCount:"Veuillez sélectionner 5 fichiers au maximum.", fileSize:"Chaque fichier ne doit pas dépasser 10 Mo.", required:"Ce champ est obligatoire."},
+    es: {sending:"Enviando…", success:"¡La solicitud se ha enviado correctamente!", error:"No se pudo enviar la solicitud. Compruebe los datos e inténtelo de nuevo.", fileCount:"Seleccione un máximo de 5 archivos.", fileSize:"Cada archivo debe pesar como máximo 10 MB.", required:"Este campo es obligatorio."},
+    it: {sending:"Invio in corso…", success:"La richiesta è stata inviata correttamente!", error:"Impossibile inviare la richiesta. Controlla i dati e riprova.", fileCount:"Seleziona al massimo 5 file.", fileSize:"Ogni file non deve superare 10 MB.", required:"Questo campo è obbligatorio."},
+    zh: {sending:"正在发送…", success:"申请已成功提交！", error:"无法发送申请。请检查填写内容后重试。", fileCount:"最多只能选择 5 个文件。", fileSize:"每个文件不得超过 10 MB。", required:"此字段为必填项。"},
+    pt: {sending:"A enviar…", success:"O seu pedido foi enviado com sucesso!", error:"Não foi possível enviar o pedido. Verifique os dados e tente novamente.", fileCount:"Selecione no máximo 5 ficheiros.", fileSize:"Cada ficheiro não pode exceder 10 MB.", required:"Este campo é obrigatório."},
+    nl: {sending:"Bezig met verzenden…", success:"Uw aanvraag is succesvol verzonden!", error:"Uw aanvraag kon niet worden verzonden. Controleer de gegevens en probeer het opnieuw.", fileCount:"Selecteer maximaal 5 bestanden.", fileSize:"Elk bestand mag maximaal 10 MB groot zijn.", required:"Dit veld is verplicht."},
+    ro: {sending:"Se trimite…", success:"Solicitarea a fost trimisă cu succes!", error:"Solicitarea nu a putut fi trimisă. Verificați datele și încercați din nou.", fileCount:"Selectați cel mult 5 fișiere.", fileSize:"Fiecare fișier poate avea maximum 10 MB.", required:"Acest câmp este obligatoriu."},
+    hu: {sending:"Küldés…", success:"A kérelem sikeresen elküldve!", error:"A kérelmet nem sikerült elküldeni. Ellenőrizze az adatokat, majd próbálja újra.", fileCount:"Legfeljebb 5 fájlt válasszon ki.", fileSize:"Egy fájl mérete legfeljebb 10 MB lehet.", required:"A mező kitöltése kötelező."},
+    bg: {sending:"Изпращане…", success:"Заявката е изпратена успешно!", error:"Заявката не беше изпратена. Проверете данните и опитайте отново.", fileCount:"Изберете не повече от 5 файла.", fileSize:"Всеки файл трябва да е до 10 MB.", required:"Това поле е задължително."},
+    el: {sending:"Αποστολή…", success:"Το αίτημά σας στάλθηκε με επιτυχία!", error:"Δεν ήταν δυνατή η αποστολή του αιτήματος. Ελέγξτε τα στοιχεία και δοκιμάστε ξανά.", fileCount:"Επιλέξτε έως 5 αρχεία.", fileSize:"Κάθε αρχείο πρέπει να είναι έως 10 MB.", required:"Αυτό το πεδίο είναι υποχρεωτικό."},
+    tr: {sending:"Gönderiliyor…", success:"Talebiniz başarıyla gönderildi!", error:"Talebiniz gönderilemedi. Bilgileri kontrol edip tekrar deneyin.", fileCount:"En fazla 5 dosya seçin.", fileSize:"Her dosya en fazla 10 MB olmalıdır.", required:"Bu alan zorunludur."},
+    ja: {sending:"送信中…", success:"お問い合わせは正常に送信されました！", error:"送信できませんでした。入力内容を確認して、もう一度お試しください。", fileCount:"ファイルは最大5件まで選択できます。", fileSize:"各ファイルは10 MB以下にしてください。", required:"この項目は必須です。"},
+    ko: {sending:"전송 중…", success:"문의가 성공적으로 전송되었습니다!", error:"문의 전송에 실패했습니다. 입력 내용을 확인한 후 다시 시도해 주세요.", fileCount:"파일은 최대 5개까지 선택할 수 있습니다.", fileSize:"각 파일은 10MB 이하여야 합니다.", required:"필수 입력 항목입니다."},
+    ar: {sending:"جارٍ الإرسال…", success:"تم إرسال طلبك بنجاح!", error:"تعذر إرسال الطلب. يُرجى التحقق من البيانات والمحاولة مرة أخرى.", fileCount:"يرجى اختيار 5 ملفات كحد أقصى.", fileSize:"يجب ألا يتجاوز حجم كل ملف 10 ميغابايت.", required:"هذا الحقل مطلوب."},
+    sv: {sending:"Skickar…", success:"Din förfrågan har skickats!", error:"Det gick inte att skicka din förfrågan. Kontrollera uppgifterna och försök igen.", fileCount:"Välj högst 5 filer.", fileSize:"Varje fil får vara högst 10 MB.", required:"Det här fältet är obligatoriskt."},
+    da: {sending:"Sender…", success:"Din forespørgsel er sendt!", error:"Din forespørgsel kunne ikke sendes. Kontrollér oplysningerne, og prøv igen.", fileCount:"Vælg højst 5 filer.", fileSize:"Hver fil må højst være 10 MB.", required:"Dette felt er påkrævet."},
+    no: {sending:"Sender…", success:"Forespørselen din er sendt!", error:"Forespørselen kunne ikke sendes. Kontroller opplysningene og prøv igjen.", fileCount:"Velg maksimalt 5 filer.", fileSize:"Hver fil kan være maksimalt 10 MB.", required:"Dette feltet er obligatorisk."},
+    fi: {sending:"Lähetetään…", success:"Pyyntösi on lähetetty onnistuneesti!", error:"Pyyntöä ei voitu lähettää. Tarkista tiedot ja yritä uudelleen.", fileCount:"Valitse enintään 5 tiedostoa.", fileSize:"Yksittäisen tiedoston koko saa olla enintään 10 Mt.", required:"Tämä kenttä on pakollinen."},
+    hr: {sending:"Slanje…", success:"Vaš je zahtjev uspješno poslan!", error:"Zahtjev nije bilo moguće poslati. Provjerite podatke i pokušajte ponovno.", fileCount:"Odaberite najviše 5 datoteka.", fileSize:"Svaka datoteka smije imati najviše 10 MB.", required:"Ovo je obavezno polje."},
+  };
 
   var TRANSLATIONS = {
     ru: {
@@ -257,8 +284,46 @@
     "passport.linkReviews": "Customer reviews"
   });
 
-  ['fr','es','it','pt','nl','pl','cs','ro','hu','bg','el','tr','zh','ja','ko','ar','hr','de'].forEach(function(l) {
-    if (!TRANSLATIONS[l]) TRANSLATIONS[l] = Object.assign({}, TRANSLATIONS.en);
+  /* Every language in the selector must have its own dictionary object.
+     Previously sk/sv/da/no/fi were omitted here and silently fell back to Russian. */
+  SUPPORTED_LANGS.forEach(function (lang) {
+    if (lang === DEFAULT_LANG) return;
+    if (!TRANSLATIONS[lang]) TRANSLATIONS[lang] = Object.assign({}, TRANSLATIONS.en);
+  });
+
+  /* The legacy phrase dictionaries contain translations keyed by Russian source text.
+     Merge those phrases into the keyed dictionaries so data-i18n elements use the
+     translation too, not only free-text elements marked data-i18n-phrase. */
+  var extraDictionaries = window.LitteraExtraDict || {};
+  SUPPORTED_LANGS.forEach(function (lang) {
+    if (lang === DEFAULT_LANG) return;
+    var phraseLang = lang === 'zh' ? 'zh-CN' : lang;
+    var phrases = extraDictionaries[phraseLang] || {};
+    var dictionary = TRANSLATIONS[lang];
+    Object.keys(TRANSLATIONS[DEFAULT_LANG]).forEach(function (key) {
+      var source = TRANSLATIONS[DEFAULT_LANG][key];
+      if (!source) return;
+      if (Object.prototype.hasOwnProperty.call(phrases, source)) {
+        dictionary[key] = phrases[source];
+        return;
+      }
+      /* Known wording variants between the keyed UI and the older phrase catalog. */
+      var aliases = {
+        'Бюро переводов': 'Бюро переводов Литтера',
+        'Написать нам в WhatsApp': 'Написать в WhatsApp',
+        'Написать нам в Telegram': 'Написать в Telegram',
+        'Отправить письмо нам на почту': 'Написать на почту',
+        'Расшифровка аудио': 'Расшифровка аудио и видео'
+      };
+      var alias = aliases[source];
+      if (alias && Object.prototype.hasOwnProperty.call(phrases, alias)) {
+        var translated = phrases[alias];
+        if (source === 'Бюро переводов') {
+          translated = translated.replace(/\s*Littera\s*/ig, ' ').trim();
+        }
+        dictionary[key] = translated;
+      }
+    });
   });
 
   var currentLang = DEFAULT_LANG;
@@ -286,7 +351,28 @@
       window.history.replaceState({}, '', url);
     } catch (e) {}
     document.documentElement.lang = lang;
+    syncLanguageLinks();
+    var langInput = document.querySelector('[data-i18n-lang]');
+    if (langInput) langInput.value = lang;
     applyTranslations();
+  }
+
+  /* Keep the selected language when the visitor opens another page of this site.
+     Language-selector links are intentionally excluded: each has its own language. */
+  function syncLanguageLinks() {
+    var links = document.querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) {
+      var link = links[i];
+      if (link.matches('.littera-lang-dropdown a[data-lang]')) continue;
+      var raw = link.getAttribute('href') || '';
+      if (!raw || raw.charAt(0) === '#' || /^(mailto:|tel:|javascript:|data:)/i.test(raw)) continue;
+      try {
+        var url = new URL(raw, window.location.href);
+        if (url.origin !== window.location.origin) continue;
+        url.searchParams.set('lang', currentLang);
+        link.setAttribute('href', url.pathname + url.search + url.hash);
+      } catch (e) {}
+    }
   }
 
   function t(key) {
@@ -363,6 +449,10 @@
       var vVal = t(vKey);
       if (vVal) vEl.setAttribute('value', vVal);
     }
+    var formSuccess = document.querySelector('[data-status-success]');
+    var formError = document.getElementById('contact-error-message');
+    if (formSuccess && FORM_MESSAGES[currentLang]) formSuccess.textContent = FORM_MESSAGES[currentLang].success;
+    if (formError && FORM_MESSAGES[currentLang]) formError.textContent = FORM_MESSAGES[currentLang].error;
   }
 
   function formatFileCount(n) {
@@ -379,6 +469,10 @@
     setLang: setLang,
     supportedLangs: SUPPORTED_LANGS.slice(),
     formatFileCount: formatFileCount,
+    message: function (key) {
+      var dict = FORM_MESSAGES[currentLang] || FORM_MESSAGES.en;
+      return dict && dict[key] ? dict[key] : (FORM_MESSAGES.en[key] || '');
+    },
     lang: function () { return currentLang; }
   };
 
@@ -396,6 +490,9 @@
     }
 
     applyTranslations();
+    syncLanguageLinks();
+    var langInput = document.querySelector('[data-i18n-lang]');
+    if (langInput) langInput.value = currentLang;
 
     if (document.querySelector('.littera-subpage-language')) {
       document.querySelectorAll('.littera-subpage-language .littera-lang-dropdown a').forEach(function(link) {
