@@ -429,15 +429,31 @@ h2, h3, h4 { margin-bottom: 20px; }
   var form = document.querySelector('form[name="littera-contact"]');
   if (form) {
     form.action = 'https://bplittera.rf.gd/send.php';
-    form.addEventListener('submit', function () {
+    form.addEventListener('submit', function (event) {
       var langInput = form.querySelector('[data-i18n-lang]');
       if (langInput && window.LitteraI18n && window.LitteraI18n.getLang) {
         langInput.value = window.LitteraI18n.getLang();
       }
+      var files = document.getElementById('form-attachments');
+      var errorBox = form.querySelector('#contact-error-message');
+      if (files && files.files) {
+        if (files.files.length > 5) {
+          event.preventDefault();
+          if (errorBox) { errorBox.textContent = window.LitteraI18n.message('fileCount'); errorBox.style.display = 'block'; }
+          return;
+        }
+        for (var i = 0; i < files.files.length; i++) {
+          if (files.files[i].size > 10 * 1024 * 1024) {
+            event.preventDefault();
+            if (errorBox) { errorBox.textContent = window.LitteraI18n.message('fileSize'); errorBox.style.display = 'block'; }
+            return;
+          }
+        }
+      }
       var submitBtn = form.querySelector('button[type="submit"]');
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = (window.LitteraI18n && window.LitteraI18n.getLang && window.LitteraI18n.getLang() !== 'ru') ? 'Sending…' : 'Отправка...';
+        submitBtn.textContent = (window.LitteraI18n && window.LitteraI18n.message) ? window.LitteraI18n.message('sending') : 'Sending…';
       }
     });
 
@@ -453,6 +469,13 @@ h2, h3, h4 { margin-bottom: 20px; }
     });
 
     var params = new URLSearchParams(window.location.search);
+    // PHP возвращает lang в URL. Сохраняем его ДО очистки query-параметров,
+    // поскольку этот inline-скрипт выполняется раньше основного i18n-скрипта.
+    var returnedLang = (params.get('lang') || '').toLowerCase();
+    var supportedReturnLangs = ['ru','en','de','sk','cs','pl','fr','es','it','zh','pt','nl','ro','hu','bg','el','tr','ja','ko','ar','sv','da','no','fi','hr'];
+    if (supportedReturnLangs.indexOf(returnedLang) !== -1) {
+      try { localStorage.setItem('littera_lang', returnedLang); } catch (storageError) {}
+    }
     var result = params.get('form');
     var successEl = form.querySelector('[data-status-success]');
     var errorEl = form.querySelector('#contact-error-message');
@@ -463,7 +486,7 @@ h2, h3, h4 { margin-bottom: 20px; }
         window.history.replaceState(null, '', window.location.pathname + window.location.hash);
       }
     } else if (result === 'error' && errorEl) {
-      errorEl.textContent = 'Не удалось отправить заявку. Проверьте заполнение полей и попробуйте ещё раз или свяжитесь с нами через мессенджер.';
+      // Точный текст будет установлен системой переводов для выбранного языка.
       errorEl.style.display = 'block';
       if (successEl) successEl.style.display = 'none';
       if (window.history && window.history.replaceState) {

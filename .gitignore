@@ -1,2 +1,4 @@
 smtp-config.php
 backend/smtp-config.php
+*.log
+contact-debug.log
