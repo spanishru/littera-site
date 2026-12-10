@@ -5,6 +5,7 @@
 <title>Бюро переводов «Литтера» — переводы документов, апостиль</title>
 <meta name="description" content="Бюро переводов «Литтера»: письменный и устный перевод документов с иностранных языков, нотариальное заверение, апостиль и легализация документов.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://bplittera.ru/">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 html { scroll-behavior: smooth; }
@@ -155,6 +156,7 @@ h2, h3, h4 { margin-bottom: 20px; }
 @media(max-width:640px){ .holiday-garland{height:44px;padding:0 1%;} .holiday-garland span{width:8px;height:11px;margin-top:20px;} .holiday-garland span:nth-child(3n){margin-top:25px;} #main .sb-container{padding-top:62px;} .s-form-type-2__main{padding:24px 18px;} }
 
 </style>
+<link rel="stylesheet" href="/assets/styles/littera-fixes.css">
 </head>
 <body>
 <div class="site-wrapper">
@@ -162,7 +164,7 @@ h2, h3, h4 { margin-bottom: 20px; }
 <section id="main">
   <div class="holiday-garland" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <div class="sb-container">
-    <h1><span data-i18n="hero.title">Бюро переводов</span> <span class="notranslate" data-brand="littera">Литтера</span><br><span data-i18n="hero.subtitle">Переводы с/на любые языки мира</span></h1>
+    <h1><span data-i18n="hero.title">Бюро переводов</span> <span class="notranslate" data-brand="littera">Littera</span><br><span data-i18n="hero.subtitle">Переводы с/на любые языки мира</span></h1>
     <p><b data-i18n="hero.text">Более 23 лет предлагаем услуги качественных переводов с/на языки всех народов мира с возможностью нотариального заверения</b></p>
     <div class="s-main-type-3__buttons">
       <a href="https://max.ru/u/f9LHodD0cOK2jtJ7Z84fDNEfv90saKnwfuygN4xUXvLGX0BVg1utsqWq-74?clckid=c0783a1a" target="_blank" data-i18n="cta.writeMax">Написать нам в MAX</a>
@@ -203,7 +205,7 @@ h2, h3, h4 { margin-bottom: 20px; }
 <section class="s-about-type-2" id="about">
   <div class="sb-container">
     <h2 data-i18n="about.title">О компании</h2>
-    <h4><span data-i18n="about.lead">Бюро переводов</span> <span class="notranslate" data-brand="littera">Литтера</span> <span data-i18n="about.leadEnd">работает на рынке языковых услуг более 23 лет</span></h4>
+    <h4><span data-i18n="about.lead">Бюро переводов</span> <span class="notranslate" data-brand="littera">Littera</span> <span data-i18n="about.leadEnd">работает на рынке языковых услуг более 23 лет</span></h4>
     <p data-i18n="about.text">Напишите нам и мы подробно проконсультируем вас не только по переводу, но и по требованиям заверения и легализации ваших документов</p>
   </div>
 </section>
@@ -367,7 +369,7 @@ h2, h3, h4 { margin-bottom: 20px; }
 
 <section id="footer-customer" style="background: #fff; padding: 30px 0; text-align: center;">
   <div class="sb-container">
-    <p><span data-i18n="about.lead">Бюро переводов</span> <span class="notranslate" data-brand="littera">Литтера</span> · 2026</p>
+    <p><span data-i18n="about.lead">Бюро переводов</span> <span class="notranslate" data-brand="littera">Littera</span> · 2026</p>
   </div>
 </section>
 
@@ -436,6 +438,17 @@ h2, h3, h4 { margin-bottom: 20px; }
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = (window.LitteraI18n && window.LitteraI18n.getLang && window.LitteraI18n.getLang() !== 'ru') ? 'Sending…' : 'Отправка...';
+      }
+    });
+
+    // Восстанавливаем кнопку при возврате из BFCache (кнопка не должна зависать на «Отправка…»).
+    window.addEventListener('pageshow', function () {
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = (window.LitteraI18n && window.LitteraI18n.t)
+          ? window.LitteraI18n.t('form.submit')
+          : 'Отправить';
       }
     });
 
