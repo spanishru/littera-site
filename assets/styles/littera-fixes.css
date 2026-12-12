@@ -96,3 +96,37 @@
 @media (prefers-reduced-motion: reduce) {
   .holiday-garland span { animation: none; }
 }
+
+/* Arabic RTL layout corrections — keep Latin contact/payment values readable */
+html[dir="rtl"] body { direction: rtl; }
+html[dir="rtl"] .s-header-type-1__link,
+html[dir="rtl"] .s-header-type-1__link-wrapper,
+html[dir="rtl"] .s-header-type-1__menu { text-align: right; }
+html[dir="rtl"] .s-header-type-1__link-item { margin-left: 0; margin-right: 16px; }
+html[dir="rtl"] .s-header-type-1__link-wrapper + .s-header-type-1__button { margin-left: 0; margin-right: 32px; }
+html[dir="rtl"] .littera-lang-dropdown { right: auto; left: 0; text-align: right; }
+html[dir="rtl"] .littera-lang-dropdown a { text-align: right; }
+html[dir="rtl"] #privacy-popup > div { direction: rtl; text-align: right; }
+html[dir="rtl"] #close-privacy { right: auto !important; left: 15px !important; }
+html[dir="rtl"] #scrollToTopBtn,
+html[dir="rtl"] #scrollToBottomBtn { right: auto; left: 12px; }
+html[dir="rtl"] .input-group,
+html[dir="rtl"] .s-form-type-2__agreement,
+html[dir="rtl"] .s-form-type-2__agreement-text { direction: rtl; text-align: right; }
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] input[type="url"],
+html[dir="rtl"] input[type="number"],
+html[dir="rtl"] input[name="sum"],
+html[dir="rtl"] a[href^="tel:"],
+html[dir="rtl"] a[href^="mailto:"] { direction: ltr; unicode-bidi: isolate; text-align: left; }
+html[dir="rtl"] .messenger-card,
+html[dir="rtl"] .messenger-card .sub { direction: rtl; }
+@media screen and (max-width: 959px) {
+  html[dir="rtl"] .s-header-type-1__burger { right: auto; left: 0; }
+  html[dir="rtl"] .s-header-type-1__menu-wrapper { left: auto; right: -150%; transition-property: right; }
+  html[dir="rtl"] .s-header-type-1__menu-wrapper.js-menu_open { left: auto; right: 0; }
+  html[dir="rtl"] .s-header-type-1__menu-wrapper .sb-background { left: auto; right: -200px; }
+  html[dir="rtl"] .s-header-type-1__menu { text-align: right; }
+  html[dir="rtl"] .s-header-type-1__menu-wrapper.js-menu_open .s-header-type-1__link { margin-right: 0; }
+}

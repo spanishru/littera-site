@@ -1,0 +1,47 @@
+.littera-file-list {
+  display: none;
+  list-style: none;
+  margin: 10px 0 18px;
+  padding: 0;
+  text-align: left;
+}
+.littera-file-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  margin: 6px 0;
+  border: 1px solid rgba(144, 75, 144, .22);
+  border-radius: 10px;
+  background: rgba(144, 75, 144, .045);
+  min-width: 0;
+}
+.littera-file-name {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  font-size: 13px;
+}
+.littera-file-remove {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 7px;
+  padding: 6px 9px;
+  background: #904B90;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+.littera-file-remove:focus-visible,
+.littera-file-remove:hover {
+  filter: brightness(.92);
+}
+.littera-file-remove:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+form[name="littera-contact"] button[type="submit"]:disabled {
+  opacity: .65;
+  cursor: wait;
+}
