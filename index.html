@@ -145,27 +145,55 @@ h2, h3, h4 { margin-bottom: 20px; }
 #messenger-tiles { padding:36px 0 !important; }
 .s-form-type-2__main { max-width:520px; padding:30px; }
 #footer-customer p { font-family:'Inter',Arial,sans-serif; font-size:15px; font-weight:700; }
-/* Декоративная новогодняя гирлянда: лёгкая линия с разноцветными лампочками */
-.holiday-garland { position:absolute; z-index:3; top:0; left:0; right:0; height:58px; display:flex; justify-content:space-around; align-items:flex-start; padding:0 2.5%; pointer-events:none; }
-.holiday-garland:before { content:""; position:absolute; left:0; right:0; top:8px; height:26px; border-top:2px solid rgba(255,255,255,.82); border-radius:0 0 50% 50%; transform:rotate(1deg); }
-.holiday-garland span { position:relative; z-index:1; display:block; width:11px; height:15px; margin-top:23px; border-radius:50% 50% 45% 45%; background:#ffd166; box-shadow:0 0 9px 3px rgba(255,209,102,.72); }
-.holiday-garland span:nth-child(3n) { margin-top:31px; background:#ff5d73; box-shadow:0 0 9px 3px rgba(255,93,115,.65); }
-.holiday-garland span:nth-child(3n+1) { margin-top:27px; background:#8be28b; box-shadow:0 0 9px 3px rgba(139,226,139,.65); }
-.holiday-garland span:nth-child(4n) { background:#80d8ff; box-shadow:0 0 9px 3px rgba(128,216,255,.65); }
+/* Гирлянда из прежней версии bp-littera.tb.ru */
+@keyframes swap-image {
+  0%, 100% { background-image: url("https://s.tb.ru/ny2024/lights/christmas-light-1.png"); }
+  25% { background-image: url("https://s.tb.ru/ny2024/lights/christmas-light-2.png"); }
+  50% { background-image: url("https://s.tb.ru/ny2024/lights/christmas-light-3.png"); }
+  75% { background-image: url("https://s.tb.ru/ny2024/lights/christmas-light-4.png"); }
+}
+.christmas-lights {
+  position: absolute;
+  top: -150px;
+  left: 0;
+  width: 100%;
+  height: 450px;
+  pointer-events: none;
+  animation: swap-image 6s infinite alternate ease-in-out;
+  z-index: 9999;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.christmas-lights::after {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  z-index: -1;
+  content:
+    url("https://s.tb.ru/ny2024/lights/christmas-light-1.png")
+    url("https://s.tb.ru/ny2024/lights/christmas-light-2.png")
+    url("https://s.tb.ru/ny2024/lights/christmas-light-3.png")
+    url("https://s.tb.ru/ny2024/lights/christmas-light-4.png");
+}
 #main { overflow:hidden; }
 #main .sb-container { padding-top:76px; }
-@media(max-width:640px){ .holiday-garland{height:44px;padding:0 1%;} .holiday-garland span{width:8px;height:11px;margin-top:20px;} .holiday-garland span:nth-child(3n){margin-top:25px;} #main .sb-container{padding-top:62px;} .s-form-type-2__main{padding:24px 18px;} }
+@media(max-width:640px){ #main .sb-container{padding-top:62px;} .s-form-type-2__main{padding:24px 18px;} }
 
 </style>
 <link href="/assets/styles/littera-fixes.css" rel="stylesheet"/>
 <script async="" src="/assets/js/yandex-metrika.js"></script>
 <link href="/assets/styles/littera-contact-form.css" rel="stylesheet"/>
-<link href="https://bplittera.ru/" hreflang="ru" rel="alternate"/><link href="https://bplittera.ru/?lang=en" hreflang="en" rel="alternate"/><link href="https://bplittera.ru/?lang=de" hreflang="de" rel="alternate"/><link href="https://bplittera.ru/?lang=sk" hreflang="sk" rel="alternate"/><link href="https://bplittera.ru/?lang=cs" hreflang="cs" rel="alternate"/><link href="https://bplittera.ru/?lang=pl" hreflang="pl" rel="alternate"/><link href="https://bplittera.ru/?lang=fr" hreflang="fr" rel="alternate"/><link href="https://bplittera.ru/?lang=es" hreflang="es" rel="alternate"/><link href="https://bplittera.ru/?lang=it" hreflang="it" rel="alternate"/><link href="https://bplittera.ru/?lang=zh" hreflang="zh" rel="alternate"/><link href="https://bplittera.ru/?lang=pt" hreflang="pt" rel="alternate"/><link href="https://bplittera.ru/?lang=nl" hreflang="nl" rel="alternate"/><link href="https://bplittera.ru/?lang=ro" hreflang="ro" rel="alternate"/><link href="https://bplittera.ru/?lang=hu" hreflang="hu" rel="alternate"/><link href="https://bplittera.ru/?lang=bg" hreflang="bg" rel="alternate"/><link href="https://bplittera.ru/?lang=el" hreflang="el" rel="alternate"/><link href="https://bplittera.ru/?lang=tr" hreflang="tr" rel="alternate"/><link href="https://bplittera.ru/?lang=ja" hreflang="ja" rel="alternate"/><link href="https://bplittera.ru/?lang=ko" hreflang="ko" rel="alternate"/><link href="https://bplittera.ru/?lang=ar" hreflang="ar" rel="alternate"/><link href="https://bplittera.ru/?lang=sv" hreflang="sv" rel="alternate"/><link href="https://bplittera.ru/?lang=da" hreflang="da" rel="alternate"/><link href="https://bplittera.ru/?lang=no" hreflang="no" rel="alternate"/><link href="https://bplittera.ru/?lang=fi" hreflang="fi" rel="alternate"/><link href="https://bplittera.ru/?lang=hr" hreflang="hr" rel="alternate"/><link href="https://bplittera.ru/" hreflang="x-default" rel="alternate"/><meta content="website" property="og:type"/><meta content="Littera" property="og:site_name"/><meta content="Бюро переводов «Литтера» — переводы документов, апостиль" property="og:title"/><meta content="Бюро переводов «Литтера»: письменный и устный перевод документов с иностранных языков, нотариальное заверение, апостиль и легализация документов." property="og:description"/><meta content="https://bplittera.ru/" property="og:url"/><meta content="https://bplittera.ru/assets/img/9519cc02-0c9f-421a-9c71-c1e3c606edcf-5414711.jpeg" property="og:image"/><meta content="Бюро переводов Литтера" property="og:image:alt"/><meta content="ru_RU" property="og:locale"/><meta content="en_US" property="og:locale:alternate"/><meta content="de_DE" property="og:locale:alternate"/><meta content="sk_SK" property="og:locale:alternate"/><meta content="cs_CZ" property="og:locale:alternate"/><meta content="pl_PL" property="og:locale:alternate"/><meta content="fr_FR" property="og:locale:alternate"/><meta content="es_ES" property="og:locale:alternate"/><meta content="it_IT" property="og:locale:alternate"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="pt_PT" property="og:locale:alternate"/><meta content="nl_NL" property="og:locale:alternate"/><meta content="ro_RO" property="og:locale:alternate"/><meta content="hu_HU" property="og:locale:alternate"/><meta content="bg_BG" property="og:locale:alternate"/><meta content="el_GR" property="og:locale:alternate"/><meta content="tr_TR" property="og:locale:alternate"/><meta content="ja_JP" property="og:locale:alternate"/><meta content="ko_KR" property="og:locale:alternate"/><meta content="ar_AR" property="og:locale:alternate"/><meta content="sv_SE" property="og:locale:alternate"/><meta content="da_DK" property="og:locale:alternate"/><meta content="nb_NO" property="og:locale:alternate"/><meta content="fi_FI" property="og:locale:alternate"/><meta content="hr_HR" property="og:locale:alternate"/><meta content="summary_large_image" name="twitter:card"/><meta content="Бюро переводов «Литтера» — переводы документов, апостиль" name="twitter:title"/><meta content="Бюро переводов «Литтера»: письменный и устный перевод документов с иностранных языков, нотариальное заверение, апостиль и легализация документов." name="twitter:description"/><meta content="https://bplittera.ru/assets/img/9519cc02-0c9f-421a-9c71-c1e3c606edcf-5414711.jpeg" name="twitter:image"/></head>
+<link href="https://bplittera.ru/" hreflang="ru" rel="alternate"/><link href="https://bplittera.ru/?lang=en" hreflang="en" rel="alternate"/><link href="https://bplittera.ru/?lang=de" hreflang="de" rel="alternate"/><link href="https://bplittera.ru/?lang=sk" hreflang="sk" rel="alternate"/><link href="https://bplittera.ru/?lang=cs" hreflang="cs" rel="alternate"/><link href="https://bplittera.ru/?lang=pl" hreflang="pl" rel="alternate"/><link href="https://bplittera.ru/?lang=fr" hreflang="fr" rel="alternate"/><link href="https://bplittera.ru/?lang=es" hreflang="es" rel="alternate"/><link href="https://bplittera.ru/?lang=it" hreflang="it" rel="alternate"/><link href="https://bplittera.ru/?lang=zh" hreflang="zh" rel="alternate"/><link href="https://bplittera.ru/?lang=pt" hreflang="pt" rel="alternate"/><link href="https://bplittera.ru/?lang=nl" hreflang="nl" rel="alternate"/><link href="https://bplittera.ru/?lang=ro" hreflang="ro" rel="alternate"/><link href="https://bplittera.ru/?lang=hu" hreflang="hu" rel="alternate"/><link href="https://bplittera.ru/?lang=bg" hreflang="bg" rel="alternate"/><link href="https://bplittera.ru/?lang=el" hreflang="el" rel="alternate"/><link href="https://bplittera.ru/?lang=tr" hreflang="tr" rel="alternate"/><link href="https://bplittera.ru/?lang=ja" hreflang="ja" rel="alternate"/><link href="https://bplittera.ru/?lang=ko" hreflang="ko" rel="alternate"/><link href="https://bplittera.ru/?lang=ar" hreflang="ar" rel="alternate"/><link href="https://bplittera.ru/?lang=sv" hreflang="sv" rel="alternate"/><link href="https://bplittera.ru/?lang=da" hreflang="da" rel="alternate"/><link href="https://bplittera.ru/?lang=no" hreflang="no" rel="alternate"/><link href="https://bplittera.ru/?lang=fi" hreflang="fi" rel="alternate"/><link href="https://bplittera.ru/?lang=hr" hreflang="hr" rel="alternate"/><link href="https://bplittera.ru/" hreflang="x-default" rel="alternate"/><meta content="website" property="og:type"/><meta content="Littera" property="og:site_name"/><meta content="Бюро переводов «Литтера» — переводы документов, апостиль" property="og:title"/><meta content="Бюро переводов «Литтера»: письменный и устный перевод документов с иностранных языков, нотариальное заверение, апостиль и легализация документов." property="og:description"/><meta content="https://bplittera.ru/" property="og:url"/><meta content="https://bplittera.ru/assets/img/9519cc02-0c9f-421a-9c71-c1e3c606edcf-5414711.jpeg" property="og:image"/><meta content="Бюро переводов Литтера" property="og:image:alt"/><meta content="ru_RU" property="og:locale"/><meta content="en_US" property="og:locale:alternate"/><meta content="de_DE" property="og:locale:alternate"/><meta content="sk_SK" property="og:locale:alternate"/><meta content="cs_CZ" property="og:locale:alternate"/><meta content="pl_PL" property="og:locale:alternate"/><meta content="fr_FR" property="og:locale:alternate"/><meta content="es_ES" property="og:locale:alternate"/><meta content="it_IT" property="og:locale:alternate"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="pt_PT" property="og:locale:alternate"/><meta content="nl_NL" property="og:locale:alternate"/><meta content="ro_RO" property="og:locale:alternate"/><meta content="hu_HU" property="og:locale:alternate"/><meta content="bg_BG" property="og:locale:alternate"/><meta content="el_GR" property="og:locale:alternate"/><meta content="tr_TR" property="og:locale:alternate"/><meta content="ja_JP" property="og:locale:alternate"/><meta content="ko_KR" property="og:locale:alternate"/><meta content="ar_AR" property="og:locale:alternate"/><meta content="sv_SE" property="og:locale:alternate"/><meta content="da_DK" property="og:locale:alternate"/><meta content="nb_NO" property="og:locale:alternate"/><meta content="fi_FI" property="og:locale:alternate"/><meta content="hr_HR" property="og:locale:alternate"/><meta content="summary_large_image" name="twitter:card"/><meta content="Бюро переводов «Литтера» — переводы документов, апостиль" name="twitter:title"/><meta content="Бюро переводов «Литтера»: письменный и устный перевод документов с иностранных языков, нотариальное заверение, апостиль и легализация документов." name="twitter:description"/><meta content="https://bplittera.ru/assets/img/9519cc02-0c9f-421a-9c71-c1e3c606edcf-5414711.jpeg" name="twitter:image"/><link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+</head>
 <body>
 <noscript><div><img alt="" src="https://mc.yandex.ru/watch/114333746" style="position:absolute; left:-9999px;"/></div></noscript>
 <div class="site-wrapper">
 <section id="main">
-<div aria-hidden="true" class="holiday-garland"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
 <div class="sb-container">
 <h1><span data-i18n="hero.title">Бюро переводов</span> <span class="notranslate" data-brand="littera">Littera</span><br/><span data-i18n="hero.subtitle">Переводы с/на любые языки мира</span></h1>
 <p><b data-i18n="hero.text">Более 23 лет предлагаем услуги качественных переводов с/на языки всех народов мира с возможностью нотариального заверения</b></p>
@@ -256,12 +284,9 @@ h2, h3, h4 { margin-bottom: 20px; }
 </section>
 <section id="reviews" style="background:#fff; padding:60px 0;">
 <div class="sb-container">
-<h2 data-i18n="reviews.title">Отзывы наших клиентов на Яндекс.Картах</h2>
-<!-- SmartWidgets: виджет review_all; сортировка по новизне задаётся в настройках приложения SmartWidgets. -->
-<div class="sw-app" data-app="e4c924fb42697e2d0bd2d4d8a0d93964"></div>
-<div style="text-align:center; margin-top:24px;">
-<a data-i18n="reviews.button" href="https://yandex.ru/maps/org/1144697647/" rel="noopener noreferrer" style="display:inline-block; padding:12px 24px; border-radius:28px; background:#904B90; color:#fff; text-decoration:none; font-weight:700;" target="_blank">Читать на Яндекс.Картах</a>
-</div>
+<h2>Отзывы</h2>
+<div data-evidra-widget="CUgRvKCrF69Q"></div>
+<script src="https://evidra.ru/widget.js" async></script>
 </div>
 </section>
 <section class="s-form-type-2" id="form">
@@ -366,7 +391,7 @@ h2, h3, h4 { margin-bottom: 20px; }
 </div>
 </section>
 <script src="https://yookassa.ru/integration/simplepay/js/yookassa_construct_form.js?v=1.23.0"></script>
-<script defer="" src="https://res.smartwidgets.ru/app.js"></script>
+
 <section id="footer-customer" style="background: #fff; padding: 30px 0; text-align: center;">
 <div class="sb-container">
 <p><span data-i18n="about.lead">Бюро переводов</span> <span class="notranslate" data-brand="littera">Littera</span> · 2026</p>
@@ -571,5 +596,10 @@ h2, h3, h4 { margin-bottom: 20px; }
 <script src="/assets/js/littera-i18n.js"></script>
 <script src="/assets/js/littera-contact-form.js"></script>
 <script src="/assets/js/littera-ancillary-i18n.js"></script>
+<script>
+const imageContainer = document.createElement("div");
+imageContainer.classList.add("christmas-lights");
+document.body.appendChild(imageContainer);
+</script>
 </body>
 </html>
