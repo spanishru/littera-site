@@ -291,7 +291,7 @@ h2, h3, h4 { margin-bottom: 20px; }
 </section>
 <section class="s-form-type-2" id="form">
 <div class="sb-container">
-<form action="https://bplittera.rf.gd/send.php" class="s-form-type-2__main" enctype="multipart/form-data" method="POST" name="littera-contact">
+<form action="https://forms.bplittera.ru/send.php" class="s-form-type-2__main" enctype="multipart/form-data" method="POST" name="littera-contact">
 <input data-i18n-lang="" name="lang" type="hidden" value="ru"/>
 <div aria-hidden="true" class="hp-field"><label>Не заполняйте это поле<input autocomplete="off" name="website" tabindex="-1" type="text"/></label></div>
 <h3 data-i18n="form.title">Задайте свой вопрос здесь</h3>
@@ -449,7 +449,7 @@ h2, h3, h4 { margin-bottom: 20px; }
      После обработки send.php возвращает посетителя на bplittera.ru. */
   var form = document.querySelector('form[name="littera-contact"]');
   if (form) {
-    form.action = 'https://bplittera.rf.gd/send.php';
+    form.action = 'https://forms.bplittera.ru/send.php';
 
     // Локализуем сообщение браузерной проверки обязательных полей.
     var requiredFields = form.querySelectorAll('[required]');
