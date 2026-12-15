@@ -81,7 +81,23 @@ h2, h3, h4 { margin-bottom: 20px; }
 .s-form-type-2 { padding: 60px 0; background: url('https://d4137789-8410-4cda-a35f-192996028aae.selstorage.ru/patterns/2e0feee7-0cbb-492f-9624-6140cab9c283/2e0feee7-0cbb-492f-9624-6140cab9c283-320214.jpg') center/cover no-repeat; }
 .s-form-type-2__main { background: #fff; width:100%; max-width: 520px; box-sizing:border-box; margin: 0 auto; padding: 40px; border-radius: 18px; }
 .input-group { position: relative; margin-bottom: 20px; }
-.hp-field { position:absolute !important; left:-10000px !important; width:1px !important; height:1px !important; overflow:hidden !important; }
+/* Keep the anti-spam honeypot visually hidden without placing it 10,000px off-canvas.
+   A negative physical left offset expands the scrollable canvas in RTL/mobile browsers. */
+.hp-field {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: auto !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
 .input-group input, .input-group textarea { width: 100%; padding: 24px 12px 8px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; outline: none; box-sizing: border-box; background: transparent; }
 .input-group label { position: absolute; top: 16px; left: 12px; color: #888; transition: 0.2s; pointer-events: none; }
 .input-group input:focus ~ label, .input-group input:not(:placeholder-shown) ~ label, .input-group textarea:focus ~ label, .input-group textarea:not(:placeholder-shown) ~ label { top: 4px; font-size: 11px; color: #904B90; font-weight: 600; }
