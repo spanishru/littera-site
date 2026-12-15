@@ -529,22 +529,6 @@ h2, h3, h4 { margin-bottom: 20px; }
     });
   }
 
-  /* Стабилизация перехода к форме после загрузки динамического виджета отзывов.
-     Виджет находится непосредственно перед #form и загружается асинхронно.
-     Повторно выравниваем страницу только если пользователь вернулся/перешёл с #form. */
-  function alignContactFormHash() {
-    if (window.location.hash !== '#form') return;
-    var contactSection = document.getElementById('form');
-    if (!contactSection) return;
-    window.requestAnimationFrame(function () {
-      window.requestAnimationFrame(function () {
-        contactSection.scrollIntoView({ behavior: 'auto', block: 'start' });
-      });
-    });
-  }
-  window.addEventListener('load', alignContactFormHash, { once: true });
-  window.addEventListener('hashchange', alignContactFormHash);
-
   /* Модалка политики */
   var privacyBtn = document.querySelector('.privacy-btn');
   var privacyPopup = document.getElementById('privacy-popup');
@@ -571,6 +555,7 @@ h2, h3, h4 { margin-bottom: 20px; }
 <script src="/assets/js/littera-i18n.js"></script>
 <script src="/assets/js/littera-contact-form.js"></script>
 <script src="/assets/js/littera-ancillary-i18n.js"></script>
+<script src="/assets/js/littera-form-anchor.js"></script>
 <script>
 const imageContainer = document.createElement("div");
 imageContainer.classList.add("christmas-lights");
