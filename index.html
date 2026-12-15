@@ -291,7 +291,7 @@ h2, h3, h4 { margin-bottom: 20px; }
 </section>
 <section class="s-form-type-2" id="form">
 <div class="sb-container">
-<form action="https://forms.bplittera.ru/send.php" class="s-form-type-2__main" enctype="multipart/form-data" method="POST" name="littera-contact">
+<form accept-charset="UTF-8" action="https://forms.bplittera.ru/send.php" class="s-form-type-2__main" enctype="multipart/form-data" method="POST" name="littera-contact">
 <input data-i18n-lang="" name="lang" type="hidden" value="ru"/>
 <div aria-hidden="true" class="hp-field"><label>Не заполняйте это поле<input autocomplete="off" name="website" tabindex="-1" type="text"/></label></div>
 <h3 data-i18n="form.title">Задайте свой вопрос здесь</h3>
@@ -428,22 +428,6 @@ h2, h3, h4 { margin-bottom: 20px; }
     }
   }
 
-  /* Счётчик выбранных файлов */
-  var fileInput = document.getElementById('form-attachments');
-  var fileDisplay = document.getElementById('file-name-display');
-  if (fileInput && fileDisplay) {
-    fileInput.addEventListener('change', function () {
-      if (this.files && this.files.length > 0) {
-        var label = (window.LitteraI18n && window.LitteraI18n.formatFileCount) ? window.LitteraI18n.formatFileCount(this.files.length) : (this.files.length + ' файл(ов)');
-        fileDisplay.textContent = label;
-        fileDisplay.style.color = '#0a7f3f';
-      } else {
-        fileDisplay.textContent = (window.LitteraI18n && window.LitteraI18n.t) ? window.LitteraI18n.t('form.fileNotSelected') : 'Файл не выбран';
-        fileDisplay.style.color = '#666';
-      }
-    });
-  }
-
   /* Отправка через обычную HTML-форму на InfinityFree.
      Это намеренно НЕ fetch(): обычная отправка формы не требует CORS.
      После обработки send.php возвращает посетителя на bplittera.ru. */
@@ -465,33 +449,8 @@ h2, h3, h4 { margin-bottom: 20px; }
       field.addEventListener('change', function () { field.setCustomValidity(''); });
     });
 
-    form.addEventListener('submit', function (event) {
-      var langInput = form.querySelector('[data-i18n-lang]');
-      if (langInput && window.LitteraI18n && window.LitteraI18n.getLang) {
-        langInput.value = window.LitteraI18n.getLang();
-      }
-      var files = document.getElementById('form-attachments');
-      var errorBox = form.querySelector('#contact-error-message');
-      if (files && files.files) {
-        if (files.files.length > 5) {
-          event.preventDefault();
-          if (errorBox) { errorBox.textContent = window.LitteraI18n.message('fileCount'); errorBox.style.display = 'block'; }
-          return;
-        }
-        for (var i = 0; i < files.files.length; i++) {
-          if (files.files[i].size > 10 * 1024 * 1024) {
-            event.preventDefault();
-            if (errorBox) { errorBox.textContent = window.LitteraI18n.message('fileSize'); errorBox.style.display = 'block'; }
-            return;
-          }
-        }
-      }
-      var submitBtn = form.querySelector('button[type="submit"]');
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = (window.LitteraI18n && window.LitteraI18n.message) ? window.LitteraI18n.message('sending') : 'Sending…';
-      }
-    });
+    // Валидация, защита от повторной отправки и блокировка кнопки
+    // выполняются единственным обработчиком в littera-contact-form.js.
 
     // Восстанавливаем кнопку при возврате из BFCache (кнопка не должна зависать на «Отправка…»).
     window.addEventListener('pageshow', function () {
@@ -569,6 +528,22 @@ h2, h3, h4 { margin-bottom: 20px; }
       if (next) next.scrollIntoView({ behavior: 'smooth' });
     });
   }
+
+  /* Стабилизация перехода к форме после загрузки динамического виджета отзывов.
+     Виджет находится непосредственно перед #form и загружается асинхронно.
+     Повторно выравниваем страницу только если пользователь вернулся/перешёл с #form. */
+  function alignContactFormHash() {
+    if (window.location.hash !== '#form') return;
+    var contactSection = document.getElementById('form');
+    if (!contactSection) return;
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        contactSection.scrollIntoView({ behavior: 'auto', block: 'start' });
+      });
+    });
+  }
+  window.addEventListener('load', alignContactFormHash, { once: true });
+  window.addEventListener('hashchange', alignContactFormHash);
 
   /* Модалка политики */
   var privacyBtn = document.querySelector('.privacy-btn');

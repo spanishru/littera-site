@@ -4,8 +4,8 @@
 
 РАЗДЕЛЕНИЕ САЙТА И ОБРАБОТЧИКА
 - GitHub Pages: HTML, CSS, JavaScript, изображения и статические страницы.
-- InfinityFree: действующий PHP endpoint https://bplittera.rf.gd/send.php, каталог PHPMailer/ и закрытый файл smtp-config.php.
-- Форма на сайте отправляет POST на https://bplittera.rf.gd/send.php. После обработки пользователь возвращается на https://bplittera.ru/ с результатом и выбранным языком.
+- InfinityFree: действующий PHP endpoint https://forms.bplittera.ru/send.php, каталог PHPMailer/ и закрытый файл smtp-config.php.
+- Форма на сайте отправляет POST на https://forms.bplittera.ru/send.php. После обработки пользователь возвращается на https://bplittera.ru/ с результатом и выбранным языком.
 - Копия send.php, если она присутствует в GitHub-архиве, не используется. Не редактировать и не считать её действующим обработчиком.
 - Не направлять основной домен bplittera.ru на InfinityFree: сайт остаётся на GitHub Pages, а InfinityFree обслуживает отдельный endpoint bplittera.rf.gd.
 
