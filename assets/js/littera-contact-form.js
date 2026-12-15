@@ -47,6 +47,14 @@
     };
     var msg = function (key) { return MESSAGES[lang()][key]; };
     var selectedFiles = [];
+    var isSubmitting = false;
+    var supportsFileListAssignment = false;
+    try {
+      var testTransfer = new DataTransfer();
+      supportsFileListAssignment = !!testTransfer && !!testTransfer.items;
+    } catch (transferError) {
+      supportsFileListAssignment = false;
+    }
     var params = new URLSearchParams(window.location.search);
     var result = params.get('form');
 
@@ -68,10 +76,18 @@
       }
     }
     function syncInput() {
-      if (!input) return;
-      var transfer = new DataTransfer();
-      selectedFiles.forEach(function (file) { transfer.items.add(file); });
-      input.files = transfer.files;
+      if (!input || !supportsFileListAssignment) return false;
+      try {
+        var transfer = new DataTransfer();
+        selectedFiles.forEach(function (file) { transfer.items.add(file); });
+        input.files = transfer.files;
+        return true;
+      } catch (transferError) {
+        // Не прерываем нативную отправку формы в мобильных браузерах,
+        // где программная запись в input.files может быть недоступна.
+        supportsFileListAssignment = false;
+        return false;
+      }
     }
     function renderFiles() {
       list.textContent = '';
@@ -80,18 +96,20 @@
         var name = document.createElement('span');
         name.className = 'littera-file-name';
         name.textContent = file.name + ' (' + (file.size / 1024 / 1024).toFixed(2) + ' MB)';
-        var remove = document.createElement('button');
-        remove.type = 'button';
-        remove.className = 'littera-file-remove';
-        remove.textContent = msg('remove');
-        remove.addEventListener('click', function () {
-          selectedFiles.splice(index, 1);
-          syncInput();
-          renderFiles();
-          clearStatus();
-        });
         item.appendChild(name);
-        item.appendChild(remove);
+        if (supportsFileListAssignment) {
+          var remove = document.createElement('button');
+          remove.type = 'button';
+          remove.className = 'littera-file-remove';
+          remove.textContent = msg('remove');
+          remove.addEventListener('click', function () {
+            selectedFiles.splice(index, 1);
+            syncInput();
+            renderFiles();
+            clearStatus();
+          });
+          item.appendChild(remove);
+        }
         list.appendChild(item);
       });
       var display = document.getElementById('file-name-display');
@@ -121,7 +139,7 @@
       input.addEventListener('change', function () {
         clearStatus();
         var incoming = Array.prototype.slice.call(input.files || []);
-        var merged = selectedFiles.slice();
+        var merged = supportsFileListAssignment ? selectedFiles.slice() : [];
         for (var i = 0; i < incoming.length; i++) {
           var file = incoming[i];
           if (!ALLOWED.test(file.name)) { showError(msg('type')); continue; }
@@ -130,12 +148,16 @@
           merged.push(file);
         }
         selectedFiles = merged;
-        syncInput();
+        if (supportsFileListAssignment) syncInput();
         renderFiles();
       });
     }
 
     form.addEventListener('submit', function (event) {
+      if (isSubmitting) {
+        event.preventDefault();
+        return;
+      }
       clearStatus();
       var required = ['name', 'phone', 'email', 'message'];
       for (var i = 0; i < required.length; i++) {
@@ -173,13 +195,19 @@
         });
         return;
       }
-      if (selectedFiles.length > MAX_FILES) {
+      var filesToCheck = input ? Array.prototype.slice.call(input.files || []) : selectedFiles.slice();
+      if (filesToCheck.length > MAX_FILES) {
         event.preventDefault();
         showError(msg('count'));
         return;
       }
-      for (var j = 0; j < selectedFiles.length; j++) {
-        if (selectedFiles[j].size > MAX_SIZE) {
+      for (var j = 0; j < filesToCheck.length; j++) {
+        if (!ALLOWED.test(filesToCheck[j].name)) {
+          event.preventDefault();
+          showError(msg('type'));
+          return;
+        }
+        if (filesToCheck[j].size > MAX_SIZE) {
           event.preventDefault();
           showError(msg('size'));
           return;
@@ -187,9 +215,19 @@
       }
       var langInput = form.querySelector('[data-i18n-lang]');
       if (langInput) langInput.value = lang();
+      isSubmitting = true;
       if (submit) {
         submit.disabled = true;
         submit.setAttribute('aria-busy', 'true');
+      }
+    });
+
+    // Возврат из BFCache не должен оставлять форму заблокированной.
+    window.addEventListener('pageshow', function () {
+      isSubmitting = false;
+      if (submit) {
+        submit.disabled = false;
+        submit.removeAttribute('aria-busy');
       }
     });
 
