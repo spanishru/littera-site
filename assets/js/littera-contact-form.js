@@ -35,6 +35,13 @@
   function init() {
     var form = document.querySelector('form[name="littera-contact"]');
     if (!form) return;
+
+    // Единая точка назначения формы: обычный POST на действующий PHP-обработчик InfinityFree.
+    // Не используем fetch/XHR: браузер отправляет multipart/form-data нативно, включая вложения.
+    form.action = 'https://forms.bplittera.ru/send.php';
+    form.method = 'POST';
+    form.enctype = 'multipart/form-data';
+
     var input = form.querySelector('input[name="attachments[]"]');
     var list = document.createElement('ul');
     list.className = 'littera-file-list';
