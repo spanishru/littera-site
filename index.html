@@ -322,9 +322,11 @@ h2, h3, h4 { margin-bottom: 20px; }
 </div>
 </div>
 <div class="littera-review-panel littera-google-panel" id="reviews-panel-google" role="tabpanel" aria-labelledby="reviews-tab-google" hidden>
-<p>Отзывы о бюро переводов в Google Maps.</p>
-<a href="https://www.google.com/maps/place/Бюро+переводов+Литтера/@52.3292999,104.1943534,402m/" target="_blank" rel="noopener">Открыть отзывы в Google Maps</a>
-<p class="littera-google-note">Автоматическое отображение отзывов Google подключим через официальный API после настройки ключа доступа.</p>
+<div id="littera-revys-widget" class="littera-revys-widget">
+<p class="littera-revys-status">Загрузка отзывов Google…</p>
+</div>
+<a href="https://www.google.com/maps/place/Бюро+переводов+Литтера/@52.3292999,104.1943534,402m/" target="_blank" rel="noopener noreferrer">Открыть отзывы в Google Maps</a>
+<p class="littera-google-note">Отзывы загружаются через официальный виджет Revys.</p>
 </div>
 </div>
 <div id="littera-manual-reviews" class="littera-manual-reviews" aria-live="polite"></div>
@@ -348,6 +350,19 @@ h2, h3, h4 { margin-bottom: 20px; }
         panel.hidden = !active;
         panel.classList.toggle('is-active', active);
       });
+      if (selected === 'google') {
+        var widget = document.getElementById('littera-revys-widget');
+        if (widget && !widget.getAttribute('data-loaded')) {
+          widget.setAttribute('data-loaded', 'true');
+          var script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://revys.io/api/embed/73m7rg691F28';
+          script.onerror = function () {
+            widget.innerHTML = '<p class="littera-revys-status">Не удалось загрузить виджет. Откройте отзывы в Google Maps по ссылке ниже.</p>';
+          };
+          widget.appendChild(script);
+        }
+      }
     });
   });
 })();
