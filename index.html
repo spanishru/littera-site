@@ -196,6 +196,8 @@ h2, h3, h4 { margin-bottom: 20px; }
 #main .sb-container { padding-top:76px; }
 @media(max-width:640px){ #main .sb-container{padding-top:62px;} .s-form-type-2__main{padding:24px 18px;} }
 
+
+.littera-consent{display:grid;gap:12px;margin:18px 0 22px;text-align:left;font-size:13px;line-height:1.5;color:#333}.littera-consent label{display:flex;align-items:flex-start;gap:9px;cursor:pointer}.littera-consent input{flex:0 0 auto;width:17px;height:17px;margin:2px 0 0;accent-color:#904B90}.littera-consent a{color:#753875;text-decoration:underline}
 </style>
 <link href="/assets/styles/littera-fixes.css" rel="stylesheet"/>
 <script async="" src="/assets/js/yandex-metrika.js"></script>
@@ -323,6 +325,10 @@ h2, h3, h4 { margin-bottom: 20px; }
 </div>
 </div>
 <div data-i18n="form.fileLimit" style="font-size: 12px; color: #666; margin-bottom: 20px;">До 5 файлов, не более 10 МБ каждый. Форматы: PDF, DOC, DOCX, JPG, JPEG, PNG.</div>
+<div class="littera-consent">
+  <label><input type="checkbox" name="personal_data_consent" value="1" required> Я согласен(на) на обработку персональных данных в соответствии с <a href="/privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a>.</label>
+  <label><input type="checkbox" name="marketing_consent" value="1"> Я согласен(на) получать информационные и рекламные сообщения. Согласие можно отозвать в любое время.</label>
+</div>
 <div style="text-align: center;">
 <button data-i18n="form.submit" style="padding: 14px 30px; background: #904B90; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 16px;" type="submit">Отправить</button>
 <div data-i18n="form.success" data-status-success="" style="display: none; color: green; margin-top: 10px;">Форма успешно отправлена!</div>
@@ -372,7 +378,7 @@ h2, h3, h4 { margin-bottom: 20px; }
 <!-- CTA: Политика + Оплата -->
 <section class="s-call-to-action-type-1" id="call-to-action-6" style="background: #fff; padding: 50px 0;">
 <div class="sb-container" style="text-align: center;">
-<button class="privacy-btn" data-i18n="privacy.button" style="padding: 14px 30px; background: #111; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; margin: 10px;" type="button">Политика конфиденциальности</button>
+<a data-i18n="privacy.button" href="/privacy.html" style="padding: 14px 30px; background: #111; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; margin: 10px; text-decoration:none; display:inline-block;">Политика конфиденциальности</a>
 <a data-i18n="pay.button" href="#payment" style="padding: 14px 30px; background: transparent; border: 1px solid #111; color: #111; border-radius: 8px; cursor: pointer; font-size: 16px; margin: 10px; text-decoration: none; display: inline-block;">Оплатить услуги картой прямо на сайте</a>
 </div>
 </section>
