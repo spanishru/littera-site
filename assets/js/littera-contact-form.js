@@ -155,7 +155,11 @@
           merged.push(file);
         }
         selectedFiles = merged;
-        if (supportsFileListAssignment) syncInput();
+        if (supportsFileListAssignment && !syncInput()) {
+          // На мобильных браузерах, где присваивание input.files недоступно,
+          // сохраняем фактический выбор самого браузера без ложного списка объединённых файлов.
+          selectedFiles = incoming;
+        }
         renderFiles();
       });
     }
@@ -202,7 +206,18 @@
         });
         return;
       }
-      var filesToCheck = input ? Array.prototype.slice.call(input.files || []) : selectedFiles.slice();
+      var consent = form.elements.personal_data_consent;
+      if (consent && !consent.checked) {
+        event.preventDefault();
+        consent.setCustomValidity('Необходимо согласиться с Политикой конфиденциальности для отправки заявки.');
+        consent.reportValidity();
+        consent.addEventListener('change', function clearConsent() {
+          consent.setCustomValidity('');
+          consent.removeEventListener('change', clearConsent);
+        });
+        return;
+      }
+      var filesToCheck = (input && supportsFileListAssignment) ? selectedFiles.slice() : (input ? Array.prototype.slice.call(input.files || []) : selectedFiles.slice());
       if (filesToCheck.length > MAX_FILES) {
         event.preventDefault();
         showError(msg('count'));
