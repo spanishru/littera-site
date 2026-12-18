@@ -304,23 +304,55 @@ h2, h3, h4 { margin-bottom: 20px; }
 <section id="reviews" class="littera-reviews-section">
 <div class="sb-container">
 <h2>Живые отзывы о нас</h2>
-
-<div class="littera-reviews-platforms">
-<a href="https://yandex.ru/maps/org/byuro_perevodov_littera/1144697647/" target="_blank" rel="noopener">Яндекс Карты</a>
-<a href="https://www.google.com/maps/place/Бюро+переводов+Литтера/@52.3292999,104.1943534,402m/" target="_blank" rel="noopener">Google Maps</a>
-<a href="https://2gis.ru/irkutsk/firm/1548640653562020" target="_blank" rel="noopener">2ГИС</a>
+<div class="littera-review-tabs" role="tablist" aria-label="Выберите источник отзывов">
+<button type="button" class="is-active" id="reviews-tab-yandex" role="tab" aria-selected="true" aria-controls="reviews-panel-yandex" data-reviews-tab="yandex">Яндекс</button>
+<button type="button" id="reviews-tab-2gis" role="tab" aria-selected="false" aria-controls="reviews-panel-2gis" data-reviews-tab="2gis">2ГИС</button>
+<button type="button" id="reviews-tab-google" role="tab" aria-selected="false" aria-controls="reviews-panel-google" data-reviews-tab="google">Google</button>
 </div>
+<div class="littera-review-panels">
+<div class="littera-review-panel is-active" id="reviews-panel-yandex" role="tabpanel" aria-labelledby="reviews-tab-yandex">
 <div class="littera-yandex-widget">
 <iframe title="Отзывы о Бюро переводов Литтера на Яндекс Картах" src="https://yandex.ru/maps-reviews-widget/1144697647?comments" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 <a href="https://yandex.ru/maps/org/byuro_perevodov_littera/1144697647/" target="_blank" rel="noopener">Бюро переводов Литтера на Яндекс Картах</a>
 </div>
-<div class="littera-2gis-widget">
-<iframe id="big_light_1548640653562020" title="Отзывы о Бюро переводов Литтера на 2ГИС" frameborder="0" width="100%" height="824" sandbox="allow-modals allow-forms allow-scripts allow-same-origin allow-popups allow-top-navigation-by-user-activation"></iframe>
 </div>
-<script type="text/javascript">((r,u)=>{const l=document.getElementById(r);l.contentWindow.document.open(),l.contentWindow.document.write(decodeURIComponent(escape(atob(u)))),l.contentWindow.document.close()})("big_light_1548640653562020", "PGhlYWQ+PHNjcmlwdCB0eXBlPSJ0ZXh0L2phdmFzY3JpcHQiPgogICAgd2luZG93Ll9fc2l6ZV9fPSdiaWcnOwogICAgd2luZG93Ll9fdGhlbWVfXz0nbGlnaHQnOwogICAgd2luZG93Ll9fYnJhbmNoSWRfXz0nMTU0ODY0MDY1MzU2MjAyMCcKICAgIHdpbmRvdy5fX29yZ0lkX189JzE1NDg2NDkyNDI5Njg0MDgnCiAgIDwvc2NyaXB0PjxzY3JpcHQgY3Jvc3NvcmlnaW49ImFub255bW91cyIgdHlwZT0ibW9kdWxlIiBzcmM9Imh0dHBzOi8vZGlzay4yZ2lzLmNvbS93aWRnZXQtY29uc3RydWN0b3IvYXNzZXRzL2lmcmFtZS5qcyI+PC9zY3JpcHQ+PGxpbmsgcmVsPSJtb2R1bGVwcmVsb2FkIiBjcm9zc29yaWdpbj0iYW5vbnltb3VzIiBocmVmPSJodHRwczovL2Rpc2suMmdpcy5jb20vd2lkZ2V0LWNvbnN0cnVjdG9yL2Fzc2V0cy9kZWZhdWx0cy5qcyI+PGxpbmsgcmVsPSJzdHlsZXNoZWV0IiBjcm9zc29yaWdpbj0iYW5vbnltb3VzIiBocmVmPSJodHRwczovL2Rpc2suMmdpcy5jb20vd2lkZ2V0LWNvbnN0cnVjdG9yL2Fzc2V0cy9kZWZhdWx0cy5jc3MiPjwvaGVhZD48Ym9keT48ZGl2IGlkPSJpZnJhbWUiPjwvZGl2PjwvYm9keT4=")</script>
+<div class="littera-review-panel" id="reviews-panel-2gis" role="tabpanel" aria-labelledby="reviews-tab-2gis" hidden>
+<div class="littera-2gis-widget">
+<iframe id="big_light_1548640653562020" title="Отзывы о Бюро переводов Литтера на 2ГИС" frameborder="0" width="100%" height="824" loading="lazy" sandbox="allow-modals allow-forms allow-scripts allow-same-origin allow-popups allow-top-navigation-by-user-activation"></iframe>
+</div>
+</div>
+<div class="littera-review-panel littera-google-panel" id="reviews-panel-google" role="tabpanel" aria-labelledby="reviews-tab-google" hidden>
+<p>Отзывы о бюро переводов в Google Maps.</p>
+<a href="https://www.google.com/maps/place/Бюро+переводов+Литтера/@52.3292999,104.1943534,402m/" target="_blank" rel="noopener">Открыть отзывы в Google Maps</a>
+<p class="littera-google-note">Автоматическое отображение отзывов Google подключим через официальный API после настройки ключа доступа.</p>
+</div>
+</div>
 <div id="littera-manual-reviews" class="littera-manual-reviews" aria-live="polite"></div>
 </div>
 </section>
+<script type="text/javascript">
+(function () {
+  var tabs = document.querySelectorAll('[data-reviews-tab]');
+  var panels = document.querySelectorAll('.littera-review-panel');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var selected = tab.getAttribute('data-reviews-tab');
+      tabs.forEach(function (item) {
+        var active = item === tab;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-selected', active ? 'true' : 'false');
+        item.setAttribute('tabindex', active ? '0' : '-1');
+      });
+      panels.forEach(function (panel) {
+        var active = panel.id === 'reviews-panel-' + selected;
+        panel.hidden = !active;
+        panel.classList.toggle('is-active', active);
+      });
+    });
+  });
+})();
+</script>
+<script type="text/javascript">((r,u)=>{const l=document.getElementById(r);l.contentWindow.document.open(),l.contentWindow.document.write(decodeURIComponent(escape(atob(u)))),l.contentWindow.document.close()})("big_light_1548640653562020", "PGhlYWQ+PHNjcmlwdCB0eXBlPSJ0ZXh0L2phdmFzY3JpcHQiPgogICAgd2luZG93Ll9fc2l6ZV9fPSdiaWcnOwogICAgd2luZG93Ll9fdGhlbWVfXz0nbGlnaHQnOwogICAgd2luZG93Ll9fYnJhbmNoSWRfXz0nMTU0ODY0MDY1MzU2MjAyMCcKICAgIHdpbmRvdy5fX29yZ0lkX189JzE1NDg2NDkyNDI5Njg0MDgnCiAgIDwvc2NyaXB0PjxzY3JpcHQgY3Jvc3NvcmlnaW49ImFub255bW91cyIgdHlwZT0ibW9kdWxlIiBzcmM9Imh0dHBzOi8vZGlzay4yZ2lzLmNvbS93aWRnZXQtY29uc3RydWN0b3IvYXNzZXRzL2lmcmFtZS5qcyI+PC9zY3JpcHQ+PGxpbmsgcmVsPSJtb2R1bGVwcmVsb2FkIiBjcm9zc29yaWdpbj0iYW5vbnltb3VzIiBocmVmPSJodHRwczovL2Rpc2suMmdpcy5jb20vd2lkZ2V0LWNvbnN0cnVjdG9yL2Fzc2V0cy9kZWZhdWx0cy5qcyI+PGxpbmsgcmVsPSJzdHlsZXNoZWV0IiBjcm9zc29yaWdpbj0iYW5vbnltb3VzIiBocmVmPSJodHRwczovL2Rpc2suMmdpcy5jb20vd2lkZ2V0LWNvbnN0cnVjdG9yL2Fzc2V0cy9kZWZhdWx0cy5jc3MiPjwvaGVhZD48Ym9keT48ZGl2IGlkPSJpZnJhbWUiPjwvZGl2PjwvYm9keT4=")</script>
 <section class="s-form-type-2" id="form">
 <div class="sb-container">
 <form accept-charset="UTF-8" action="https://forms.bplittera.ru/send.php" class="s-form-type-2__main" enctype="multipart/form-data" method="POST" name="littera-contact">
