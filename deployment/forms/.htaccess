@@ -1,0 +1,4 @@
+# Защита файла с настройками SMTP от прямого доступа по HTTP
+<Files "smtp-config.php">
+  Require all denied
+</Files>
