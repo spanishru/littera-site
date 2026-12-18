@@ -29,6 +29,7 @@ $name = trim((string)($_POST['name'] ?? ''));
 $phone = trim((string)($_POST['phone'] ?? ''));
 $email = trim((string)($_POST['email'] ?? ''));
 $message = trim((string)($_POST['message'] ?? ''));
+$marketingConsent = (($_POST['marketing_consent'] ?? '') === '1');
 $lang = strtolower((string)($_POST['lang'] ?? 'ru'));
 
 if ($name === '' || $phone === '' || $email === '' || $message === '') finish(false);
@@ -97,7 +98,7 @@ try {
     $mail->addAddress((string)$config['to_email']);
     $mail->addReplyTo($email, $name);
     $mail->Subject = 'Заявка с сайта Бюро переводов Литтера';
-    $mail->Body = "Имя: {$name}\nТелефон: {$phone}\nEmail: {$email}\nЯзык интерфейса: {$lang}\n\nСообщение:\n{$message}\n";
+    $mail->Body = "Имя: {$name}\nТелефон: {$phone}\nEmail: {$email}\nЯзык интерфейса: {$lang}\nСогласие на обработку персональных данных: да\nСогласие на рекламные сообщения: " . ($marketingConsent ? 'да' : 'нет') . "\n\nСообщение:\n{$message}\n";
     foreach ($attachments as $file) $mail->addAttachment($file['path'], $file['name']);
     $mail->send();
     finish(true);
