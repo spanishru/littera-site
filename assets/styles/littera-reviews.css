@@ -73,3 +73,79 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* Единое оформление переключателя источников отзывов */
+.littera-review-tabs {
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.littera-review-tabs button {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  min-height: 42px;
+}
+.littera-review-tabs button:focus-visible {
+  outline: 3px solid rgba(144,75,144,.28);
+  outline-offset: 3px;
+}
+.littera-review-panels {
+  max-width: 760px;
+  min-width: 0;
+}
+.littera-review-panel {
+  min-width: 0;
+  width: 100%;
+  animation: littera-review-panel-in .18s ease-out;
+}
+.littera-yandex-widget,
+.littera-2gis-widget {
+  width: 100%;
+  max-width: 760px;
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+}
+.littera-2gis-widget {
+  height: 824px;
+}
+.littera-yandex-widget iframe,
+.littera-2gis-widget iframe {
+  width: 100%;
+  max-width: 100%;
+}
+.littera-google-panel {
+  width: 100%;
+  min-width: 0;
+}
+@keyframes littera-review-panel-in {
+  from { opacity: .72; }
+  to { opacity: 1; }
+}
+@media (max-width: 640px) {
+  .littera-review-tabs {
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+  .littera-review-tabs button {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  .littera-review-panels {
+    width: 100%;
+  }
+  .littera-yandex-widget {
+    height: 560px;
+  }
+  .littera-2gis-widget {
+    height: 824px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .littera-review-panel { animation: none; }
+}
