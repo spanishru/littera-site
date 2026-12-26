@@ -32,3 +32,44 @@
 .littera-google-review-status{padding:20px;text-align:center;color:#777}
 .littera-revys-widget[hidden]{display:none!important}
 @media(max-width:640px){.littera-google-review-summary{padding:14px 10px}.littera-google-review-list{grid-template-columns:1fr}.littera-google-review-card{padding:16px}}
+
+
+/* Google reviews: prevent horizontal overflow and keep a stable two-column layout */
+.littera-review-panels,
+.littera-review-panel,
+.littera-google-panel,
+.littera-google-reviews,
+.littera-google-review-list {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+.littera-review-panels {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+.littera-google-review-list {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.littera-google-review-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.littera-google-review-text,
+.littera-google-review-reply-text,
+.littera-google-review-translation {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .littera-google-review-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
