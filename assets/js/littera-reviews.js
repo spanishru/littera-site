@@ -15,6 +15,38 @@
     if (savedLocale) currentLocale = savedLocale;
   } catch (e) {}
 
+  currentLocale = String(currentLocale).toLowerCase().split('-')[0];
+
+  var reviewUi = {
+    ru: { original: 'Оригинал', showTranslation: 'Показать перевод Google', googleTranslation: 'Перевод Google', showOriginal: 'Показать оригинал' },
+    en: { original: 'Original', showTranslation: 'Show Google translation', googleTranslation: 'Google translation', showOriginal: 'Show original' },
+    de: { original: 'Original', showTranslation: 'Google-Übersetzung anzeigen', googleTranslation: 'Google-Übersetzung', showOriginal: 'Original anzeigen' },
+    sk: { original: 'Originál', showTranslation: 'Zobraziť preklad Google', googleTranslation: 'Preklad Google', showOriginal: 'Zobraziť originál' },
+    cs: { original: 'Originál', showTranslation: 'Zobrazit překlad Google', googleTranslation: 'Překlad Google', showOriginal: 'Zobrazit originál' },
+    pl: { original: 'Oryginał', showTranslation: 'Pokaż tłumaczenie Google', googleTranslation: 'Tłumaczenie Google', showOriginal: 'Pokaż oryginał' },
+    fr: { original: 'Original', showTranslation: 'Afficher la traduction Google', googleTranslation: 'Traduction Google', showOriginal: 'Afficher l’original' },
+    es: { original: 'Original', showTranslation: 'Mostrar traducción de Google', googleTranslation: 'Traducción de Google', showOriginal: 'Mostrar original' },
+    it: { original: 'Originale', showTranslation: 'Mostra la traduzione Google', googleTranslation: 'Traduzione Google', showOriginal: 'Mostra originale' },
+    zh: { original: '原文', showTranslation: '显示 Google 翻译', googleTranslation: 'Google 翻译', showOriginal: '显示原文' },
+    pt: { original: 'Original', showTranslation: 'Mostrar tradução do Google', googleTranslation: 'Tradução do Google', showOriginal: 'Mostrar original' },
+    nl: { original: 'Origineel', showTranslation: 'Google-vertaling tonen', googleTranslation: 'Google-vertaling', showOriginal: 'Origineel tonen' },
+    ro: { original: 'Original', showTranslation: 'Afișează traducerea Google', googleTranslation: 'Traducere Google', showOriginal: 'Afișează originalul' },
+    hu: { original: 'Eredeti', showTranslation: 'Google-fordítás megjelenítése', googleTranslation: 'Google-fordítás', showOriginal: 'Eredeti megjelenítése' },
+    bg: { original: 'Оригинал', showTranslation: 'Покажи превода на Google', googleTranslation: 'Превод на Google', showOriginal: 'Покажи оригинала' },
+    el: { original: 'Πρωτότυπο', showTranslation: 'Εμφάνιση μετάφρασης Google', googleTranslation: 'Μετάφραση Google', showOriginal: 'Εμφάνιση πρωτοτύπου' },
+    tr: { original: 'Orijinal', showTranslation: 'Google çevirisini göster', googleTranslation: 'Google çevirisi', showOriginal: 'Orijinali göster' },
+    ja: { original: '原文', showTranslation: 'Google 翻訳を表示', googleTranslation: 'Google 翻訳', showOriginal: '原文を表示' },
+    ko: { original: '원문', showTranslation: 'Google 번역 보기', googleTranslation: 'Google 번역', showOriginal: '원문 보기' },
+    ar: { original: 'النص الأصلي', showTranslation: 'عرض ترجمة Google', googleTranslation: 'ترجمة Google', showOriginal: 'عرض النص الأصلي' },
+    sv: { original: 'Original', showTranslation: 'Visa Google-översättning', googleTranslation: 'Google-översättning', showOriginal: 'Visa original' },
+    da: { original: 'Original', showTranslation: 'Vis Google-oversættelse', googleTranslation: 'Google-oversættelse', showOriginal: 'Vis original' },
+    no: { original: 'Original', showTranslation: 'Vis Google-oversettelse', googleTranslation: 'Google-oversettelse', showOriginal: 'Vis original' },
+    fi: { original: 'Alkuperäinen', showTranslation: 'Näytä Google-käännös', googleTranslation: 'Google-käännös', showOriginal: 'Näytä alkuperäinen' },
+    hr: { original: 'Izvornik', showTranslation: 'Prikaži Google prijevod', googleTranslation: 'Google prijevod', showOriginal: 'Prikaži izvornik' }
+  };
+
+  var ui = reviewUi[currentLocale] || reviewUi.ru;
+
   function make(tag, className, value) {
     var node = document.createElement(tag);
     if (className) node.className = className;
@@ -77,14 +109,14 @@
 
       if (typeof review.translation === 'string' && review.translation.trim()) {
         var translationBar = make('div', 'littera-google-review-translation');
-        var state = make('span', 'littera-google-review-translation-label', 'Оригинал');
-        var toggle = make('button', 'littera-google-review-translation-toggle', 'Показать перевод Google');
+        var state = make('span', 'littera-google-review-translation-label', ui.original);
+        var toggle = make('button', 'littera-google-review-translation-toggle', ui.showTranslation);
         toggle.type = 'button';
         toggle.addEventListener('click', function () {
           var showingTranslation = body.textContent === review.text;
           body.textContent = showingTranslation ? review.translation : review.text;
-          state.textContent = showingTranslation ? 'Перевод Google' : 'Оригинал';
-          toggle.textContent = showingTranslation ? 'Показать оригинал' : 'Показать перевод Google';
+          state.textContent = showingTranslation ? ui.googleTranslation : ui.original;
+          toggle.textContent = showingTranslation ? ui.showOriginal : ui.showTranslation;
         });
         translationBar.appendChild(state);
         translationBar.appendChild(toggle);
