@@ -8,13 +8,22 @@
   var pageSize = 9;
   var visibleCount = pageSize;
   var reviews = [];
-  var currentLocale = document.documentElement.lang || 'ru';
+  // Сначала читаем язык из URL: он имеет приоритет над сохранённым
+  // языком, поскольку i18n-скрипт обновляет localStorage позднее.
+  var currentLocale = '';
 
   try {
-    var savedLocale = localStorage.getItem('littera_lang');
-    if (savedLocale) currentLocale = savedLocale;
+    var urlLocale = new URLSearchParams(window.location.search).get('lang');
+    if (urlLocale) currentLocale = urlLocale;
   } catch (e) {}
 
+  if (!currentLocale) {
+    try {
+      currentLocale = localStorage.getItem('littera_lang') || '';
+    } catch (e) {}
+  }
+
+  if (!currentLocale) currentLocale = document.documentElement.lang || 'ru';
   currentLocale = String(currentLocale).toLowerCase().split('-')[0];
 
   var reviewUi = {
